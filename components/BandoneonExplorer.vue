@@ -1,11 +1,13 @@
 <script setup lang="ts">
 const props = withDefaults(defineProps<{locale?: 'nl' | 'en'}>(), {locale:'en'})
+const instanceId = useId()
 const nl = computed(() => props.locale === 'nl')
 const direction = ref<'open'|'close'>('open')
 const effort = ref(45)
 const octave = ref(true)
 const playing = ref(false)
 const failed = ref(false)
+const formatter = computed(() => new Intl.NumberFormat(nl.value ? 'nl-NL' : 'en-GB', { maximumFractionDigits: 2 }))
 const frequency = computed(() => direction.value === 'open' ? 220 : 261.63)
 let context: AudioContext | undefined
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -18,8 +20,10 @@ function stop() {
   if (context) { const old = context; context = undefined; void old.close().catch(() => {}) }
 }
 async function play() {
+  if (effort.value === 0 || playing.value) return
   stop()
   const run = generation
+  playing.value = true
   failed.value = false
   try {
     const ctx = new AudioContext()
@@ -43,7 +47,6 @@ async function play() {
       osc.connect(gain); gain.connect(volume)
       osc.start(now); osc.stop(now + 1.16)
     }
-    playing.value = true
     timer = setTimeout(stop, 1250)
   } catch {
     if (run === generation) { stop(); failed.value = true }
@@ -67,17 +70,17 @@ onBeforeUnmount(stop)
     </svg>
     <div class="controls">
       <fieldset><legend>{{ nl?'Balgbeweging':'Bellows direction' }}</legend>
-        <label><input v-model="direction" type="radio" value="open"> {{ nl?'Openen':'Opening' }}</label>
-        <label><input v-model="direction" type="radio" value="close"> {{ nl?'Sluiten':'Closing' }}</label>
+        <label><input v-model="direction" type="radio" :name="instanceId" value="open"> {{ nl?'Openen':'Opening' }}</label>
+        <label><input v-model="direction" type="radio" :name="instanceId" value="close"> {{ nl?'Sluiten':'Closing' }}</label>
       </fieldset>
       <label class="effort">{{ nl?'Relatieve balginspanning':'Relative bellows effort' }}: {{ effort }}%
         <input v-model.number="effort" type="range" min="0" max="100">
       </label>
       <label><input v-model="octave" type="checkbox"> {{ nl?'Tweede tong, een octaaf hoger':'Second reed, one octave higher' }}</label>
-      <p>{{ frequency.toFixed(2) }} Hz<span v-if="octave"> + {{ (2*frequency).toFixed(2) }} Hz</span></p>
-      <div class="actions"><button type="button" :disabled="playing" @click="play">{{ nl?'Luister':'Listen' }}</button><button type="button" :disabled="!playing" @click="stop">Stop</button></div>
+      <p aria-live="polite">{{ nl ? 'Voorbeeldtoon' : 'Example note' }}: {{ direction === 'open' ? 'A3' : 'C4' }} · {{ formatter.format(frequency) }} Hz<span v-if="octave"> + {{ formatter.format(2*frequency) }} Hz</span></p>
+      <div class="actions"><button type="button" :disabled="playing || effort === 0" @click="play">{{ nl?'Luister':'Listen' }}</button><button type="button" :disabled="!playing" @click="stop">Stop</button></div>
       <p v-if="failed" role="status">{{ nl?'Audio is niet beschikbaar in deze browser.':'Audio is unavailable in this browser.' }}</p>
-      <small>{{ nl?'Illustratieve synthetische tonen, geen echte knopindeling of fysisch bandoneonmodel. De drukregeling verandert alleen het volume.':'Illustrative synthetic tones, not an actual button layout or physical bandoneon model. The effort control changes volume only.' }}</small>
+      <small>{{ nl?'Illustratieve synthetische tonen, geen echte knopindeling of fysisch bandoneonmodel. De schuif voor balginspanning verandert alleen het volume.':'Illustrative synthetic tones, not an actual button layout or physical bandoneon model. The effort control changes volume only.' }}</small>
     </div>
   </section>
 </template>

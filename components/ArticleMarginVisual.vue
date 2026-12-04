@@ -195,6 +195,14 @@ const sequence = computed(() => sequences[props.diagram]?.[props.locale === 'en'
         <ol><li v-for="item in sequence.items" :key="item">{{ item }}</li></ol>
         <figcaption>{{ sequence.caption }}</figcaption>
       </figure>
+      <figure v-else-if="diagram === 'reed-flow'" class="article-margin-sequence">
+        <ol>
+          <li>{{ locale === 'en' ? 'The bellows create a pressure difference' : 'De balg maakt een drukverschil' }}</li>
+          <li>{{ locale === 'en' ? 'Moving air supplies energy to the reed' : 'Stromende lucht geeft energie aan de tong' }}</li>
+          <li>{{ locale === 'en' ? 'The vibrating reed pulses the airflow' : 'De trillende tong laat de luchtstroom pulseren' }}</li>
+        </ol>
+        <figcaption>{{ locale === 'en' ? 'The pulses repeat at the frequency of the note.' : 'De pulsen herhalen zich met de frequentie van de toon.' }}</figcaption>
+      </figure>
 </template>
 <style scoped>
 .article-margin-fork { max-inline-size: 14rem; margin: .55rem 0 0; text-align: center; font-size: .73rem; }

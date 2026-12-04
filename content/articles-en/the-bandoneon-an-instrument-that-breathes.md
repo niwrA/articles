@@ -1,7 +1,7 @@
 ---
 title: "The Bandoneon — An Instrument That Breathes"
 description: How a German free-reed instrument became the voice of tango, and how air, steel, leather and wood turn movement into music.
-date: 2026-12-03
+date: 2026-12-04
 tags: [Music, Tango, Acoustics, Engineering]
 translationKey: bandoneon-an-instrument-that-breathes
 summary: The bandoneon found its musical identity in the Río de la Plata. Its expressive range grows out of directional airflow, steel reeds, octave voicing, wooden chambers and the musician's control of the bellows. Some characteristic features of historical instruments may have begun as ordinary manufacturing choices rather than deliberate acoustic inventions.
@@ -24,10 +24,40 @@ plainLanguage:
       paragraphs:
         - The way the musician moves the bellows and operates the buttons changes the sound. Small construction details also matter, although researchers are still investigating exactly how.
   takeaway: The sound comes from a carefully built instrument, moving air and a musician who knows how to shape it.
+featuredImage: /images/artikelen/bandoneon/bandoneon-workbench.webp
+featuredImageAlt: Illustration of a wooden bandoneon with its bellows open beside a reed plate on a workbench.
+featuredImageFocalPoint: 65% 52%
+featuredImageMobileFocalPoint: 62% 52%
+articleRelations:
+  - type: complements
+    article: argentine-tango-conversation
+modelComponent: bandoneon
 modelLimitations:
   - The inline demonstration uses an illustrative oscillator and synthetic octave blending, not a calibrated physical bandoneon or an actual keyboard map.
   - Its pressure control represents relative effort only, not a measured physical pressure or amplitude relationship.
-draft: true
+outlineNotes:
+  - heading: "An unlikely journey"
+    detail: "The German concertina acquired new buttons and layouts over time. Its exact first arrival in Argentina is still uncertain."
+  - heading: "A European instrument finds a new language"
+    detail: "Listen for a change of role: a bandoneon can mark the beat, answer the violins or carry the tune."
+  - heading: "A peculiar keyboard"
+    detail: "The 142 counts 71 buttons in two directions. Reversing the bellows can change both the note and the fingering available next."
+  - heading: "Open the box"
+    detail: "Three parts have distinct jobs: the bellows create a pressure difference, a button opens an air path, and the reed responds to the resulting flow."
+  - heading: "How air becomes music"
+    detail: "The bellows move slowly. The reed sets a much faster rhythm by changing the flow as it vibrates; the airflow feeds that vibration."
+    diagram: reed-flow
+  - heading: "The sound hidden in a fraction of a millimetre"
+    detail: "In Zwota’s bass tests, wider gaps weakened higher overtones more than the lowest components. That finding is about the tested reeds, not every bandoneon."
+  - heading: "Why two notes can sound like one"
+    detail: "An upper reed at twice the frequency shares part of the lower reed’s harmonic series. Switch the octave on and off in the listening demo."
+  - heading: "The musician is part of the mechanism"
+    detail: "Listen closely to the onset and release. A spectrum measured in the middle of a note misses much of the player’s articulation."
+  - heading: "Can we build one out of physics?"
+    detail: "A recognisable sound is a useful milestone. To test the underlying model, we also need measurements from real reeds under comparable conditions."
+  - heading: "An instrument worth understanding"
+    detail: "The next time you hear tango, pick out one note and follow the way the player brings it in and lets it go."
+draft: false
 ---
 
 Listen to a tango orchestra for a moment and try to follow just one instrument. Sometimes it marks the rhythm with short, almost percussive bursts. A few bars later it might emerge with a melody that seems to hesitate, stretch and find its way back to the beat. It can sound remarkably fragile or fill a room with a chord. The bandoneon does all this without a bow, a vibrating string or the player's breath.
@@ -48,7 +78,7 @@ Early tango ensembles could include guitars, violins and flutes. The bandoneon g
 
 Try listening to three contrasting styles: Juan D'Arienzo for the rhythmic energy of the orchestra; Aníbal Troilo for the way a bandoneon can shape a melody and its timing; and Piazzolla for an instrument that moves between dance tradition, chamber music and more experimental composition. Listen for changes of role rather than simply asking whether the bandoneon is playing the tune. It may double the violins, answer them, sustain a harmony, mark the beat or remain silent. The same instrument can be part of the rhythmic machinery and an extraordinarily personal musical voice.
 
-[Listen to historical examples and Troilo's playing in the OUP listening guide.](https://blog.oup.com/2016/05/ten-things-you-didnt-know-about-argentine-tango-music/)
+[Hear Troilo and other historical examples in the Oxford University Press listening guide.](https://blog.oup.com/2016/05/ten-things-you-didnt-know-about-argentine-tango-music/)
 
 ## A peculiar keyboard
 
@@ -95,11 +125,11 @@ Octave tuning is not the same as the deliberately beating, slightly detuned voic
 
 A player does more than turn notes on and off. A slowly increasing bellows effort can let a note grow from near silence. A sharp impulse can establish a rhythmic accent. Coordinating the button release with the bellows produces short notes of very different character from a long sustained phrase. The instrument converts these bodily actions into changes in pressure, flow and reed motion.
 
-The onset of a note is a particularly interesting moment. The main bending motion of a free reed dominates its oscillation, but experiments on related instruments have also observed higher bending modes and twisting motions, including during attack. They are possible contributors to the onset of a bandoneon note, not established explanations of every feature of its sound.[11] Bandoneon-specific experiments by Ramos and colleagues measure acoustic sound and pressure together, precisely because an expressive electronic instrument needs to reproduce more than a static spectrum.[12,13] Their measurements used pressure differences of 200, 500 and 800 pascals as approximations of soft, medium and loud playing. Even the largest value is less than one percent of ordinary atmospheric pressure. The relationship varies between notes; these are experimental conditions, not universal playing rules.[12]
+The onset of a note is a particularly interesting moment. The main bending motion of a free reed dominates its oscillation, but experiments on related instruments have also observed higher bending modes and twisting motions, including during attack. They are possible contributors to the onset of a bandoneon note, not established explanations of every feature of its sound.[11] Bandoneon-specific experiments by Ramos and colleagues measure acoustic sound and pressure together, precisely because an expressive electronic instrument needs to reproduce more than a static spectrum.[12,13] Measuring both lets the researchers compare how a change at the bellows shows up in the sound.
 
 ## Can we build one out of physics?
 
-A sampled instrument can replay a recorded note. An acoustic model asks a different question: can we describe the steel, the air, the valves and the surrounding spaces well enough for a recognisable sound to emerge from the equations themselves?
+A sampled instrument can replay a recorded note. A physical simulation asks a different question: can we describe the steel, the air, the valves and the surrounding spaces well enough for a recognisable sound to emerge from the equations themselves?
 
 In the AMI simulation project we are exploring exactly that. Early and later experiments progressively investigate reed motion, aerodynamic forces, acoustic radiation, pressure changes and mechanical details. A convincing pressure-dependent sound has emerged in some listening tests, but it does not establish that the model reproduces a real instrument. In particular, experiments with flexible leather valves and interacting octave reeds remain exploratory. Some plausible models sound too regular; others produce artefacts. A simulation failure can tell us what our assumptions still leave out, rather than establish what real leather or real reeds must do.[15]
 
@@ -120,11 +150,11 @@ The instrument that travelled from Germany to the Río de la Plata is now a prod
 5. Link, K., Wendland, K. *Ten things you didn't know about Argentine tango music*, 2016. [View source](https://blog.oup.com/2016/05/ten-things-you-didnt-know-about-argentine-tango-music/)
 6. Accademia Italiana del Bandoneon. *Technical specifications: physics and mechanics*. [View source](https://www.accademiaitalianadelbandoneon.it/specifiche-tecniche?lang=en)
 7. Cottingham, J. *Acoustics of free-reed instruments*. Physics Today 64, 2011. [View source](https://doi.org/10.1063/1.3563819)
-8. Ricot, D., Caussé, R., Misdariis, N. *Aerodynamic excitation and sound production of blown-closed free reeds without acoustic coupling: The example of the accordion reed*. JASA 117, 2279–2290, 2005. [View source](https://doi.org/10.1121/1.1852546)
+8. Ricot, D., Caussé, R., Misdariis, N. *Aerodynamic excitation and sound production of blown-closed free reeds without acoustic coupling: The example of the accordion reed*. JASA 117, 2279–2290, 2005. [View source](https://pubmed.ncbi.nlm.nih.gov/15898668/)
 9. Baltrusch, M., Schetelich, F., Ziegenhals, G. *Wiederbelebung des 142-tönigen Alfred-Arnold Bandonions*. Institut für Musikinstrumentenbau, 2008. [View source](https://www.ifm-zwota.de/bandonio.pdf)
 10. Vereecke, H. *El sonido característico del bandoneón del taller Alfred Arnold. Estudio organológico preliminar de una selección de instrumentos anteriores a 1940*. Música e Investigación 33 (issue dated 2025; accepted February 2026), 95–122. [View source](https://inmcv.cultura.gob.ar/media/uploads/site-32/multimedia/Musica%20e%20Investigacion/mei_33_2025/06_mei_33_2025_verecke_95-122.pdf)
 11. Cottingham, J. *Modes of reed vibration and transient phenomena in free reed instruments*. Proceedings of Meetings on Acoustics 19, 035061, 2013. [View source](https://doi.org/10.1121/1.4799611)
 12. Ramos, J., Calcagno, E., Vergara, R., Rizza, J., Riera, P. *An Electronic Bandoneon with a Dynamic Sound Synthesis System Based on Measured Acoustic Parameters*. Computer Music Journal 46(1–2), 40–57, 2022. [View source](https://muse.jhu.edu/article/901004)
-13. Ramos, J., Riera, P., Calcagno, E. *An embedded wavetable synthesizer for the electronic bandoneon with parameter mappings based on acoustical measurements*. NIME 2023. [View source](https://doi.org/10.5281/zenodo.11189144)
-14. UNESCO. *The Bandoneon: sound of Tango*. Safeguarding project, 2020–2023. [View source](https://ich.unesco.org/en/project?projectID=00059)
+13. Ramos, J., Riera, P., Calcagno, E. *An embedded wavetable synthesizer for the electronic bandoneon with parameter mappings based on acoustical measurements*. NIME 2023. [View source](https://nime.org/proc/nime2023_23/)
+14. UNESCO. *The Bandoneon: sound of Tango*. Safeguarding project, 2020–2023. [View source](https://ich.unesco.org/en/assistances/the-bandoneon-sound-of-tango-01634)
 15. AMI Simulation. *Bandoneon experiments and research state*. Open research repository. [View source](https://github.com/niwrA/ami-simulation/blob/main/RESEARCH_STATE.md)

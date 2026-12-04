@@ -1,7 +1,7 @@
 ---
 title: "De bandoneon — een instrument dat ademt"
 description: Hoe een Duits vrijetonginstrument de stem van de tango werd en hoe lucht, staal, leer en hout beweging in muziek veranderen.
-date: 2026-12-03
+date: 2026-12-04
 tags: [Muziek, Tango, Akoestiek, Techniek]
 translationKey: bandoneon-an-instrument-that-breathes
 summary: De bandoneon vond zijn muzikale identiteit rond de Río de la Plata. Zijn expressie ontstaat uit de wisselwerking tussen luchtstroming, stalen tongen, octaafstemming, houten kamers en de balgbeweging van de muzikant. Sommige geliefde klankeigenschappen kunnen hun oorsprong hebben in gewone historische productiemethoden.
@@ -24,10 +24,40 @@ plainLanguage:
       paragraphs:
         - Hoe de speler de balg beweegt en knoppen bedient verandert de klank. Kleine constructiedetails spelen ook een rol, al wordt nog onderzocht hoe precies.
   takeaway: De klank ontstaat uit de samenwerking tussen een zorgvuldig gebouwd instrument, bewegende lucht en een muzikant.
+featuredImage: /images/artikelen/bandoneon/bandoneon-workbench.webp
+featuredImageAlt: Illustratie van een houten bandoneon met geopende balg naast een stemplaat op een werkbank.
+featuredImageFocalPoint: 65% 52%
+featuredImageMobileFocalPoint: 62% 52%
+articleRelations:
+  - type: complements
+    article: argentine-tango-conversation
+modelComponent: bandoneon
 modelLimitations:
   - De interactieve illustratie gebruikt een eenvoudige oscillator en synthetische octaafmenging, geen gekalibreerd bandoneonmodel of echte knopindeling.
-  - De drukregeling verbeeldt relatieve inspanning en berekent geen fysische druk of amplitude.
-draft: true
+  - De schuif voor balginspanning regelt alleen het volume. Hij berekent geen luchtdruk of klankverandering.
+outlineNotes:
+  - heading: "Een onverwachte reis"
+    detail: "De Duitse concertina kreeg geleidelijk meer knoppen en verschillende indelingen. Wanneer het instrument precies in Argentinië aankwam, blijft onzeker."
+  - heading: "Een Europees instrument vindt een nieuwe taal"
+    detail: "Luister naar de wisseling van rol: de bandoneon kan de maat markeren, de violen antwoorden of de melodie dragen."
+  - heading: "Een merkwaardig toetsenbord"
+    detail: "De 142 staat voor 71 knoppen in twee richtingen. Bij omkeren van de balg kan de toon veranderen, en daarmee ook de volgende zetting."
+  - heading: "Wat zit er in de doos?"
+    detail: "Drie onderdelen doen verschillend werk: de balg maakt een drukverschil, de knop opent een luchtweg en de tong reageert op de stroming."
+  - heading: "Hoe lucht muziek wordt"
+    detail: "De balg beweegt langzaam. De trillende tong verandert de stroming veel sneller, en die luchtstroming houdt de trilling op gang."
+    diagram: reed-flow
+  - heading: "De klank van een fractie van een millimeter"
+    detail: "In de bastests van Zwota verzwakte een ruimere spleet vooral de hogere boventonen. Dat resultaat geldt voor de onderzochte tongen en zegt nog niet hoe elke bandoneon klinkt."
+  - heading: "Waarom twee tonen als één kunnen klinken"
+    detail: "Een tong op de dubbele frequentie deelt een deel van de harmonischen van de lage tong. Zet het octaaf aan en uit in de luisterproef."
+  - heading: "De muzikant is onderdeel van de mechaniek"
+    detail: "Luister naar de aanspraak en het einde van een toon. Een spectrum midden in de toon mist een groot deel van de articulatie."
+  - heading: "Kunnen we een bandoneon uit natuurkunde bouwen?"
+    detail: "Een herkenbare klank is een nuttige mijlpaal. Om het model zelf te toetsen, zijn ook metingen aan echte tongen onder vergelijkbare omstandigheden nodig."
+  - heading: "Een instrument dat het begrijpen waard is"
+    detail: "Kies bij de volgende tango één toon en luister hoe de speler die laat opkomen en loslaat."
+draft: false
 ---
 
 Luister eens naar een tango-orkest en probeer één instrument te volgen. Soms markeert het ritme met korte, bijna percussieve klanken. Enkele maten later klinkt er een melodie die even lijkt te aarzelen, uit te lopen en vervolgens de maat weer terug te vinden. Het kan verrassend kwetsbaar klinken of een hele ruimte vullen met een akkoord. De bandoneon doet dit zonder strijkstok, snaar of de adem van de muzikant.
@@ -48,7 +78,7 @@ In vroege tango-ensembles kon je gitaren, violen en fluiten horen. Geleidelijk k
 
 Luister eens naar Juan D'Arienzo voor de ritmische energie van het orkest, naar Aníbal Troilo voor de melodische timing en naar Piazzolla voor een instrument dat zich tussen danstraditie, kamermuziek en experiment beweegt. Let niet alleen op wie de melodie speelt. De bandoneon kan de violen ondersteunen of beantwoorden, een harmonie dragen, het ritme markeren of zwijgen. Hetzelfde instrument vormt onderdeel van de ritmische motor én kan een persoonlijke muzikale stem hebben.
 
-[Luister naar historische voorbeelden en Troilo in de luistergids van Oxford University Press.](https://blog.oup.com/2016/05/ten-things-you-didnt-know-about-argentine-tango-music/)
+[Hoor Troilo en andere historische voorbeelden in de luistergids van Oxford University Press.](https://blog.oup.com/2016/05/ten-things-you-didnt-know-about-argentine-tango-music/)
 
 ## Een merkwaardig toetsenbord
 
@@ -95,7 +125,7 @@ Octaafstemming is niet hetzelfde als de bewust iets verschillend gestemde stemme
 
 Een speler schakelt niet alleen tonen in en uit. Met geleidelijk toenemende balgkracht kan een toon uit bijna niets ontstaan. Een korte krachtimpuls kan een ritmisch accent geven. De manier waarop knopbeweging en balgbeweging worden gecoördineerd bepaalt mede de articulatie. De bandoneon zet lichamelijke beweging om in veranderingen van druk, luchtstroming en tongtrilling.
 
-Het begin van een toon is daarbij bijzonder interessant. De belangrijkste buigtrilling van de vrije tong domineert, maar onderzoek aan verwante instrumenten toont ook hogere buigmodi en torsietrillingen, onder andere tijdens de aanspraak. Dit zijn mogelijke bijdragen aan de klankontwikkeling van een bandoneon, geen bewezen verklaring van alle aspecten van zijn klank.[11] Bandoneonspecifiek onderzoek van Ramos en collega's meet geluid en druk gezamenlijk, juist omdat een expressief elektronisch instrument meer dan een statisch spectrum moet reproduceren.[12,13] In hun metingen gebruikten ze drukverschillen van 200, 500 en 800 pascal als benadering van zacht, middelsterk en luid spelen. Zelfs de grootste waarde is minder dan één procent van de normale atmosferische druk. De relatie tussen druk en dynamiek verschilt per toon; het gaat hier om meetcondities, niet om een universele speelregel.[12]
+Het begin van een toon is daarbij bijzonder interessant. De belangrijkste buigtrilling van de vrije tong domineert, maar onderzoek aan verwante instrumenten toont ook hogere buigmodi en torsietrillingen, onder andere tijdens de aanspraak. Dit zijn mogelijke bijdragen aan de klankontwikkeling van een bandoneon, geen bewezen verklaring van alle aspecten van zijn klank.[11] Bandoneonspecifiek onderzoek van Ramos en collega's meet geluid en druk gezamenlijk, juist omdat een expressief elektronisch instrument meer dan een statisch spectrum moet reproduceren.[12,13] Door beide te meten kunnen ze vergelijken hoe een verandering aan de balg terugkomt in het geluid.
 
 ## Kunnen we een bandoneon uit natuurkunde bouwen?
 
@@ -120,11 +150,11 @@ Het instrument dat van Duitsland naar de Río de la Plata reisde is inmiddels he
 5. Link, K., Wendland, K. *Ten things you didn't know about Argentine tango music*, 2016. [Bron bekijken](https://blog.oup.com/2016/05/ten-things-you-didnt-know-about-argentine-tango-music/)
 6. Accademia Italiana del Bandoneon. *Technical specifications: physics and mechanics*. [Bron bekijken](https://www.accademiaitalianadelbandoneon.it/specifiche-tecniche?lang=en)
 7. Cottingham, J. *Acoustics of free-reed instruments*. Physics Today 64, 2011. [Bron bekijken](https://doi.org/10.1063/1.3563819)
-8. Ricot, D., Caussé, R., Misdariis, N. *Aerodynamic excitation and sound production of blown-closed free reeds without acoustic coupling: The example of the accordion reed*. JASA 117, 2279–2290, 2005. [Bron bekijken](https://doi.org/10.1121/1.1852546)
+8. Ricot, D., Caussé, R., Misdariis, N. *Aerodynamic excitation and sound production of blown-closed free reeds without acoustic coupling: The example of the accordion reed*. JASA 117, 2279–2290, 2005. [Bron bekijken](https://pubmed.ncbi.nlm.nih.gov/15898668/)
 9. Baltrusch, M., Schetelich, F., Ziegenhals, G. *Wiederbelebung des 142-tönigen Alfred-Arnold Bandonions*. Institut für Musikinstrumentenbau, 2008. [Bron bekijken](https://www.ifm-zwota.de/bandonio.pdf)
 10. Vereecke, H. *El sonido característico del bandoneón del taller Alfred Arnold. Estudio organológico preliminar de una selección de instrumentos anteriores a 1940*. Música e Investigación 33 (issue dated 2025; accepted February 2026), 95–122. [Bron bekijken](https://inmcv.cultura.gob.ar/media/uploads/site-32/multimedia/Musica%20e%20Investigacion/mei_33_2025/06_mei_33_2025_verecke_95-122.pdf)
 11. Cottingham, J. *Modes of reed vibration and transient phenomena in free reed instruments*. Proceedings of Meetings on Acoustics 19, 035061, 2013. [Bron bekijken](https://doi.org/10.1121/1.4799611)
 12. Ramos, J., Calcagno, E., Vergara, R., Rizza, J., Riera, P. *An Electronic Bandoneon with a Dynamic Sound Synthesis System Based on Measured Acoustic Parameters*. Computer Music Journal 46(1–2), 40–57, 2022. [Bron bekijken](https://muse.jhu.edu/article/901004)
-13. Ramos, J., Riera, P., Calcagno, E. *An embedded wavetable synthesizer for the electronic bandoneon with parameter mappings based on acoustical measurements*. NIME 2023. [Bron bekijken](https://doi.org/10.5281/zenodo.11189144)
-14. UNESCO. *The Bandoneon: sound of Tango*. Safeguarding project, 2020–2023. [Bron bekijken](https://ich.unesco.org/en/project?projectID=00059)
+13. Ramos, J., Riera, P., Calcagno, E. *An embedded wavetable synthesizer for the electronic bandoneon with parameter mappings based on acoustical measurements*. NIME 2023. [Bron bekijken](https://nime.org/proc/nime2023_23/)
+14. UNESCO. *The Bandoneon: sound of Tango*. Safeguarding project, 2020–2023. [Bron bekijken](https://ich.unesco.org/en/assistances/the-bandoneon-sound-of-tango-01634)
 15. AMI Simulation. *Bandoneon experiments and research state*. Open research repository. [Bron bekijken](https://github.com/niwrA/ami-simulation/blob/main/RESEARCH_STATE.md)
