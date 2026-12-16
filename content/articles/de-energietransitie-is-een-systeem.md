@@ -34,7 +34,7 @@ outlineNotes:
   - heading: "Groningen: een vraag die zorgvuldig onderzoek verdient"
     detail: "Drukherstel en cyclische opslag zijn verschillend; simulaties wijzen op mogelijke voordelen van stikstofinjectie maar tonen geen veilige waterstofopslag aan."
   - heading: "Vier strategieën, niet twee kampen"
-    detail: "Vergelijk veel of weinig nieuwe kernenergie in zowel een sterk elektrisch systeem als een systeem met verschillende energiedragers."
+    detail: "Volg vier paden tot 2060. Bouwvertraging kan jarenlang extra stroom vragen, ook als het eindpunt nauwelijks verschilt."
   - heading: "Ontwerp voor een toekomst die we niet kunnen voorspellen"
     detail: "Faseer investeringen, toets alternatieven, waardeer weerbaarheid en leer voordat we onomkeerbare keuzes maken."
 plainLanguage:
@@ -56,9 +56,9 @@ plainLanguage:
   takeaway: "Vraag niet welke technologie wint, maar welke combinatie betaalbare, schone en betrouwbare energie kan leveren onder uiteenlopende toekomstige omstandigheden."
 modelComponent: energy-system
 modelLimitations:
-  - "De berekening is een voorwaardelijke stresstest met een constant tekort, geen voorspelling of uurmodel voor voorzieningszekerheid."
-  - "Alle vermogens, rendementen en toekomstige kostenaannames zijn aanpasbare illustraties, geen nationale projectramingen."
-  - "Het model negeert netbeperkingen, variabele laadtoestand, kosten van omzettingsinstallaties, dispatch en weerscorrelatie."
+  - "De langetermijnpaden vergelijken jaarenergie en één voorbeeld van een winterpiek; ze geven geen uurmodel voor leveringszekerheid of prognose."
+  - "De winterstresstest en warmteverkenner berekenen energie en vermogen onder gekozen voorwaarden. De aannames zijn illustratief, met uitzondering van de bronvermelde scenariostartwaarden."
+  - "De modellen ramen geen systeemkosten of emissies en simuleren geen netcongestie, uitval, weerscorrelatie of bedrijfsvoering per uur."
 ---
 
 Wanneer het over de toekomst van energie gaat, ontstaan al snel herkenbare kampen. Sommigen zijn vóór kernenergie, anderen zijn ertegen. Sommigen verwachten dat wind en zon op termijn bijna alle andere technologieën overbodig maken. Anderen zien waterstof als oplossing, of juist als een afleiding. Hoe meer ik me in deze vragen verdiep, hoe minder overtuigd ik raak van de waarde van zulke standpunten op zichzelf. Ze suggereren vaak een zekerheid over een vraagstuk dat aanzienlijk groter is dan de technologie die wordt verdedigd.
@@ -133,8 +133,10 @@ Waterstof is een energiedrager, geen primaire energiebron. Zuivere waterstof kan
 
 Stel dat we na de productie die in een scenario al actief is zeven dagen lang een resterend elektriciteitstekort van 5 GW hebben. Dat is 840 GWh elektriciteit. Een vier-uursbatterij met 5 GW ontlaadvermogen bevat 20 GWh bruikbare energie: minder dan 3% van de behoefte. Om 840 GWh uitsluitend met waterstof te leveren bij een illustratief omzettingsrendement van 50%, moet de brandstofvoorraad 1.680 GWh waterstofenergie bevatten. Bij een elektrolyserrendement van 70% is daarvoor eerder 2.400 GWh elektriciteit nodig, nog zonder overige verliezen. De vier geplande HyStock-cavernes bij Zuidwending hebben samen ongeveer 900 GWh waterstofenergie, niet elektriciteit; bovendien kan de industrie een deel ervan gebruiken.[25,26]
 
+:::ModelDisclosure{title="Interactief model: een week met weinig wind" description="Bereken hoeveel opslag en laadenergie een stroomtekort vraagt." locale="nl"}
 ::EnergySystemExplorer{locale="nl"}
 ::
+:::
 
 Deze berekeningen zijn voorwaardelijk en vormen geen prognose van de Nederlandse vraag of pleidooi voor een batterij of caverne van die omvang. In het model kunnen we het tekort, de duur, extra beschikbaar vermogen, betrouwbare import, flexibiliteit en de opslagmix veranderen. Het maakt het onderscheid tussen opgeslagen energie, ontlaadvermogen en benodigde laadenergie zichtbaar. Als we 2 GW van het tekort kunnen vermijden met extra betrouwbare levering, opgeslagen warmte of flexibel verbruik, resteert in zeven dagen 504 GWh. Een grote reactor, batterij, interconnector of warmtebuffer kan allemaal helpen, maar wel op verschillende voorwaarden.
 
@@ -158,6 +160,13 @@ In Denemarken beschikt Vojens over een seizoensopslag met ongeveer 200.000 kubie
 
 Dat pleit voor regionaal ontwerp. In dichtbebouwde wijken nabij geschikte bronnen kan een warmtenet aantrekkelijk zijn. Goed geïsoleerde woningen met voldoende netcapaciteit kunnen juist uitstekend gebruikmaken van individuele warmtepompen. Sommige gebieden kunnen tijdelijk gebaat zijn bij hybride verwarming of een strategisch behouden gasvoorziening. Elektrificatie is vaak efficiënt; de beslissing om infrastructuur te behouden, herbestemmen of af te bouwen is een afzonderlijke afweging van systeemkosten en weerbaarheid.
 
+De warmteverkenner houdt de geleverde warmte gelijk. Hij vergelijkt hoeveel stroom en vermogen nodig zijn vóór en tijdens de kou. Verkort bijvoorbeeld de laadtijd: dezelfde buffer die op de koude dag uitkomst biedt, kan vooraf meer laadvermogen vragen dan het net op dat moment kan leveren.
+
+:::ModelDisclosure{title="Interactief model: warmte tijdens een koude periode" description="Vergelijk een warmtepomp, warmteopslag en een batterij bij dezelfde warmtevraag." locale="nl"}
+::EnergyHeatBuffer{locale="nl"}
+::
+:::
+
 ## Groningen: een vraag die zorgvuldig onderzoek verdient
 
 De geplande HyStock-zoutcavernes bij Zuidwending in Groningen zijn niet het voormalige Groningen-gasveld. Een uitgeproduceerd reservoir bestaat uit poreus gesteente met restgas, niet uit een grote holle ruimte. Het Nederlandse programma voor de diepe ondergrond onderzoekt zoutcavernes en op termijn ook uitgeproduceerde gasvelden.[36] Die laatste kunnen een aanzienlijke opslagcapaciteit bieden, maar menging, microbiële reacties, integriteit van putten en afsluitende lagen, gedrag van breuken en injectie- en onttrekkingsdebieten moeten per locatie worden onderzocht.
@@ -178,6 +187,15 @@ In plaats van één scenario voor en één scenario tegen kernenergie kunnen we 
 | Beperkte nieuwe kernenergie | C: hernieuwbaar en elektrificatie | D: hernieuwbaar in een gediversifieerd systeem |
 
 Dit zijn vergelijkingshypothesen, geen elkaar uitsluitende ideologieën. A en B hebben meer bouw- en financieringsrisico en hebben mogelijk minder langdurige elektriciteitsopslag nodig. C en D kunnen sneller inspelen op dalende kosten van hernieuwbare energie en opslag, maar vereisen geloofwaardige oplossingen voor langdurige tekorten. B en D kunnen met warmte en andere energiedragers de netdruk deels verlichten, maar extra netten moeten hun investerings- en onderhoudskosten rechtvaardigen. Geen van de vier is automatisch de veiligste of goedkoopste keuze.
+
+De verkenner volgt de vier combinaties van 2025 tot 2060. Ze beginnen met dezelfde onderliggende vraag. Je kunt aanpassen hoeveel daarvan in de geïntegreerde varianten via andere energiedragers wordt geleverd. Zet de bouw van kerncentrales bijvoorbeeld vijf jaar later en bekijk de opgetelde restvraag. Twee paden kunnen in 2050 bijna gelijk eindigen en onderweg toch aanzienlijk verschillende hoeveelheden stroom uit andere bronnen nodig hebben gehad. Met vertraging van wind en zon kun je dezelfde vraag aan de andere kant stellen.
+
+:::ModelDisclosure{title="Interactief model: vier strategieën tot 2060" description="Vergelijk jaaropwek, resterende stroomvraag en de winterpiek terwijl installaties in gebruik komen." locale="nl" open=true}
+::EnergyTransitionPaths{locale="nl"}
+::
+:::
+
+Een jaarbalans vertelt ons niet op welke uren er een tekort is. De koude avond in de verkenner stelt een aparte vraag, met hetzelfde opgestelde vermogen en een aangenomen winterpiek. Wil je deze uitkomst gebruiken voor de eerdere winterstresstest, trek er dan eerst het betrouwbare vermogen en de import vanaf die de grafiek niet meerekent. Als het resterende tekort meerdere dagen zou aanhouden, kun je in de stresstest zien wat het vraagt om dat te overbruggen. De modellen bepalen niet welk pad het goedkoopst is of een gegeven uitstootdoel haalt.
 
 Een verdedigbaar rekenmodel optimaliseert over meerdere jaren de vraag en productie per uur bij gelijke eisen aan betrouwbaarheid en emissies, met variatie in weer en vraag, lokale netknelpunten, beschikbaar vermogen en import, projectfinanciering, cumulatieve uitstoot en realistische bouwtijden. Het neemt Europese weerscorrelatie, uitval en gemeenschappelijke kwetsbaarheden, alternatieve netarchitecturen, industriële warmte en grondstoffen, en de verdeling van kosten over gebruikers mee. Het vergelijkt gelijke geleverde diensten, niet gelijke brutohoeveelheden elektriciteit. Integrale scenario's van TNO onderscheiden al klimaatneutraliteit van een volledig fossielvrij systeem; het uitsluiten van alle fossiele koolstofdragers vergroot de behoefte aan schone elektriciteit, waterstof en alternatieve grondstoffen aanzienlijk.[35]
 

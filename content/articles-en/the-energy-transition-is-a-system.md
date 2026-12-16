@@ -34,7 +34,7 @@ outlineNotes:
   - heading: "Groningen: a question worth investigating carefully"
     detail: "Pressure restoration and cyclic gas storage are distinct; modelling indicates potential benefits from nitrogen injection but cannot establish safe hydrogen storage."
   - heading: "Four strategies, not two camps"
-    detail: "Compare more or less new nuclear in both electricity-heavy and multi-carrier architectures, using equal reliability and emissions constraints."
+    detail: "Follow four paths to 2060. Construction delays can leave a large cumulative gap even if the endpoints look alike."
   - heading: "Design for a future we cannot predict"
     detail: "Stage investments, verify alternatives, value resilience and learn before irreversible commitments."
 plainLanguage:
@@ -56,9 +56,9 @@ plainLanguage:
   takeaway: "Do not ask which technology wins. Ask which combination delivers affordable, clean and dependable energy under different future conditions."
 modelComponent: energy-system
 modelLimitations:
-  - "The calculator is a conditional, constant-gap stress test, not a forecast or hourly adequacy model."
-  - "All capacities, efficiencies and future cost inputs are adjustable illustrative assumptions, not estimates of a national build plan."
-  - "It ignores network constraints, state-of-charge variability, conversion equipment cost, dispatch and weather correlation."
+  - "The long term paths compare annual energy and one illustrative winter peak, not hourly adequacy or a forecast."
+  - "The winter and heat models show conditional power and energy requirements. Assumptions are illustrative, apart from the cited scenario starting values."
+  - "The models do not estimate system costs or emissions and do not simulate network congestion, plant outages, weather correlation or hourly operation."
 ---
 
 Whenever the future of energy is discussed, the conversation tends to divide into familiar camps. Some are for nuclear power, others are against it. Some believe that wind and solar energy will eventually make almost every other technology unnecessary. Others see hydrogen as a solution, or as a distraction. The more I look into these questions, the less confident I become that such positions are meaningful in isolation. They often imply certainty about a problem that is considerably larger than the technology being defended.
@@ -133,8 +133,10 @@ Hydrogen is an energy carrier, not a primary source. Pure hydrogen can be compre
 
 Consider a hypothetical residual electricity shortage of 5 GW for seven days, after the generation already operating in the scenario. That means 840 GWh of electricity. A four-hour battery sized only to deliver 5 GW contains 20 GWh of usable energy: less than 3% of the requirement. To deliver 840 GWh entirely using hydrogen at an illustrative 50% conversion efficiency, the fuel reserve would need to contain 1,680 GWh of hydrogen energy. At 70% electrolysis efficiency the prior electricity input would be 2,400 GWh, before other losses. HyStock's planned four caverns at Zuidwending are together about 900 GWh of hydrogen energy, not electricity; parts may also serve industry.[25,26]
 
+:::ModelDisclosure{title="Interactive model: a week with little wind" description="Estimate storage and charging energy for a given shortfall." locale="en"}
 ::EnergySystemExplorer{locale="en"}
 ::
+:::
 
 These calculations are conditional, not a projection of Dutch demand or an argument that we should build a battery or cavern of that size. The model lets us change the shortage, duration, available firm contribution, dependable import, flexibility and storage mix. It makes the distinction between stored energy, discharge power and electricity required to charge the reserve visible. If 2 GW of the gap can be avoided by extra dependable supply, stored heat or flexible demand, the remaining seven-day shortage is 504 GWh. A large reactor, a battery, an interconnector or a heat store can all help, but on different terms.
 
@@ -158,6 +160,13 @@ In Denmark, Vojens has a seasonal hot-water store of approximately 200,000 cubic
 
 This suggests regional design. Dense districts near appropriate heat sources may favour heat networks. Well-insulated homes with sufficient network capacity may be best served by individual heat pumps. Some locations may temporarily benefit from hybrid heating or from a strategically retained gas supply. Electrification is often efficient; the decision to retain, repurpose or retire infrastructure is a separate system-cost and resilience question.
 
+The heat calculator holds delivered heat constant and compares electricity use and the power needed before and during the cold spell. Try shortening the charging window: the same heat buffer can be attractive on the cold day and still require more capacity than the grid can spare beforehand.
+
+:::ModelDisclosure{title="Interactive model: heating through a cold spell" description="Compare direct heat pumps, a heat store and a battery for the same heat demand." locale="en"}
+::EnergyHeatBuffer{locale="en"}
+::
+:::
+
 ## Groningen: a question worth investigating carefully
 
 The planned HyStock salt caverns near Zuidwending in Groningen are not the former Groningen natural gas reservoir. A depleted reservoir is porous rock containing residual gas, not a giant hollow space. The Netherlands' deep underground programme is investigating both salt caverns and, in the longer term, depleted gas fields.[36] The latter could offer substantial capacity, but hydrogen mixing, microbial reactions, well and seal integrity, fault behaviour and injection/withdrawal rates must be investigated for individual sites.
@@ -178,6 +187,15 @@ Instead of one pro-nuclear and one anti-nuclear scenario, consider a two-dimensi
 | Limited new nuclear | C: renewables plus electrification | D: renewables in a diversified system |
 
 These are comparison hypotheses, not mutually exclusive ideologies. A and B have greater construction and financing exposure and may need less long-duration electricity storage. C and D can adapt more quickly to falling renewable and storage costs but require credible arrangements for extended shortages. B and D may relieve some grid pressure through heat, hydrogen and other carriers, but their additional networks must justify capital and maintenance expenditure. None is automatically safest or cheapest.
+
+The explorer follows the four combinations from 2025 to 2060. Give them the same underlying demand, then vary how much of it the integrated paths serve through other energy carriers. One useful experiment is to delay new reactors by five years and switch to cumulative residual demand. Two paths can look similar in 2050 while having needed quite different amounts of electricity from other sources along the way. Delaying wind and solar lets you run the same test from the other direction.
+
+:::ModelDisclosure{title="Interactive model: four strategies to 2060" description="Compare annual generation, remaining electricity demand and a winter peak as projects come online." locale="en" open=true}
+::EnergyTransitionPaths{locale="en"}
+::
+:::
+
+The annual comparison cannot show which hours a country would be short of power. The cold-evening view asks a separate question, using the same installed capacity and an assumed winter peak. To use that view as a starting point for the earlier stress test, first account for dependable generation and imports that the cold-evening chart leaves out. If you expect a residual shortfall to persist for several days, use that smaller gap in the stress test to see what it would take to cover it. The models do not settle which path costs least or meets a given emissions target.
 
 A defensible model would optimise multiple years of hourly demand and generation using consistent reliability and emissions limits, climate and demand variation, location-specific network bottlenecks, firm capacity and import availability, project financing, cumulative emissions and realistic construction timing. It should include European weather correlation, outages and common-mode failures, alternative grid architectures, industrial heat and feedstocks, and the distribution of consumer costs. It should compare an identical set of services rather than identical amounts of gross electricity. TNO's integrated scenarios already distinguish climate neutrality from a fully fossil-free energy system; eliminating every fossil carbon carrier adds substantial demands for clean electricity, hydrogen and alternative feedstocks.[35]
 
