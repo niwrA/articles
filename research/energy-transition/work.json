@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 5,
+  "kind": "delivery-work",
+  "id": "niwra.articles.energy-transition.work",
+  "lineage": {
+    "workspaceId": "niwra.articles.energy-transition",
+    "repository": "niwrA/articles",
+    "path": "research/energy-transition/workspace.json"
+  },
+  "cards": [
+    {
+      "id": "energy-research",
+      "kind": "task",
+      "title": "Initial research and source register",
+      "description": "Gather and classify the initial sources. First register exists; factual review remains independent.",
+      "status": "verification",
+      "priority": "high",
+      "owner": "",
+      "dependencies": [],
+      "links": [
+        {
+          "kind": "capability",
+          "id": "energy.article.research"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-16T15:11:21.405Z",
+          "action": "created",
+          "changes": []
+        }
+      ],
+      "prerequisites": [],
+      "execution": {
+        "mode": "preferred",
+        "resource": "ai"
+      }
+    },
+    {
+      "id": "energy-draft",
+      "kind": "story",
+      "title": "First NL/EN draft",
+      "description": "Prepare two equivalent manuscripts with progressive reading metadata, numerical examples, and references.",
+      "status": "verification",
+      "priority": "high",
+      "owner": "",
+      "dependencies": [],
+      "links": [
+        {
+          "kind": "capability",
+          "id": "energy.article.write"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-16T15:11:21.405Z",
+          "action": "created",
+          "changes": []
+        }
+      ],
+      "prerequisites": [
+        "energy-research"
+      ],
+      "execution": {
+        "mode": "preferred",
+        "resource": "ai"
+      }
+    },
+    {
+      "id": "energy-calculator",
+      "kind": "story",
+      "title": "Conditional winter stress calculator",
+      "description": "Provide adjustable inputs, expose energy vs power vs fuel and include independent arithmetic tests.",
+      "status": "verification",
+      "priority": "high",
+      "owner": "",
+      "dependencies": [],
+      "links": [
+        {
+          "kind": "capability",
+          "id": "energy.article.stressTest"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-16T15:11:21.405Z",
+          "action": "created",
+          "changes": []
+        }
+      ],
+      "prerequisites": [],
+      "execution": {
+        "mode": "preferred",
+        "resource": "ai"
+      }
+    },
+    {
+      "id": "energy-editorial",
+      "kind": "task",
+      "title": "Author editorial review",
+      "description": "Author validates title, thesis, tone, outline and scope; correct overstatements. No implicit approval.",
+      "status": "todo",
+      "priority": "high",
+      "owner": "",
+      "dependencies": [],
+      "links": [
+        {
+          "kind": "capability",
+          "id": "energy.article.review"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-16T15:11:21.405Z",
+          "action": "created",
+          "changes": []
+        }
+      ],
+      "prerequisites": [
+        "energy-draft"
+      ],
+      "execution": {
+        "mode": "preferred",
+        "resource": "human"
+      }
+    },
+    {
+      "id": "energy-expert",
+      "kind": "task",
+      "title": "Check technical evidence",
+      "description": "Recheck primary sources, storage and grid engineering details, dated policy and Groningen limits; seek field expertise as appropriate.",
+      "status": "todo",
+      "priority": "high",
+      "owner": "",
+      "dependencies": [],
+      "links": [
+        {
+          "kind": "capability",
+          "id": "energy.article.review"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-16T15:11:21.405Z",
+          "action": "created",
+          "changes": []
+        }
+      ],
+      "prerequisites": [
+        "energy-research",
+        "energy-draft"
+      ],
+      "execution": {
+        "mode": "preferred",
+        "resource": "ai"
+      }
+    },
+    {
+      "id": "energy-visual",
+      "kind": "task",
+      "title": "Cover and layout review",
+      "description": "Create a topic-specific cover, inspect all reading modes on desktop/mobile and check accessibility; no publication until accepted.",
+      "status": "todo",
+      "priority": "normal",
+      "owner": "",
+      "dependencies": [],
+      "links": [
+        {
+          "kind": "capability",
+          "id": "energy.article.write"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-16T15:11:21.405Z",
+          "action": "created",
+          "changes": []
+        }
+      ],
+      "prerequisites": [
+        "energy-draft",
+        "energy-calculator"
+      ],
+      "execution": {
+        "mode": "preferred",
+        "resource": "ai"
+      }
+    },
+    {
+      "id": "energy-model",
+      "kind": "story",
+      "title": "Full system modelling follow-up",
+      "description": "Optional extension; build comparable hourly, geographic and uncertainty scenarios only after data, assumptions and constraints are reviewed.",
+      "status": "todo",
+      "priority": "normal",
+      "owner": "",
+      "dependencies": [],
+      "links": [
+        {
+          "kind": "capability",
+          "id": "energy.article.compare"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-16T15:11:21.405Z",
+          "action": "created",
+          "changes": []
+        }
+      ],
+      "prerequisites": [
+        "energy-expert"
+      ],
+      "execution": {
+        "mode": "preferred",
+        "resource": "ai"
+      }
+    },
+    {
+      "id": "energy-publish",
+      "kind": "story",
+      "title": "Approve and publish exact version",
+      "description": "Change draft flags after author approval, run content/build checks, merge and verify live EN/NL pages separately.",
+      "status": "todo",
+      "priority": "high",
+      "owner": "",
+      "dependencies": [],
+      "links": [
+        {
+          "kind": "capability",
+          "id": "energy.article.publish"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-16T15:11:21.405Z",
+          "action": "created",
+          "changes": []
+        }
+      ],
+      "prerequisites": [
+        "energy-editorial",
+        "energy-expert",
+        "energy-visual"
+      ],
+      "execution": {
+        "mode": "preferred",
+        "resource": "human"
+      }
+    }
+  ]
+}

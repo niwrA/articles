@@ -42,6 +42,7 @@ const openFull = () => {
         <AiInvestmentExplorer v-else-if="article.modelComponent==='ai-investment-system'" :locale="locale" view="compute" />
         <KnowledgeLayerExplorer v-else-if="article.modelComponent==='knowledge-layer'" :locale="locale" />
         <AiEnergyExplorer v-else-if="article.modelComponent==='ai-energy'" :locale="locale" />
+        <EnergySystemExplorer v-else-if="article.modelComponent==='energy-system'" :locale="locale" />
         <AdaptiveCognitionLab v-else-if="article.modelComponent==='adaptive-cognition'" :locale="locale" />
         <AgentAuthorizationLab v-else-if="article.modelComponent==='agent-authorization'" :locale="locale" />
         <CapabilityAtlasEmbed v-else-if="article.modelComponent==='capability-atlas'" :locale="locale" compact />

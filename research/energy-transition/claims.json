@@ -1,0 +1,234 @@
+{
+  "asOf": "2026-12-16",
+  "scope": "Initial research for the two article drafts. These classifications are editorial, not independent review or expert certification.",
+  "records": [
+    {
+      "id": "nuclear-cost",
+      "kind": "model-result",
+      "claim": "TNO high-demand nuclear/offshore wind exchange yields 0.01–0.04% annual system-cost difference; lower industrial demand case +€0.8bn/year for nuclear.",
+      "sourceUrls": [
+        "https://www.tno.nl/nl/newsroom/2025/10/kernenergie-systeemkosten/"
+      ],
+      "qualification": "Conditional on scenarios, equal generation and input costs; no universal optimum."
+    },
+    {
+      "id": "nuclear-policy",
+      "kind": "observation",
+      "claim": "Dutch government targets 7 GW nuclear by 2050 and is exploring Terneuzen for first two large reactors.",
+      "sourceUrls": [
+        "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/11/kabinet-kiest-terneuzen-als-locatie-voor-nieuwe-kerncentrales"
+      ],
+      "qualification": "Policy ambition/location decision is not a commissioned project."
+    },
+    {
+      "id": "france",
+      "kind": "observation",
+      "claim": "France: nuclear 68.1% and low-carbon 95.2% of generation in 2025; fleet availability 54% in 2022.",
+      "sourceUrls": [
+        "https://assets.rte-france.com/analyse-et-donnees/2026-04/RTE%20-%20Annual%20electricity%20review%202025%20-%20Full%20report_0.pdf",
+        "https://assets.rte-france.com/analyse-et-donnees/2023-08/Bilan%20%C3%A9lectrique%202022%20synth%C3%A8se%20GB_version_finale%20%281%29.pdf"
+      ],
+      "qualification": "Different years; existing fleet economics not comparable directly to new build; correlated outages possible."
+    },
+    {
+      "id": "partners",
+      "kind": "observation",
+      "claim": "Belgian Doel 4/Tihange 3 framework to 2035 and international nuclear cooperation.",
+      "sourceUrls": [
+        "https://world-nuclear.org/information-library/country-profiles/countries-a-f/belgium",
+        "https://www.government.nl/documents/2026/12/2/joint-declaration-government-consultations-france-netherlands",
+        "https://www.belganewsagency.eu/belgium-and-the-netherlands-agree-closer-nuclear-cooperation"
+      ],
+      "qualification": "Further extensions/industrial coordination are not completed projects."
+    },
+    {
+      "id": "california",
+      "kind": "observation",
+      "claim": "CA battery power grew from <0.7 GW in 2019 to >23 GW by mid-2026; gas 30.38% of 2025 system mix, imports ~23%.",
+      "sourceUrls": [
+        "https://www.energy.ca.gov/data-reports/energy-almanac/california-electricity-data/california-energy-storage-system-survey",
+        "https://www.energy.ca.gov/data-reports/energy-almanac/california-electricity-data/2025-total-system-electric-generation"
+      ],
+      "qualification": "Power not duration; reporting changed June 2026; statistics include net imports but exclude smaller units."
+    },
+    {
+      "id": "china",
+      "kind": "observation",
+      "claim": "China clean electricity share 42% in 2025; 1 GWh flow battery commissioned December 2025.",
+      "sourceUrls": [
+        "https://ember-energy.org/countries-and-regions/china/",
+        "https://iea.blob.core.windows.net/assets/d24ccc77-ef68-491c-848d-b9c0ec0c484b/TheStateofEnergyInnovation2026.pdf"
+      ],
+      "qualification": "Different metrics; China is not a transferable cost proxy."
+    },
+    {
+      "id": "battery-cost",
+      "kind": "observation",
+      "claim": "2026 worldwide average turnkey battery system price $109/kWh, regional variation.",
+      "sourceUrls": [
+        "https://about.bnef.com/insights/commodities/energy-storage-costs-2026/"
+      ],
+      "qualification": "Market survey; not Dutch project capex or long-duration storage cost."
+    },
+    {
+      "id": "infrastructure",
+      "kind": "model-result",
+      "claim": "FIEN 2026 estimates €235bn net infrastructure investment 2026–2040, about €212bn electricity; €9–33bn potential onshore grid investment reduction.",
+      "sourceUrls": [
+        "https://www.netbeheernederland.nl/publicatie/fien-2026"
+      ],
+      "qualification": "2026 prices and uncertain projections; gross grid reduction not total system savings."
+    },
+    {
+      "id": "queues",
+      "kind": "observation",
+      "claim": "Mid-2026 consumption queue 15,498 requests, 9.986 GW; feed-in 8,558, 5.693 GW.",
+      "sourceUrls": [
+        "https://www.netbeheernederland.nl/feiten-en-cijfers"
+      ],
+      "qualification": "Outstanding requested transport capacity, not realised simultaneous loads."
+    },
+    {
+      "id": "adequacy",
+      "kind": "model-result",
+      "claim": "TenneT 2026 models 37–46 expected hours of shortage by 2035 absent additional measures.",
+      "sourceUrls": [
+        "https://nieuw.solar365.nl/365-nl/_sitefiles/file/rapport-monitor-voorzieningszekerheid-2026.pdf"
+      ],
+      "qualification": "Probabilistic adequacy, not observed or forecast widespread blackout."
+    },
+    {
+      "id": "iberia",
+      "kind": "observation",
+      "claim": "Iberian investigation identifies interacting oscillation, voltage/reactive control and cascading disconnections.",
+      "sourceUrls": [
+        "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/"
+      ],
+      "qualification": "Not attributed solely to renewable energy or nuclear availability."
+    },
+    {
+      "id": "australia",
+      "kind": "observation",
+      "claim": "AEMO supports high renewables with stability equipment; zero synchronous generation operation deferred to late 2028.",
+      "sourceUrls": [
+        "https://www.aemo.com.au/-/media/files/major-publications/tpss/2026/2026-transition-plan-for-system-security.pdf"
+      ],
+      "qualification": "Conditional plan, not achieved operation."
+    },
+    {
+      "id": "norned",
+      "kind": "observation",
+      "claim": "NorNed rating 700 MW.",
+      "sourceUrls": [
+        "https://www.statnett.no/en/The-power-system/interconnectors/"
+      ],
+      "qualification": "Physical cable capacity, not guaranteed import during shortages."
+    },
+    {
+      "id": "gas-network",
+      "kind": "observation",
+      "claim": "Dutch Hynetwork >50% pipeline reuse; approved German hydrogen network 9,040 km, ~60% conversion, €18.9bn expected.",
+      "sourceUrls": [
+        "https://www.hynetwork.nl/waterstofnetwerk-nederland",
+        "https://www.bundesnetzagentur.de/EN/Areas/Energy/HydrogenCoreNetwork/start.html"
+      ],
+      "qualification": "Backbone not residential distribution; planned not completed."
+    },
+    {
+      "id": "residential",
+      "kind": "model-result",
+      "claim": "Kiwa finds technical compatibility conditional on conversion, Rosenow meta-review finds broad domestic hydrogen heating generally not cost-optimal.",
+      "sourceUrls": [
+        "https://www.netbeheernederland.nl/sites/default/files/Toekomstbestendige_gasdistributienetten_133.pdf",
+        "https://www.nationaalwaterstofprogramma.nl/themas/thema%2Bgebouwde%2Bomgeving/default.aspx",
+        "https://doi.org/10.1016/j.crsus.2023.100010"
+      ],
+      "qualification": "Compatibility is not affordability; potential niche/peak applications not ruled out."
+    },
+    {
+      "id": "green-gas",
+      "kind": "observation",
+      "claim": "Dutch green-gas obligation begins 2027, ~1%, rising to ~5% from 2031.",
+      "sourceUrls": [
+        "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/08/vanaf-1-januari-2027-deel-leveringen-gas-verduurzaamd"
+      ],
+      "qualification": "Policy, not guaranteed sustainable supply for all gas demand."
+    },
+    {
+      "id": "hystock",
+      "kind": "observation",
+      "claim": "Four planned caverns ~900 GWh H2 energy; first around 2031.",
+      "sourceUrls": [
+        "https://www.hystock.nl/over-hystock/het-project",
+        "https://zoek.officielebekendmakingen.nl/kst-36850-XXIII-6.html"
+      ],
+      "qualification": "Conditional planning; not electrical output, no exclusive allocation."
+    },
+    {
+      "id": "carriers",
+      "kind": "observation",
+      "claim": "Chemical carriers differ by final use, processing, loss and transport.",
+      "sourceUrls": [
+        "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2024/Sep/IRENA_Shaping_sustainable_hydrogen_value_chains_2024.pdf"
+      ],
+      "qualification": "No specific cost or conversion ranking assumed."
+    },
+    {
+      "id": "thermal",
+      "kind": "observation",
+      "claim": "Vojens has ~200,000 m³ pit heat storage; Middenmeer high-temperature aquifer storage pilot.",
+      "sourceUrls": [
+        "https://orbit.dtu.dk/files/407074021/1-s2.0-S2352152X25022170-main.pdf",
+        "https://www.rvo.nl/sites/default/files/2023-06/Routekaart-Energieopslag.pdf",
+        "https://cedelft.eu/publications/potential-for-residential-decarbonisation-despite-grid-congestion/"
+      ],
+      "qualification": "Heat-specific; not directly usable electrical energy; context-specific performance."
+    },
+    {
+      "id": "groningen",
+      "kind": "model-result",
+      "claim": "TNO July 2026 nitrogen pressure-restoration model suggests net seismicity reduction; SodM has not established safety of actual injection.",
+      "sourceUrls": [
+        "https://www.tno.nl/nl/newsroom/2026/07/onderzoek-effecten-stikstofinjectie",
+        "https://www.sodm.nl/sectoren/gaswinning-groningen/injectie-in-het-groningen-gasveld",
+        "https://www.sodm.nl/documenten/vraag-en-antwoord/groningen/hoe-kan-het-zo-beven-terwijl-er-minder-wordt-gewonnen"
+      ],
+      "qualification": "No field trial; no demonstration of cyclic H2 safety; no endorsement of reinjection."
+    },
+    {
+      "id": "porous-storage",
+      "kind": "observation",
+      "claim": "Austria reported H2 storage/recovery demonstration; a depleted-reservoir model found less thermal stress for H2 than CO2 and methane.",
+      "sourceUrls": [
+        "https://doi.org/10.1016/j.ijhydene.2024.02.189",
+        "https://www.uss-2030.at/en/public-relations/press-releases/seasonal-electricity-storage-in-the-form-of-hydrogen-ready-for-scale-up-1",
+        "https://www.rvo.nl/sites/default/files/2026-04/Concept-NRD-Programma-DGDO.pdf"
+      ],
+      "qualification": "Mixed evidence: model and operator demo; not transferable to Groningen."
+    },
+    {
+      "id": "stress-test",
+      "kind": "assumption",
+      "claim": "5 GW for 7 days, 50% power conversion, 70% electrolysis: 840 GWh electricity, 1680 GWh H2, 2400 GWh input.",
+      "sourceUrls": [],
+      "qualification": "Arithmetic illustrative assumptions, not forecast. Other losses and power constraints excluded."
+    },
+    {
+      "id": "four-scenarios",
+      "kind": "hypothesis",
+      "claim": "Four combinations of nuclear investment and carrier integration should be compared under equal constraints.",
+      "sourceUrls": [
+        "https://www.tno.nl/nl/newsroom/2025/10/kernenergie-systeemkosten/",
+        "https://www.tno.nl/en/sustainable/system-solutions-environment/transition-pathways/scenarios-climate-neutral-energy-system"
+      ],
+      "qualification": "No quantitative ranking or equivalent reliability demonstrated."
+    },
+    {
+      "id": "thesis",
+      "kind": "judgement",
+      "claim": "Choose an adaptable energy architecture rather than commit to technology camps.",
+      "sourceUrls": [],
+      "qualification": "Author's argument for review; not a scientific finding."
+    }
+  ]
+}

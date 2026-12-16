@@ -1,0 +1,961 @@
+{
+  "version": 1,
+  "name": "Interactive Thought — Energy transition",
+  "terms": [
+    {
+      "id": "energy.article.Question",
+      "name": "Research question",
+      "description": "The question and policy context being examined.",
+      "synonyms": [],
+      "status": "draft",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "scope"
+        ]
+      }
+    },
+    {
+      "id": "energy.article.Evidence",
+      "name": "Evidence register",
+      "description": "Source-linked observations with explicit validity, uncertainty and provenance.",
+      "synonyms": [],
+      "status": "draft",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "claim": {
+                  "type": "string"
+                },
+                "sourceUrls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "kind": {
+                  "enum": [
+                    "observation",
+                    "model-result",
+                    "assumption",
+                    "hypothesis",
+                    "judgement"
+                  ]
+                },
+                "qualification": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "claim",
+                "sourceUrls",
+                "kind",
+                "qualification"
+              ]
+            }
+          }
+        },
+        "required": [
+          "records"
+        ]
+      }
+    },
+    {
+      "id": "energy.article.Requirements",
+      "name": "System requirements",
+      "description": "Services and constraints against which alternatives are compared.",
+      "synonyms": [],
+      "status": "draft",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "services",
+          "constraints"
+        ]
+      }
+    },
+    {
+      "id": "energy.article.Scenario",
+      "name": "Scenario assumptions",
+      "description": "An illustrative constant-shortfall experiment (not a national forecast).",
+      "synonyms": [],
+      "status": "draft",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "gapGW": {
+            "type": "number",
+            "minimum": 0
+          },
+          "days": {
+            "type": "number",
+            "minimum": 1
+          },
+          "firmGW": {
+            "type": "number",
+            "minimum": 0
+          },
+          "importsGW": {
+            "type": "number",
+            "minimum": 0
+          },
+          "shiftGW": {
+            "type": "number",
+            "minimum": 0
+          },
+          "batterySharePercent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "batteryRoundTripPercent": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "electrolysisPercent": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "generationPercent": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "gapGW",
+          "days",
+          "firmGW",
+          "importsGW",
+          "shiftGW",
+          "batterySharePercent",
+          "batteryRoundTripPercent",
+          "electrolysisPercent",
+          "generationPercent"
+        ]
+      }
+    },
+    {
+      "id": "energy.article.Result",
+      "name": "Conditional scenario result",
+      "description": "Electricity and fuel energy are distinguished; the result is not proof of adequacy.",
+      "synonyms": [],
+      "status": "draft",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "remainingGW": {
+            "type": "number"
+          },
+          "remainingGWh": {
+            "type": "number"
+          },
+          "batteryGWh": {
+            "type": "number"
+          },
+          "batteryGW": {
+            "type": "number"
+          },
+          "hydrogenGWh": {
+            "type": "number"
+          },
+          "hydrogenGW": {
+            "type": "number"
+          },
+          "chargeGWh": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "remainingGW",
+          "remainingGWh",
+          "batteryGWh",
+          "batteryGW",
+          "hydrogenGWh",
+          "hydrogenGW",
+          "chargeGWh"
+        ]
+      }
+    },
+    {
+      "id": "energy.article.Comparison",
+      "name": "Comparative argument",
+      "description": "Structured, qualified alternatives under common objectives.",
+      "synonyms": [],
+      "status": "draft",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tradeoffs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "alternatives",
+          "tradeoffs",
+          "unknowns"
+        ]
+      }
+    },
+    {
+      "id": "energy.article.Outline",
+      "name": "Article outline",
+      "description": "An ordered narrative with headings, reader takeaways and sources.",
+      "synonyms": [],
+      "status": "draft",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "heading": {
+                  "type": "string"
+                },
+                "takeaway": {
+                  "type": "string"
+                },
+                "claimIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "heading",
+                "takeaway"
+              ]
+            }
+          }
+        },
+        "required": [
+          "sections"
+        ]
+      }
+    },
+    {
+      "id": "energy.article.Draft",
+      "name": "Bilingual manuscript",
+      "description": "Exact article versions including full text, summary, plain-language and outline views.",
+      "synonyms": [],
+      "status": "draft",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "languagePaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "revision": {
+            "type": "string"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "languagePaths",
+          "revision",
+          "limitations"
+        ]
+      }
+    },
+    {
+      "id": "energy.article.Review",
+      "name": "Editorial review",
+      "description": "Independent review records against a pinned candidate, not an implied approval.",
+      "synonyms": [],
+      "status": "draft",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "unreviewed",
+              "changes-required",
+              "approved"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "revision",
+          "decision",
+          "findings"
+        ]
+      }
+    },
+    {
+      "id": "energy.article.Publication",
+      "name": "Publication evidence",
+      "description": "A publication candidate or observed release, with approval kept distinct from deployment.",
+      "synonyms": [],
+      "status": "draft",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "published",
+              "failed"
+            ]
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "revision",
+          "status",
+          "url"
+        ]
+      }
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "energy.article.research",
+      "name": "Gather and classify evidence",
+      "category": "Article / Research",
+      "description": "Find relevant sources, classify observations, modelling, hypotheses and judgments, and record qualifications.",
+      "input": [
+        {
+          "name": "question",
+          "type": "energy.article.Question"
+        }
+      ],
+      "output": [
+        {
+          "name": "evidence",
+          "type": "energy.article.Evidence"
+        }
+      ],
+      "criteria": [
+        "Quantitative and changing claims have accessible source references and dates.",
+        "Evidence strength and uncertainty remain explicit."
+      ],
+      "scenarios": [],
+      "effects": "none",
+      "children": [],
+      "status": "draft",
+      "evidence": [
+        {
+          "path": "research/energy-transition/claims.json",
+          "note": "First source-linked claims register"
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "energy.article.systemRequirements",
+      "name": "Identify energy-system functions",
+      "category": "Energy system / Architecture",
+      "description": "Identify necessary services independently of specific implementations.",
+      "input": [
+        {
+          "name": "question",
+          "type": "energy.article.Question"
+        },
+        {
+          "name": "evidence",
+          "type": "energy.article.Evidence"
+        }
+      ],
+      "output": [
+        {
+          "name": "requirements",
+          "type": "energy.article.Requirements"
+        }
+      ],
+      "criteria": [
+        "Explicitly distinguish generation, firm capacity, transport, timing, stability, resilience and environmental impacts.",
+        "Distinguish power from energy, national adequacy from local congestion."
+      ],
+      "scenarios": [],
+      "effects": "none",
+      "children": [],
+      "status": "draft",
+      "evidence": [
+        {
+          "path": "content/articles/de-energietransitie-is-een-systeem.md",
+          "note": "Sections on functions and grid"
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "energy.article.compare",
+      "name": "Compare alternative energy architectures",
+      "category": "Energy system / Architecture",
+      "description": "Compare nuclear-heavy and nuclear-light options under electricity-heavy and multi-carrier architectures.",
+      "input": [
+        {
+          "name": "requirements",
+          "type": "energy.article.Requirements"
+        },
+        {
+          "name": "evidence",
+          "type": "energy.article.Evidence"
+        }
+      ],
+      "output": [
+        {
+          "name": "comparison",
+          "type": "energy.article.Comparison"
+        }
+      ],
+      "criteria": [
+        "Do not rank without equivalent adequacy and emissions constraints.",
+        "Record network and conversion costs, spatial bottlenecks, uncertainty and cross-border dependency."
+      ],
+      "scenarios": [],
+      "effects": "none",
+      "children": [],
+      "status": "draft",
+      "evidence": [
+        {
+          "path": "content/articles-en/the-energy-transition-is-a-system.md",
+          "note": "Four strategies"
+        }
+      ],
+      "openQuestions": [
+        "A full hourly, geospatial model has not been built."
+      ]
+    },
+    {
+      "id": "energy.article.stressTest",
+      "name": "Calculate a conditional shortfall",
+      "category": "Energy system / Scenario exploration",
+      "description": "Compute constant-gap duration, remaining power, battery and hydrogen energy and charging electricity.",
+      "input": [
+        {
+          "name": "scenario",
+          "type": "energy.article.Scenario"
+        }
+      ],
+      "output": [
+        {
+          "name": "result",
+          "type": "energy.article.Result"
+        }
+      ],
+      "criteria": [
+        "Residual power is clamped at zero.",
+        "Battery and hydrogen electric output sum to remaining electrical demand.",
+        "Hydrogen fuel energy and earlier electrical charging energy are kept distinct.",
+        "No claim of equivalent reliability or optimality."
+      ],
+      "scenarios": [
+        {
+          "name": "Seven-day, all-hydrogen conditional case",
+          "input": {
+            "scenario": {
+              "gapGW": 5,
+              "days": 7,
+              "firmGW": 0,
+              "importsGW": 0,
+              "shiftGW": 0,
+              "batterySharePercent": 0,
+              "batteryRoundTripPercent": 88,
+              "electrolysisPercent": 70,
+              "generationPercent": 50
+            }
+          },
+          "expected": {
+            "result": {
+              "remainingGW": 5,
+              "remainingGWh": 840,
+              "batteryGWh": 0,
+              "batteryGW": 0,
+              "hydrogenGWh": 1680,
+              "hydrogenGW": 5,
+              "chargeGWh": 2400
+            }
+          }
+        }
+      ],
+      "effects": "none",
+      "children": [],
+      "status": "draft",
+      "evidence": [
+        {
+          "path": "utils/energySystemScenario.ts",
+          "note": "Realization candidate"
+        },
+        {
+          "path": "tests/energy-system-scenario.test.mjs",
+          "note": "Independent numerical expectations"
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "energy.article.outline",
+      "name": "Structure an explanatory article",
+      "category": "Article / Editorial",
+      "description": "Translate evidence and comparison into a readable argument.",
+      "input": [
+        {
+          "name": "comparison",
+          "type": "energy.article.Comparison"
+        },
+        {
+          "name": "evidence",
+          "type": "energy.article.Evidence"
+        }
+      ],
+      "output": [
+        {
+          "name": "outline",
+          "type": "energy.article.Outline"
+        }
+      ],
+      "criteria": [
+        "Outline details explain each section's insight rather than repeating its first line.",
+        "Reader can distinguish facts, calculations and policy judgments."
+      ],
+      "scenarios": [],
+      "effects": "none",
+      "children": [],
+      "status": "draft",
+      "evidence": [
+        {
+          "path": "content/articles/de-energietransitie-is-een-systeem.md",
+          "note": "Authored outline"
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "energy.article.write",
+      "name": "Prepare bilingual candidate",
+      "category": "Article / Editorial",
+      "description": "Write equivalent Dutch and English manuscripts with full, concise and plain-language readings.",
+      "input": [
+        {
+          "name": "outline",
+          "type": "energy.article.Outline"
+        },
+        {
+          "name": "evidence",
+          "type": "energy.article.Evidence"
+        }
+      ],
+      "output": [
+        {
+          "name": "draft",
+          "type": "energy.article.Draft"
+        }
+      ],
+      "criteria": [
+        "Meaning, numerical values, qualifiers and source numbering are consistent between languages.",
+        "No unsupported causal conclusion is presented as fact.",
+        "Model limits remain visible."
+      ],
+      "scenarios": [],
+      "effects": "none",
+      "children": [],
+      "status": "draft",
+      "evidence": [
+        {
+          "path": "content/articles/de-energietransitie-is-een-systeem.md",
+          "note": "First draft"
+        },
+        {
+          "path": "content/articles-en/the-energy-transition-is-a-system.md",
+          "note": "First draft"
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "id": "energy.article.review",
+      "name": "Review exact candidate",
+      "category": "Article / Editorial",
+      "description": "Check scientific claims, references, translation, model and presentation against the candidate revision.",
+      "input": [
+        {
+          "name": "draft",
+          "type": "energy.article.Draft"
+        },
+        {
+          "name": "evidence",
+          "type": "energy.article.Evidence"
+        }
+      ],
+      "output": [
+        {
+          "name": "review",
+          "type": "energy.article.Review"
+        }
+      ],
+      "criteria": [
+        "Unreviewed does not imply approved.",
+        "A failed calculation, unsupported statement or misleading presentation requires changes.",
+        "Record exact revision and findings."
+      ],
+      "scenarios": [],
+      "effects": "none",
+      "children": [],
+      "status": "draft",
+      "evidence": [],
+      "openQuestions": [
+        "Independent editorial and subject-matter review pending."
+      ]
+    },
+    {
+      "id": "energy.article.publish",
+      "name": "Prepare and observe publication",
+      "category": "Article / Delivery",
+      "description": "Prepare a reviewable release and distinguish approved content from observed publication.",
+      "input": [
+        {
+          "name": "draft",
+          "type": "energy.article.Draft"
+        },
+        {
+          "name": "review",
+          "type": "energy.article.Review"
+        }
+      ],
+      "output": [
+        {
+          "name": "publication",
+          "type": "energy.article.Publication"
+        }
+      ],
+      "criteria": [
+        "A candidate may be prepared without approval; publication requires explicit approved revision.",
+        "Record build and live-page observation separately.",
+        "Draft does not imply publication."
+      ],
+      "scenarios": [],
+      "effects": "none",
+      "children": [],
+      "status": "draft",
+      "evidence": [],
+      "openQuestions": [
+        "Author approval and deployment evidence pending."
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "energy.article.evidenceFeature",
+      "name": "Evidence-led investigation",
+      "description": "Traceable observations, estimates, hypotheses and open questions.",
+      "capabilityIds": [
+        "energy.article.research",
+        "energy.article.systemRequirements",
+        "energy.article.compare"
+      ]
+    },
+    {
+      "id": "energy.article.scenarioFeature",
+      "name": "Explore the winter stress test",
+      "description": "Inspect the conditional effect of firm power, imports, shifted demand, duration and stored energy.",
+      "capabilityIds": [
+        "energy.article.stressTest"
+      ]
+    },
+    {
+      "id": "energy.article.editorialFeature",
+      "name": "Bilingual progressive article",
+      "description": "One argument, three reading depths and exact source references.",
+      "capabilityIds": [
+        "energy.article.outline",
+        "energy.article.write",
+        "energy.article.review"
+      ]
+    },
+    {
+      "id": "energy.article.publicationFeature",
+      "name": "Review and publish",
+      "description": "Approval and observed release are separate.",
+      "capabilityIds": [
+        "energy.article.publish"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "energy.article.author",
+      "name": "Author / editor",
+      "description": "Develop, review and approve the argument."
+    },
+    {
+      "id": "energy.article.reader",
+      "name": "Reader",
+      "description": "Understand the trade-offs and explore assumptions."
+    }
+  ],
+  "journeys": [
+    {
+      "id": "energy.article.developArticle",
+      "name": "Develop a source-grounded energy article",
+      "goal": "Develop and review an evidence-led argument, without inventing a winner.",
+      "kind": "goal",
+      "status": "draft",
+      "roleIds": [
+        "energy.article.author"
+      ],
+      "external": [
+        {
+          "name": "question",
+          "type": "energy.article.Question"
+        }
+      ],
+      "steps": [
+        {
+          "id": "gather",
+          "capability": "energy.article.research",
+          "bindings": {
+            "question": {
+              "from": "external",
+              "key": "question"
+            }
+          },
+          "featureIds": [
+            "energy.article.evidenceFeature"
+          ]
+        },
+        {
+          "id": "requirements",
+          "capability": "energy.article.systemRequirements",
+          "bindings": {
+            "question": {
+              "from": "external",
+              "key": "question"
+            },
+            "evidence": {
+              "from": "step",
+              "step": "gather",
+              "key": "evidence"
+            }
+          },
+          "featureIds": [
+            "energy.article.evidenceFeature"
+          ]
+        },
+        {
+          "id": "compare",
+          "capability": "energy.article.compare",
+          "bindings": {
+            "requirements": {
+              "from": "step",
+              "step": "requirements",
+              "key": "requirements"
+            },
+            "evidence": {
+              "from": "step",
+              "step": "gather",
+              "key": "evidence"
+            }
+          },
+          "featureIds": [
+            "energy.article.evidenceFeature"
+          ]
+        },
+        {
+          "id": "outline",
+          "capability": "energy.article.outline",
+          "bindings": {
+            "comparison": {
+              "from": "step",
+              "step": "compare",
+              "key": "comparison"
+            },
+            "evidence": {
+              "from": "step",
+              "step": "gather",
+              "key": "evidence"
+            }
+          },
+          "featureIds": [
+            "energy.article.editorialFeature"
+          ]
+        },
+        {
+          "id": "draft",
+          "capability": "energy.article.write",
+          "bindings": {
+            "outline": {
+              "from": "step",
+              "step": "outline",
+              "key": "outline"
+            },
+            "evidence": {
+              "from": "step",
+              "step": "gather",
+              "key": "evidence"
+            }
+          },
+          "featureIds": [
+            "energy.article.editorialFeature"
+          ]
+        },
+        {
+          "id": "review",
+          "capability": "energy.article.review",
+          "bindings": {
+            "draft": {
+              "from": "step",
+              "step": "draft",
+              "key": "draft"
+            },
+            "evidence": {
+              "from": "step",
+              "step": "gather",
+              "key": "evidence"
+            }
+          },
+          "featureIds": [
+            "energy.article.editorialFeature"
+          ]
+        },
+        {
+          "id": "releaseCandidate",
+          "capability": "energy.article.publish",
+          "bindings": {
+            "draft": {
+              "from": "step",
+              "step": "draft",
+              "key": "draft"
+            },
+            "review": {
+              "from": "step",
+              "step": "review",
+              "key": "review"
+            }
+          },
+          "featureIds": [
+            "energy.article.publicationFeature"
+          ]
+        }
+      ],
+      "outcomes": [
+        "A reviewable bilingual candidate with sources and explicit qualifications; publication only after approval."
+      ],
+      "openQuestions": [
+        "Editorial work is manually performed; the graph is a data-dependency view, not an automated task scheduler."
+      ]
+    },
+    {
+      "id": "energy.article.exploreScenario",
+      "name": "Explore a multi-day electricity shortfall",
+      "goal": "Understand how shortage duration, additional dependable capacity, imports, flexibility and storage assumptions alter required reserves.",
+      "kind": "goal",
+      "status": "draft",
+      "roleIds": [
+        "energy.article.reader"
+      ],
+      "external": [
+        {
+          "name": "scenario",
+          "type": "energy.article.Scenario"
+        }
+      ],
+      "steps": [
+        {
+          "id": "compute",
+          "capability": "energy.article.stressTest",
+          "bindings": {
+            "scenario": {
+              "from": "external",
+              "key": "scenario"
+            }
+          },
+          "featureIds": [
+            "energy.article.scenarioFeature"
+          ]
+        }
+      ],
+      "outcomes": [
+        "Know required electricity, usable battery energy, stored hydrogen energy and original charging electricity, subject to the model's boundaries."
+      ]
+    }
+  ],
+  "profiles": [],
+  "applications": [
+    {
+      "id": "energy.article.readerExperience",
+      "name": "Interactive Thought energy article",
+      "description": "Reader experience in Dutch and English.",
+      "journeys": [
+        "energy.article.exploreScenario"
+      ],
+      "profiles": [],
+      "experience": "Full article, editorial outline, concise/plain-language reading and a responsive, labelled interactive calculator; consequences shown before conclusions.",
+      "status": "draft"
+    }
+  ]
+}
