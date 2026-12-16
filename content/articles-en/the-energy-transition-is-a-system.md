@@ -34,7 +34,7 @@ outlineNotes:
   - heading: "Groningen: a question worth investigating carefully"
     detail: "Pressure restoration and cyclic gas storage are distinct; modelling indicates potential benefits from nitrogen injection but cannot establish safe hydrogen storage."
   - heading: "Four strategies, not two camps"
-    detail: "Follow four paths to 2060. Construction delays can leave a large cumulative gap even if the endpoints look alike."
+    detail: "Compare the build-out of wind, solar, storage and nuclear. A short peak and a windless week call for different capabilities."
   - heading: "Design for a future we cannot predict"
     detail: "Stage investments, verify alternatives, value resilience and learn before irreversible commitments."
 plainLanguage:
@@ -188,14 +188,16 @@ Instead of one pro-nuclear and one anti-nuclear scenario, consider a two-dimensi
 
 These are comparison hypotheses, not mutually exclusive ideologies. A and B have greater construction and financing exposure and may need less long-duration electricity storage. C and D can adapt more quickly to falling renewable and storage costs but require credible arrangements for extended shortages. B and D may relieve some grid pressure through heat, hydrogen and other carriers, but their additional networks must justify capital and maintenance expenditure. None is automatically safest or cheapest.
 
-The explorer follows the four combinations from 2025 to 2060. Give them the same underlying demand, then vary how much of it the integrated paths serve through other energy carriers. One useful experiment is to delay new reactors by five years and switch to cumulative residual demand. Two paths can look similar in 2050 while having needed quite different amounts of electricity from other sources along the way. Delaying wind and solar lets you run the same test from the other direction.
+The explorer follows the four combinations from 2025 to 2060. They start with the same underlying demand. Within each path, you can vary the build-out of wind, solar, batteries and the hydrogen chain independently. For nuclear, you can set when the first reactor enters service and how much time passes between subsequent units. The cumulative residual demand shows how much electricity must come from other sources along the way. Two paths can look similar in 2050 while requiring quite different amounts of electricity during the transition.
+
+There are good reasons to explore different paces. The IEA records 108 GW of new batteries deployed worldwide in 2025, measured in electrical power. For low-emissions hydrogen, the gap between announcements and commitments is especially large: the IEA’s 2026 review puts operating and committed projects at 4.3 million tonnes of annual production capacity in 2030. Neither global figure tells us when the Netherlands will have enough batteries or a complete hydrogen chain. The Dutch network operators’ scenarios offer a local reference for the model, with no promise of delivery on those dates.[38–40]
 
 :::ModelDisclosure{title="Interactive model: four strategies to 2060" description="Compare annual generation, remaining electricity demand and a winter peak as projects come online." locale="en" open=true}
 ::EnergyTransitionPaths{locale="en"}
 ::
 :::
 
-The annual comparison cannot show which hours a country would be short of power. The cold-evening view asks a separate question, using the same installed capacity and an assumed winter peak. To use that view as a starting point for the earlier stress test, first account for dependable generation and imports that the cold-evening chart leaves out. If you expect a residual shortfall to persist for several days, use that smaller gap in the stress test to see what it would take to cover it. The models do not settle which path costs least or meets a given emissions target.
+The annual balance cannot tell us whether there is enough power on a cold evening. In the technology breakdown, select power during a shortfall. With the default assumptions, the batteries set aside for the event can provide about 9.8 GW in 2050 for four hours, or 0.23 GW if the same stored electricity is spread over a week. In the example, hydrogen provides 3.8 and 2.0 GW respectively, while the assumed nuclear contribution in path A stays at 5.7 GW as long as those plants remain available. The comparison shows how soon each option reaches scale and how long it can sustain its contribution. Before using the separate winter stress test, subtract dependable supply and imports left outside this comparison. Start with the shortfall before storage to size the total reserve, or use the shortfall after storage to see how much extra reserve you need. The models do not settle which path costs least or meets a given emissions target.
 
 A defensible model would optimise multiple years of hourly demand and generation using consistent reliability and emissions limits, climate and demand variation, location-specific network bottlenecks, firm capacity and import availability, project financing, cumulative emissions and realistic construction timing. It should include European weather correlation, outages and common-mode failures, alternative grid architectures, industrial heat and feedstocks, and the distribution of consumer costs. It should compare an identical set of services rather than identical amounts of gross electricity. TNO's integrated scenarios already distinguish climate neutrality from a fully fossil-free energy system; eliminating every fossil carbon carrier adds substantial demands for clean electricity, hydrogen and alternative feedstocks.[35]
 
@@ -250,3 +252,6 @@ My conclusion is not that every technology deserves an equal share. It is that w
 35. [TNO, Scenarios for a climate-neutral energy system](https://www.tno.nl/en/sustainable/system-solutions-environment/transition-pathways/scenarios-climate-neutral-energy-system)
 36. [RVO (2026), Concept NRD Nationaal Programma Duurzaam Gebruik Diepe Ondergrond](https://www.rvo.nl/sites/default/files/2026-04/Concept-NRD-Programma-DGDO.pdf)
 37. [SodM, Hoe komt het dat het nog steeds beeft terwijl het Groningen-gasveld definitief is gesloten?](https://www.sodm.nl/documenten/vraag-en-antwoord/groningen/hoe-kan-het-zo-beven-terwijl-er-minder-wordt-gewonnen)
+38. [Netbeheer Nederland (2025), Scenario’s Editie 2025, tabel 3.2](https://www.netbeheernederland.nl/sites/default/files/2025-05/netbeheer_nederland_scenarios_editie_2025_-_def_12-05.pdf#page=25)
+39. [IEA (2026), Global Energy Review: Battery storage](https://www.iea.org/reports/global-energy-review-2026/technology-battery-storage)
+40. [IEA (2026), Global Hydrogen Review: Production](https://www.iea.org/reports/global-hydrogen-review-2026/production)

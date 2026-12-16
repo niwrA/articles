@@ -34,7 +34,7 @@ outlineNotes:
   - heading: "Groningen: een vraag die zorgvuldig onderzoek verdient"
     detail: "Drukherstel en cyclische opslag zijn verschillend; simulaties wijzen op mogelijke voordelen van stikstofinjectie maar tonen geen veilige waterstofopslag aan."
   - heading: "Vier strategieën, niet twee kampen"
-    detail: "Volg vier paden tot 2060. Bouwvertraging kan jarenlang extra stroom vragen, ook als het eindpunt nauwelijks verschilt."
+    detail: "Vergelijk het bouwtempo van wind, zon, opslag en kernenergie. Een korte piek stelt andere eisen dan een week met weinig wind."
   - heading: "Ontwerp voor een toekomst die we niet kunnen voorspellen"
     detail: "Faseer investeringen, toets alternatieven, waardeer weerbaarheid en leer voordat we onomkeerbare keuzes maken."
 plainLanguage:
@@ -188,14 +188,16 @@ In plaats van één scenario voor en één scenario tegen kernenergie kunnen we 
 
 Dit zijn vergelijkingshypothesen, geen elkaar uitsluitende ideologieën. A en B hebben meer bouw- en financieringsrisico en hebben mogelijk minder langdurige elektriciteitsopslag nodig. C en D kunnen sneller inspelen op dalende kosten van hernieuwbare energie en opslag, maar vereisen geloofwaardige oplossingen voor langdurige tekorten. B en D kunnen met warmte en andere energiedragers de netdruk deels verlichten, maar extra netten moeten hun investerings- en onderhoudskosten rechtvaardigen. Geen van de vier is automatisch de veiligste of goedkoopste keuze.
 
-De verkenner volgt de vier combinaties van 2025 tot 2060. Ze beginnen met dezelfde onderliggende vraag. Je kunt aanpassen hoeveel daarvan in de geïntegreerde varianten via andere energiedragers wordt geleverd. Zet de bouw van kerncentrales bijvoorbeeld vijf jaar later en bekijk de opgetelde restvraag. Twee paden kunnen in 2050 bijna gelijk eindigen en onderweg toch aanzienlijk verschillende hoeveelheden stroom uit andere bronnen nodig hebben gehad. Met vertraging van wind en zon kun je dezelfde vraag aan de andere kant stellen.
+De verkenner volgt de vier combinaties van 2025 tot 2060. Ze beginnen met dezelfde onderliggende vraag. Binnen elk pad kun je het bouwtempo van wind, zon, batterijen en de waterstofketen apart veranderen. Voor kernenergie kies je wanneer de eerste reactor in gebruik komt en hoeveel tijd er tussen de volgende reactoren zit. Bekijk de opgetelde restvraag als je wilt zien hoeveel stroom elders vandaan moet komen tijdens de overgang. Twee paden kunnen in 2050 bijna gelijk eindigen en onderweg toch aanzienlijk verschillen.
+
+Er zijn redenen om verschillende tempo’s te verkennen. Het IEA registreert voor 2025 wereldwijd 108 GW aan nieuwe batterijcapaciteit, uitgedrukt in elektrisch vermogen. Voor waterstof met lage emissies is het onderscheid tussen aankondiging en investering juist groot: in de IEA-editie van 2026 tellen projecten die al draaien of waartoe is besloten op tot 4,3 miljoen ton jaarlijkse productiecapaciteit in 2030. Die wereldcijfers zeggen niet wanneer Nederland over voldoende batterijen of een volledige waterstofketen beschikt. De Nederlandse verkenning van de netbeheerders biedt daarvoor een referentie, geen opleverkalender.[38–40]
 
 :::ModelDisclosure{title="Interactief model: vier strategieën tot 2060" description="Vergelijk jaaropwek, resterende stroomvraag en de winterpiek terwijl installaties in gebruik komen." locale="nl" open=true}
 ::EnergyTransitionPaths{locale="nl"}
 ::
 :::
 
-Een jaarbalans vertelt ons niet op welke uren er een tekort is. De koude avond in de verkenner stelt een aparte vraag, met hetzelfde opgestelde vermogen en een aangenomen winterpiek. Wil je deze uitkomst gebruiken voor de eerdere winterstresstest, trek er dan eerst het betrouwbare vermogen en de import vanaf die de grafiek niet meerekent. Als het resterende tekort meerdere dagen zou aanhouden, kun je in de stresstest zien wat het vraagt om dat te overbruggen. De modellen bepalen niet welk pad het goedkoopst is of een gegeven uitstootdoel haalt.
+De jaarbalans vertelt ons niet of er tijdens een koude avond stroom genoeg is. Kies bij de uitsplitsing per technologie het vermogen tijdens een tekort. Onder de standaardaannames leveren de voor dat tekort gereserveerde batterijen in 2050 ongeveer 9,8 GW gedurende vier uur, of 0,23 GW als dezelfde energie over een week wordt uitgesmeerd. Waterstof komt in dat rekenvoorbeeld uit op 3,8 respectievelijk 2,0 GW, terwijl het aangenomen kernvermogen van pad A op 5,7 GW blijft zolang de centrales beschikbaar blijven. De vergelijking laat zien welke bijdrage eerder op schaal kan zijn en hoe lang die standhoudt. Trek voor de aparte winterstresstest ook het betrouwbare vermogen en de import af die deze grafiek niet meerekent. Begin bij het tekort vóór opslag om de totale reserve te dimensioneren, of bij het tekort ná opslag als je wilt zien welke extra reserve nodig is. De modellen bepalen niet welk pad het goedkoopst is of een gegeven uitstootdoel haalt.
 
 Een verdedigbaar rekenmodel optimaliseert over meerdere jaren de vraag en productie per uur bij gelijke eisen aan betrouwbaarheid en emissies, met variatie in weer en vraag, lokale netknelpunten, beschikbaar vermogen en import, projectfinanciering, cumulatieve uitstoot en realistische bouwtijden. Het neemt Europese weerscorrelatie, uitval en gemeenschappelijke kwetsbaarheden, alternatieve netarchitecturen, industriële warmte en grondstoffen, en de verdeling van kosten over gebruikers mee. Het vergelijkt gelijke geleverde diensten, niet gelijke brutohoeveelheden elektriciteit. Integrale scenario's van TNO onderscheiden al klimaatneutraliteit van een volledig fossielvrij systeem; het uitsluiten van alle fossiele koolstofdragers vergroot de behoefte aan schone elektriciteit, waterstof en alternatieve grondstoffen aanzienlijk.[35]
 
@@ -250,3 +252,6 @@ Mijn conclusie is niet dat iedere technologie een gelijkwaardig aandeel verdient
 35. [TNO, Scenarios for a climate-neutral energy system](https://www.tno.nl/en/sustainable/system-solutions-environment/transition-pathways/scenarios-climate-neutral-energy-system)
 36. [RVO (2026), Concept NRD Nationaal Programma Duurzaam Gebruik Diepe Ondergrond](https://www.rvo.nl/sites/default/files/2026-04/Concept-NRD-Programma-DGDO.pdf)
 37. [SodM, Hoe komt het dat het nog steeds beeft terwijl het Groningen-gasveld definitief is gesloten?](https://www.sodm.nl/documenten/vraag-en-antwoord/groningen/hoe-kan-het-zo-beven-terwijl-er-minder-wordt-gewonnen)
+38. [Netbeheer Nederland (2025), Scenario’s Editie 2025, tabel 3.2](https://www.netbeheernederland.nl/sites/default/files/2025-05/netbeheer_nederland_scenarios_editie_2025_-_def_12-05.pdf#page=25)
+39. [IEA (2026), Global Energy Review: Battery storage](https://www.iea.org/reports/global-energy-review-2026/technology-battery-storage)
+40. [IEA (2026), Global Hydrogen Review: Production](https://www.iea.org/reports/global-hydrogen-review-2026/production)

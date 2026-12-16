@@ -6,7 +6,7 @@
 .energy-controls input,.energy-year input{width:100%;margin:0;min-height:1.75rem;accent-color:#206a5e;grid-column:1/-1}
 .energy-assumptions{border-top:1px solid var(--line,#d4dcd8);padding:.5rem 0;margin-top:.7rem;font-size:.9rem}
 .energy-assumptions>summary{cursor:pointer;font-weight:650}
-.energy-reset,.energy-metrics span{border:1px solid var(--line,#b9c9be);border-radius:.3rem;background:var(--paper,#fff);padding:.35rem .65rem;color:inherit;font:inherit;cursor:pointer}
+.energy-reset,.energy-metrics span,.energy-select select{border:1px solid var(--line,#b9c9be);border-radius:.3rem;background:var(--paper,#fff);padding:.35rem .65rem;color:inherit;font:inherit;cursor:pointer}
 .energy-reset{margin:.5rem 0;font-size:.85rem}
 .energy-metrics{border:0;padding:0;margin:.65rem 0;min-inline-size:0;font-size:.85rem}
 .energy-metrics legend{font-weight:650;margin-bottom:.3rem;padding:0}
@@ -15,11 +15,6 @@
 .energy-metrics input{position:absolute;width:1px;height:1px;opacity:0}
 .energy-metrics input:checked+span{background:#1b544a;color:#fff;border-color:#1b544a}
 .energy-metrics input:focus-visible+span{outline:2px solid #a34a29;outline-offset:2px}
-.energy-chart{width:100%;max-width:48rem;height:auto;display:block;margin-inline:auto;overflow:visible}
-.energy-chart line{stroke:#d4dcd8}
-.energy-chart .energy-selected-year{stroke:#687d73;stroke-dasharray:3 3}
-.energy-chart text{font:12px system-ui,sans-serif;fill:currentColor}
-.energy-chart polyline{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .energy-year{display:grid;grid-template-columns:max-content auto;justify-content:start;column-gap:.6rem;font-size:.88rem;margin:.65rem 0;grid-template-columns:auto 1fr}
 .energy-table{overflow:auto;max-width:100%}
 .energy-lab table{display:table;width:100%;border-collapse:collapse;font-size:.84rem;margin:.3rem 0;font-variant-numeric:tabular-nums}
@@ -32,3 +27,11 @@
   .energy-lab table{font-size:.77rem}
   .energy-lab :is(th,td){padding:.4rem .24rem}
 }
+
+.energy-select{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem .85rem;margin:.75rem 0;font-size:.86rem}
+.energy-select label{display:grid;gap:.24rem;align-content:space-between}
+.energy-select select{width:100%;min-height:2.5rem}
+.energy-milestones table{min-width:19rem}
+.energy-milestones th:first-child{width:43%}
+.energy-check{display:flex;align-items:center;gap:.5rem;margin:.75rem 0;font-size:.86rem}
+.energy-check input{width:1.15rem;height:1.15rem;accent-color:#206a5e}
