@@ -1,10 +1,14 @@
 ---
 title: "De energietransitie is een systeem, geen keuze voor een technologie"
-description: "Waarom Nederland energiesystemen moet vergelijken in plaats van losse technologieën: kernenergie en hernieuwbaar, elektriciteits- en gasnetten, opslag, warmte, flexibiliteit en Europese samenwerking."
+description: "Welke combinatie van kernenergie, wind, zon, netten en opslag kan Nederland betrouwbaar van energie voorzien? Verken vier routes tot 2060."
 date: 2026-12-16
 tags: [Energie, Klimaat, Systemen, Infrastructuur, Beleid]
 translationKey: the-energy-transition-is-a-system
-draft: true
+draft: false
+featuredImage: /images/artikelen/energy-transition/dutch-energy-system.webp
+featuredImageAlt: Illustratie van een Nederlandse riviermonding bij schemering, met windturbines, een kerncentrale, energieopslag en woningen die via het stroomnet met elkaar verbonden zijn.
+featuredImageFocalPoint: 60% 51%
+featuredImageMobileFocalPoint: 57% 51%
 summary: "Voor of tegen kernenergie, wind, waterstof of elektrificatie zijn zegt op zichzelf verrassend weinig over de werking van het toekomstige energiesysteem. Nederland heeft betaalbare, CO₂-arme energie nodig op het juiste moment en de juiste plaats, ook tijdens zeldzame storingen en wintertekorten. Technologieën vervullen verschillende functies. Internationale ervaringen, netinvesteringen, seizoensopslag en de mogelijkheid van hergebruik van gasinfrastructuur laten zien waarom weerbaarheid en aanpasbaarheid minstens zoveel aandacht verdienen als de opwekkosten."
 keyPoints:
   - "Vergelijk hele energiesystemen bij gelijkwaardige betrouwbaarheid en klimaatdoelen."
@@ -56,14 +60,16 @@ plainLanguage:
   takeaway: "Vraag niet welke technologie wint, maar welke combinatie betaalbare, schone en betrouwbare energie kan leveren onder uiteenlopende toekomstige omstandigheden."
 modelComponent: energy-system
 modelLimitations:
-  - "De langetermijnpaden vergelijken jaarenergie en één voorbeeld van een winterpiek; ze geven geen uurmodel voor leveringszekerheid of prognose."
-  - "De winterstresstest en warmteverkenner berekenen energie en vermogen onder gekozen voorwaarden. De aannames zijn illustratief, met uitzondering van de bronvermelde scenariostartwaarden."
+  - "De langetermijnverkenner vergelijkt jaarenergie en één voorbeeld van een aanhoudend wintertekort. Ze voorspelt geen uitval of nationale bouwplannen."
+  - "De twee andere modellen rekenen uit hoeveel energie en vermogen nodig zijn bij een gekozen stroomtekort of vraag naar warmte. Gepubliceerde scenario’s geven enkele referentiewaarden; de instelbare aannames blijven illustratief."
   - "De modellen ramen geen systeemkosten of emissies en simuleren geen netcongestie, uitval, weerscorrelatie of bedrijfsvoering per uur."
 ---
 
-Wanneer het over de toekomst van energie gaat, ontstaan al snel herkenbare kampen. Sommigen zijn vóór kernenergie, anderen zijn ertegen. Sommigen verwachten dat wind en zon op termijn bijna alle andere technologieën overbodig maken. Anderen zien waterstof als oplossing, of juist als een afleiding. Hoe meer ik me in deze vragen verdiep, hoe minder overtuigd ik raak van de waarde van zulke standpunten op zichzelf. Ze suggereren vaak een zekerheid over een vraagstuk dat aanzienlijk groter is dan de technologie die wordt verdedigd.
+Een koude, windstille week legt een eenvoudige vraag op tafel: waar komt de volgende gigawatt vandaan, en hoe lang kunnen we die blijven leveren? Een batterij kan snel bijspringen, maar raakt leeg. Een kerncentrale kan langer blijven leveren als ze beschikbaar is. Warmte die we eerder hebben opgeslagen, kan voorkomen dat een deel van de stroomvraag überhaupt ontstaat. Dezelfde vraag krijgt een ander antwoord op een zonnige middag of in een wijk waar de transformator al aan zijn grens zit.
 
-Nederland moet energie leveren aan woningen, vervoer, industrie, informatie-infrastructuur en essentiële voorzieningen, terwijl we de uitstoot van broeikasgassen terugdringen, de betaalbaarheid bewaken en strategische afhankelijkheden beperken. Geen van deze eisen kunnen we afdoende beoordelen door alleen naar de prijs van een opgewekt kilowattuur te kijken. We kiezen niet alleen een elektriciteitscentrale. We veranderen de architectuur van de energievoorziening van een hele samenleving.
+Zo ben ik anders naar de Nederlandse energietransitie gaan kijken. De prijs van een opgewekt kilowattuur vertelt maar een deel van het verhaal. Woningen moeten warm blijven, fabrieken moeten kunnen draaien en het net moet storingen kunnen opvangen, terwijl uitstoot daalt en energie betaalbaar blijft. Daarvoor tellen ook de plaats en het moment van levering, de beschikbaarheid bij uitval en de tijd die nodig is om nieuwe capaciteit op te bouwen.
+
+In dit artikel probeer ik die verschillen tastbaar te maken. Ik vergelijk vier Nederlandse routes tot 2060, die verschillen in de inzet van nieuwe kernenergie en de rol van warmte en andere energiedragers. Daarbinnen kun je het bouwtempo van wind, zon, opslag en kernenergie veranderen. Twee kleinere modellen zoomen in op vragen die een jaarbalans niet beantwoordt: hoeveel reserve vraagt een week met weinig wind, en wat verandert er als we warmte vóór een koude periode opslaan?
 
 ## Begin bij wat het systeem moet leveren
 
@@ -90,7 +96,7 @@ Frankrijk laat beide kanten zien. In 2025 kwam 68,1% van de elektriciteitsproduc
 
 Het Nederlandse kabinet streeft in december 2026 naar 7 GW kernenergie in 2050, met Terneuzen als locatie die verder wordt uitgewerkt voor de eerste twee grote reactoren. Het kabinet noemt de aansluiting op het stroomnet zelf een belangrijk vraagstuk; een locatiekeuze, vergunning, financiering en bouw zijn nog geen operationele centrale.[2] Het langer openhouden van Borssele, mits onafhankelijk als veilig beoordeeld, is een andere beslissing dan het beginnen van een groot nieuwbouwprogramma.
 
-De vergelijking van TNO in 2025 tussen kernenergie en wind op zee is verhelderend. In scenario's met hoge energievraag verandert uitruil tussen deze bronnen bij gelijke elektriciteitsproductie de totale jaarlijkse systeemkosten in 2050 met slechts 0,01–0,04%. In het scenario met lagere industriële vraag verhoogde kernenergie de kosten met ongeveer €800 miljoen per jaar, afhankelijk van onzekere kostenaannames.[1] Geen van beide uitkomsten wijst een universele winnaar aan. De omvang en het profiel van de toekomstige vraag veranderen het antwoord fundamenteel.
+De vergelijking van TNO in 2025 tussen kernenergie en wind op zee is verhelderend. In scenario's met hoge energievraag verandert uitruil tussen deze bronnen bij gelijke elektriciteitsproductie de totale jaarlijkse systeemkosten in 2050 met slechts 0,01–0,04%. In het scenario met lagere industriële vraag verhoogde kernenergie de kosten met ongeveer €800 miljoen per jaar, afhankelijk van onzekere kostenaannames.[1] Geen van beide uitkomsten wijst een universele winnaar aan. De omvang en het profiel van de toekomstige vraag veranderen het antwoord fundamenteel. TNO nam voor deze studie aan dat de eerste twee nieuwe reactoren in 2040 zouden draaien en alle vier in 2050.[41]
 
 Ook is er een schaalvraagstuk. België heeft veel ervaring met Doel en Tihange; voor Doel 4 en Tihange 3 bestaat een kader voor exploitatie tot 2035, terwijl langere verlenging nog een ambitie is. België en Nederland sloten in mei 2026 een samenwerkingsovereenkomst rond nucleaire kennis, onderzoek, personeel en afval. Een Frans-Nederlandse verklaring van december 2026 omvat al industriële nucleaire samenwerking, deelname van EDF aan de Nederlandse selectieprocedure, elektriciteitsnetten, windenergie en batterijen.[5–7] Een volledig zelfstandige Nederlandse nucleaire industrie opbouwen is dus niet de enige optie. Een Europees programma zou kennis, opleidingen, inkoop en toeleveranciers kunnen delen. De Nederlandse verantwoordelijkheid voor locatiekeuze, veiligheid, aansprakelijkheid en betrouwbare binnenlandse levering blijft daarbij bestaan.
 
@@ -228,8 +234,8 @@ Mijn conclusie is niet dat iedere technologie een gelijkwaardig aandeel verdient
 11. [IEA, The State of Energy Innovation 2026, long-duration storage](https://iea.blob.core.windows.net/assets/d24ccc77-ef68-491c-848d-b9c0ec0c484b/TheStateofEnergyInnovation2026.pdf)
 12. [BloombergNEF (9 December 2026), Energy Storage System Cost Survey 2026](https://about.bnef.com/insights/commodities/energy-storage-costs-2026/)
 13. [Netbeheer Nederland (March 2026), FIEN 2026](https://www.netbeheernederland.nl/publicatie/fien-2026)
-14. [Netbeheer Nederland, Feiten en cijfers, mid-2026 connection queues](https://www.netbeheernederland.nl/feiten-en-cijfers)
-15. [TenneT, Monitor Voorzieningszekerheid 2026 (report copy), section 5.1](https://nieuw.solar365.nl/365-nl/_sitefiles/file/rapport-monitor-voorzieningszekerheid-2026.pdf)
+14. [Netbeheer Nederland (2026), Stand van de Uitvoering, 30 juni 2026 / 30 June 2026](https://www.netbeheernederland.nl/sites/default/files/2026-10/stand_van_de_uitvoering_halfjaar_2026.pdf#page=15)
+15. [TenneT (2026), Monitor Voorzieningszekerheid, tabel / table 4-1](https://nieuw.solar365.nl/365-nl/_sitefiles/file/rapport-monitor-voorzieningszekerheid-2026.pdf#page=28)
 16. [ENTSO-E (20 March 2026), final investigation of the Iberian blackout of 28 April 2025](https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/)
 17. [AEMO, 2026 Transition Plan for System Security, South Australia](https://www.aemo.com.au/-/media/files/major-publications/tpss/2026/2026-transition-plan-for-system-security.pdf)
 18. [Statnett, Interconnectors (NorNed)](https://www.statnett.no/en/The-power-system/interconnectors/)
@@ -255,3 +261,4 @@ Mijn conclusie is niet dat iedere technologie een gelijkwaardig aandeel verdient
 38. [Netbeheer Nederland (2025), Scenario’s Editie 2025, tabel 3.2](https://www.netbeheernederland.nl/sites/default/files/2025-05/netbeheer_nederland_scenarios_editie_2025_-_def_12-05.pdf#page=25)
 39. [IEA (2026), Global Energy Review: Battery storage](https://www.iea.org/reports/global-energy-review-2026/technology-battery-storage)
 40. [IEA (2026), Global Hydrogen Review: Production](https://www.iea.org/reports/global-hydrogen-review-2026/production)
+41. [TNO (2025), Systeemkostenanalyse kernenergie, studierapport / full study](https://resolver.tno.nl/uuid:fa8cd375-357c-4f0f-a590-3b9625aa94ab)

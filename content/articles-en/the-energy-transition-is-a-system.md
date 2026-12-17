@@ -1,10 +1,14 @@
 ---
 title: "The Energy Transition Is a System, Not a Choice of Technology"
-description: "Why the Netherlands should compare energy architectures, not isolated technologies: nuclear and renewables, electricity and gas grids, storage, heat, flexibility and European cooperation."
+description: "How can nuclear, renewables, grids and storage work together to keep Dutch energy reliable? Explore four pathways to 2060."
 date: 2026-12-16
 tags: [Energy, Climate, Systems, Infrastructure, Policy]
 translationKey: the-energy-transition-is-a-system
-draft: true
+draft: false
+featuredImage: /images/artikelen/energy-transition/dutch-energy-system.webp
+featuredImageAlt: Illustration of a Dutch estuary at dusk, with wind turbines, a nuclear plant, energy storage and homes linked by the electricity grid.
+featuredImageFocalPoint: 60% 51%
+featuredImageMobileFocalPoint: 57% 51%
 summary: "Being for or against nuclear power, wind, hydrogen or electrification in isolation says surprisingly little about whether the resulting energy system will work. The Netherlands needs affordable low-carbon energy at the right moment and location, including during rare failures and winter shortages. Different technologies provide different functions. International experience, network investment, seasonal storage and the possibility of reusing gas infrastructure suggest that resilience and adaptability deserve at least as much attention as the price of generation."
 keyPoints:
   - "The relevant unit of comparison is the whole energy system, with equivalent reliability and climate goals."
@@ -56,14 +60,16 @@ plainLanguage:
   takeaway: "Do not ask which technology wins. Ask which combination delivers affordable, clean and dependable energy under different future conditions."
 modelComponent: energy-system
 modelLimitations:
-  - "The long term paths compare annual energy and one illustrative winter peak, not hourly adequacy or a forecast."
-  - "The winter and heat models show conditional power and energy requirements. Assumptions are illustrative, apart from the cited scenario starting values."
+  - "The long term explorer compares annual energy and one example of a sustained winter shortfall. It does not predict outages or national build plans."
+  - "The two other models calculate the energy and power needed for a given shortfall or heating demand. Published scenarios provide some reference values; the adjustable assumptions remain illustrative."
   - "The models do not estimate system costs or emissions and do not simulate network congestion, plant outages, weather correlation or hourly operation."
 ---
 
-Whenever the future of energy is discussed, the conversation tends to divide into familiar camps. Some are for nuclear power, others are against it. Some believe that wind and solar energy will eventually make almost every other technology unnecessary. Others see hydrogen as a solution, or as a distraction. The more I look into these questions, the less confident I become that such positions are meaningful in isolation. They often imply certainty about a problem that is considerably larger than the technology being defended.
+A cold, windless week poses a simple question: where does the next gigawatt come from, and how long can we keep supplying it? A battery can respond quickly, but it eventually runs out. A nuclear plant can sustain its output if it is available. Heat stored earlier can eliminate some of the need for electricity in the first place. The same question has a different answer on a sunny afternoon or in a neighbourhood where the transformer is already at its limit.
 
-The Netherlands needs to provide energy for its homes, transport, industry, information infrastructure and essential services while reducing greenhouse gas emissions, maintaining affordability and limiting strategic dependencies. None of these requirements can be evaluated adequately by looking only at the price of generating a kilowatt-hour. We are not choosing a power plant. We are changing the architecture of an entire society's energy supply.
+This is how I have come to look at the Dutch energy transition. The price of generating a kilowatt-hour tells only part of the story. Homes need to stay warm, industry needs to keep running and the grid needs to withstand disturbances while emissions fall and energy remains affordable. Where and when energy is delivered, what remains available when something fails, and how soon new capacity can be built all affect the result.
+
+This article makes those differences concrete. I compare four Dutch pathways through 2060, varying the role of new nuclear power and the use of heat and other energy carriers. You can change how quickly wind, solar, storage and nuclear capacity come online. Two smaller models zoom in on questions an annual balance cannot answer: how much reserve does a week of low wind take, and what changes when we store heat ahead of a cold spell?
 
 ## Start with what the system must deliver
 
@@ -90,7 +96,7 @@ France demonstrates both sides. In 2025, nuclear accounted for 68.1% of mainland
 
 The Dutch cabinet's December 2026 ambition is 7 GW of nuclear capacity by 2050, with Terneuzen selected for further development of the first two large reactors. The government itself identifies the grid connection as a significant issue; location, conditions, licensing, financing and construction are not equivalent to an operational plant.[2] Extending Borssele's operation, if independently judged safe, is a different decision from committing to a programme of new reactors.
 
-TNO's 2025 comparison of nuclear and offshore wind is revealing. In its high-demand scenarios, changing the mix between the two while keeping electricity production equal changed total annual system costs in 2050 by just 0.01–0.04%. In its lower-industry-demand case, nuclear raised costs by about €800 million a year, subject to uncertain cost assumptions.[1] Neither result establishes a universal winner. The size and shape of future demand fundamentally change the answer.
+TNO's 2025 comparison of nuclear and offshore wind is revealing. In its high-demand scenarios, changing the mix between the two while keeping electricity production equal changed total annual system costs in 2050 by just 0.01–0.04%. In its lower-industry-demand case, nuclear raised costs by about €800 million a year, subject to uncertain cost assumptions.[1] Neither result establishes a universal winner. The size and shape of future demand fundamentally change the answer. For this study, TNO assumed the first two new reactors would be operating in 2040 and all four in 2050.[41]
 
 There is also a question of scale. Belgium has extensive experience with Doel and Tihange; Doel 4 and Tihange 3 have a framework for operation to 2035, while longer extensions remain ambitions rather than established delivery. Belgium and the Netherlands signed a nuclear cooperation agreement in May 2026 covering expertise, research, workforce and waste. A December 2026 Franco-Dutch declaration already includes industrial nuclear cooperation, EDF's participation in the Dutch competitive process, grids, wind and batteries.[5–7] Building a wholly independent national nuclear industry is not the only option. A European programme could share engineering experience, training, procurement and suppliers. That does not transfer a Dutch government's responsibility for siting, safety, liabilities or reliable domestic supply to its neighbours.
 
@@ -228,8 +234,8 @@ My conclusion is not that every technology deserves an equal share. It is that w
 11. [IEA, The State of Energy Innovation 2026, long-duration storage](https://iea.blob.core.windows.net/assets/d24ccc77-ef68-491c-848d-b9c0ec0c484b/TheStateofEnergyInnovation2026.pdf)
 12. [BloombergNEF (9 December 2026), Energy Storage System Cost Survey 2026](https://about.bnef.com/insights/commodities/energy-storage-costs-2026/)
 13. [Netbeheer Nederland (March 2026), FIEN 2026](https://www.netbeheernederland.nl/publicatie/fien-2026)
-14. [Netbeheer Nederland, Feiten en cijfers, mid-2026 connection queues](https://www.netbeheernederland.nl/feiten-en-cijfers)
-15. [TenneT, Monitor Voorzieningszekerheid 2026 (report copy), section 5.1](https://nieuw.solar365.nl/365-nl/_sitefiles/file/rapport-monitor-voorzieningszekerheid-2026.pdf)
+14. [Netbeheer Nederland (2026), Stand van de Uitvoering, 30 juni 2026 / 30 June 2026](https://www.netbeheernederland.nl/sites/default/files/2026-10/stand_van_de_uitvoering_halfjaar_2026.pdf#page=15)
+15. [TenneT (2026), Monitor Voorzieningszekerheid, tabel / table 4-1](https://nieuw.solar365.nl/365-nl/_sitefiles/file/rapport-monitor-voorzieningszekerheid-2026.pdf#page=28)
 16. [ENTSO-E (20 March 2026), final investigation of the Iberian blackout of 28 April 2025](https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/)
 17. [AEMO, 2026 Transition Plan for System Security, South Australia](https://www.aemo.com.au/-/media/files/major-publications/tpss/2026/2026-transition-plan-for-system-security.pdf)
 18. [Statnett, Interconnectors (NorNed)](https://www.statnett.no/en/The-power-system/interconnectors/)
@@ -255,3 +261,4 @@ My conclusion is not that every technology deserves an equal share. It is that w
 38. [Netbeheer Nederland (2025), Scenario’s Editie 2025, tabel 3.2](https://www.netbeheernederland.nl/sites/default/files/2025-05/netbeheer_nederland_scenarios_editie_2025_-_def_12-05.pdf#page=25)
 39. [IEA (2026), Global Energy Review: Battery storage](https://www.iea.org/reports/global-energy-review-2026/technology-battery-storage)
 40. [IEA (2026), Global Hydrogen Review: Production](https://www.iea.org/reports/global-hydrogen-review-2026/production)
+41. [TNO (2025), Systeemkostenanalyse kernenergie, studierapport / full study](https://resolver.tno.nl/uuid:fa8cd375-357c-4f0f-a590-3b9625aa94ab)

@@ -1,6 +1,6 @@
 # Energy transition: article and Capability Studio pilot
 
-This is a reviewable first draft, not a normative statement of Dutch energy policy or a validated national energy model.
+This is a bilingual article prepared for author review. Its models explore conditional examples; they do not represent a validated national energy forecast.
 
 - Manuscripts: [NL](../../content/articles/de-energietransitie-is-een-systeem.md) and [EN](../../content/articles-en/the-energy-transition-is-a-system.md).
 - [Claims register](claims.json): provisional source observations, published model results, explicit numerical assumptions, hypotheses and author judgement. These records are not independently reviewed.
@@ -12,4 +12,6 @@ This is a reviewable first draft, not a normative statement of Dutch energy poli
 
 This experiment tests the adaptive activity foundation outside pure software development. Research, structuring an argument, editorial review, preparing publication and following up on fresh evidence are distinct functions with explicit information dependencies. Research can loop as findings change; the journey is a data-flow view, not a mandatory sequential execution schedule. The present portable model does not have a dedicated claim/evidence graph; the JSON register is a companion artifact, not invented schema fields. A future generalized knowledge-work extension might support claim validity, source versions, conflicting evidence, independent review, argument dependencies, and change impact (including both translations and model assumptions). Validate the usefulness of the current experiment before proposing schema changes.
 
-Both articles currently use draft flags and deliberately have no cover image. Cover and independent editorial/source review are work items; no live publication is intended until the author approves. The long term explorer is also available in the article summary; the full article embeds all three calculators as separate items in the mobile outline.
+Both articles render in the PR preview with their final cover, translation links and standard site metadata. Production publication is gated by author approval and merging this PR. The long term explorer is also available in the article summary; the full article embeds all three calculators as separate items in the mobile outline.
+
+**Cover:** an editorial illustration of an imagined Dutch estuary at dusk, with offshore wind, solar rooftops, a nuclear plant, storage and an electricity substation serving homes and industry. The faint routes illustrate connections conceptually.

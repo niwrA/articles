@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-16",
-  "scope": "Initial research for the two article drafts. These classifications are editorial, not independent review or expert certification.",
+  "asOf": "2026-12-17",
+  "scope": "Research and scenario inputs for the bilingual article. The editorial source check does not constitute independent model review.",
   "records": [
     {
       "id": "nuclear-cost",
@@ -84,7 +84,7 @@
       "kind": "observation",
       "claim": "Mid-2026 consumption queue 15,498 requests, 9.986 GW; feed-in 8,558, 5.693 GW.",
       "sourceUrls": [
-        "https://www.netbeheernederland.nl/feiten-en-cijfers"
+        "https://www.netbeheernederland.nl/sites/default/files/2026-10/stand_van_de_uitvoering_halfjaar_2026.pdf#page=15"
       ],
       "qualification": "Outstanding requested transport capacity, not realised simultaneous loads."
     },
@@ -93,7 +93,7 @@
       "kind": "model-result",
       "claim": "TenneT 2026 models 37–46 expected hours of shortage by 2035 absent additional measures.",
       "sourceUrls": [
-        "https://nieuw.solar365.nl/365-nl/_sitefiles/file/rapport-monitor-voorzieningszekerheid-2026.pdf"
+        "https://nieuw.solar365.nl/365-nl/_sitefiles/file/rapport-monitor-voorzieningszekerheid-2026.pdf#page=28"
       ],
       "qualification": "Probabilistic adequacy, not observed or forecast widespread blackout."
     },
@@ -229,6 +229,34 @@
       "claim": "Choose an adaptable energy architecture rather than commit to technology camps.",
       "sourceUrls": [],
       "qualification": "Author's argument for review; not a scientific finding."
+    },
+    {
+      "id": "nuclear-study-schedule",
+      "kind": "model-result",
+      "claim": "TNO’s 2025 system-cost study assumes the first two new reactors in operation in 2040 and four in 2050.",
+      "sourceUrls": [
+        "https://resolver.tno.nl/uuid:fa8cd375-357c-4f0f-a590-3b9625aa94ab"
+      ],
+      "qualification": "TNO study input, distinct from the Dutch policy ambition and the adjustable schedule in this article."
+    },
+    {
+      "id": "dutch-buildout-reference",
+      "kind": "model-result",
+      "claim": "Netbeheer Nederland’s Koersvaste Middenweg 2050 scenario gives 49 GW battery power, 13 GW onshore electrolysis, 15 TWh hydrogen storage and 15.2 GW hydrogen generation.",
+      "sourceUrls": [
+        "https://www.netbeheernederland.nl/sites/default/files/2025-05/netbeheer_nederland_scenarios_editie_2025_-_def_12-05.pdf#page=25"
+      ],
+      "qualification": "Published scenario values, not committed delivery. All four illustrative paths use these storage milestones by default; usable reserve is separately constrained."
+    },
+    {
+      "id": "deployment-observations",
+      "kind": "observation",
+      "claim": "IEA records 108 GW of worldwide battery-storage additions in 2025. Its 2026 hydrogen review reports 4.3 Mt/year of low-emissions production committed for 2030.",
+      "sourceUrls": [
+        "https://www.iea.org/reports/global-energy-review-2026/technology-battery-storage",
+        "https://www.iea.org/reports/global-hydrogen-review-2026/production"
+      ],
+      "qualification": "The first figure is historical power added; the second is a commitment-based global production estimate. Neither measures Dutch dispatchable reserve."
     }
   ]
 }
