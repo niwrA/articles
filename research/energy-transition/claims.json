@@ -257,6 +257,36 @@
         "https://www.iea.org/reports/global-hydrogen-review-2026/production"
       ],
       "qualification": "The first figure is historical power added; the second is a commitment-based global production estimate. Neither measures Dutch dispatchable reserve."
+    },
+    {
+      "id": "active-car-fleet",
+      "kind": "observation",
+      "claim": "On 1 January 2026 there were 9,069,286 active passenger cars, including 690,922 battery electric cars. The Dutch 2030 Climate Agreement ambition concerns new sales.",
+      "sourceUrls": [
+        "https://www.cbs.nl/nl-nl/cijfers/detail/86402NED",
+        "https://www.rijksoverheid.nl/documenten/2026/04/16/stimulerenkeuzevoorelektrischepersonenautos"
+      ],
+      "qualification": "Seven million EVs is a later scenario, not an observed number, target year or forecast."
+    },
+    {
+      "id": "demand-coordination",
+      "kind": "observation",
+      "claim": "RTE has shortage alerts, Dutch DSOs offer capacity-limitation contracts, and Utrecht has a vehicle-to-grid car-sharing project.",
+      "sourceUrls": [
+        "https://www.rte-france.com/bases-electricite/consommation-electricite/coupures",
+        "https://www.acm.nl/nl/energie/elektriciteit-en-gas/netbeheer/flexibel-elektriciteitsverbruik",
+        "https://www.renault.nl/utrecht-energized.html"
+      ],
+      "qualification": "Separate precedents; no measured combined saving is claimed."
+    },
+    {
+      "id": "ev-interoperability",
+      "kind": "observation",
+      "claim": "ISO 15118-20 specifies communication for bidirectional power transfer between the vehicle and charging equipment.",
+      "sourceUrls": [
+        "https://www.iso.org/standard/77845.html"
+      ],
+      "qualification": "A published protocol does not guarantee interoperation across cars, chargers and providers; procurement tests and payment terms are policy proposals."
     }
   ]
 }

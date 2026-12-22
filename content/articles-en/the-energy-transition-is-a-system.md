@@ -2,6 +2,7 @@
 title: "The Energy Transition Is a System, Not a Choice of Technology"
 description: "How can nuclear, renewables, grids and storage work together to keep Dutch energy reliable? Explore four pathways to 2060."
 date: 2026-12-16
+updated: 2026-12-17
 tags: [Energy, Climate, Systems, Infrastructure, Policy]
 translationKey: the-energy-transition-is-a-system
 draft: false
@@ -18,6 +19,7 @@ keyPoints:
   - "Gas infrastructure may have value after fossil gas, but a universal hydrogen household network is not supported by current evidence."
   - "Groningen pressure restoration merits research; safe commercial hydrogen cycling there has not been demonstrated."
   - "Explore multiple scenarios and retain the ability to change course."
+  - "A coordinated shortage plan can move work and travel, making more of the same EV fleet available for short peaks."
 outlineNotes:
   - heading: "Start with what the system must deliver"
     detail: "Reliable energy is an outcome of generation, networks, conversion, storage and demand—not a property of a power plant in isolation."
@@ -31,6 +33,8 @@ outlineNotes:
     detail: "Daily cycling and exceptional multi-day shortages need different combinations of storage and firm generation."
   - heading: "A week without wind: explore the numbers"
     detail: "Adjust the duration, residual gap, dependable imports and flexibility to compare battery and hydrogen energy requirements."
+  - heading: "Can we move the work instead of the electricity?"
+    detail: "Moving work or avoiding a commute changes when we need power and how much battery capacity can help."
   - heading: "The gas network may still have value"
     detail: "Reuse selected infrastructure for industry and strategic peaks; do not confuse technical compatibility with a financially viable household network."
   - heading: "Store heat when the eventual demand is heat"
@@ -61,7 +65,7 @@ plainLanguage:
 modelComponent: energy-system
 modelLimitations:
   - "The long term explorer compares annual energy and one example of a sustained winter shortfall. It does not predict outages or national build plans."
-  - "The two other models calculate the energy and power needed for a given shortfall or heating demand. Published scenarios provide some reference values; the adjustable assumptions remain illustrative."
+  - "The other models explore heating, a multi-day shortfall and a coordinated demand response. Published scenarios provide some reference values; the adjustable assumptions remain illustrative."
   - "The models do not estimate system costs or emissions and do not simulate network congestion, plant outages, weather correlation or hourly operation."
 ---
 
@@ -69,7 +73,7 @@ A cold, windless week poses a simple question: where does the next gigawatt come
 
 This is how I have come to look at the Dutch energy transition. The price of generating a kilowatt-hour tells only part of the story. Homes need to stay warm, industry needs to keep running and the grid needs to withstand disturbances while emissions fall and energy remains affordable. Where and when energy is delivered, what remains available when something fails, and how soon new capacity can be built all affect the result.
 
-This article makes those differences concrete. I compare four Dutch pathways through 2060, varying the role of new nuclear power and the use of heat and other energy carriers. You can change how quickly wind, solar, storage and nuclear capacity come online. Two smaller models zoom in on questions an annual balance cannot answer: how much reserve does a week of low wind take, and what changes when we store heat ahead of a cold spell?
+This article makes those differences concrete. I compare four Dutch pathways through 2060, varying the role of new nuclear power and the use of heat and other energy carriers. You can change how quickly wind, solar, storage and nuclear capacity come online. The other models zoom in on questions an annual balance cannot answer: how much reserve a week of low wind takes, what changes when we store heat ahead of a cold spell, and what happens if we adapt what we do during a shortage.
 
 ## Start with what the system must deliver
 
@@ -145,6 +149,33 @@ Consider a hypothetical residual electricity shortage of 5 GW for seven days, af
 :::
 
 These calculations are conditional, not a projection of Dutch demand or an argument that we should build a battery or cavern of that size. The model lets us change the shortage, duration, available firm contribution, dependable import, flexibility and storage mix. It makes the distinction between stored energy, discharge power and electricity required to charge the reserve visible. If 2 GW of the gap can be avoided by extra dependable supply, stored heat or flexible demand, the remaining seven-day shortage is 504 GWh. A large reactor, a battery, an interconnector or a heat store can all help, but on different terms.
+
+## Can we move the work instead of the electricity?
+
+Some of the demand we are planning to meet at exactly six in the evening is there because we have all learned to do the same things at about the same time. That is partly a matter of preference: dinner together is valuable. It is also partly a matter of convention and technology. A washing machine could be told when the laundry must be ready, a car when it needs to leave, and a computing job when its results must be available. Those deadlines leave room for the equipment to look for better hours. This is often simpler than generating electricity now, storing it and delivering it later.[42]
+
+A cheap hour in the national market is only one part of the decision. There must also be room on the local grid, and it matters which generator actually responds to the change in demand. If every connected machine starts in the same cheap quarter-hour, the old peak may simply be replaced by a new one. Smart controls can spread the starts across a window while still meeting deadlines. Cultural changes are a separate option. In the Dutch national food survey, 69% started dinner between 17:30 and 18:30, and Dutch tradition commonly pairs a bread lunch with a hot evening meal.[43,44] Offering a hot lunch at work or school on sunny days could shift some electric cooking while giving people a useful service. Its effect on the grid would depend on what replaces the meal at home and where and when the cooking actually happens.
+
+There is room to plan on longer timescales. Some AI training, simulation, testing and indexing jobs can wait for hours or days; other work has a deadline or serves people in real time. Google has reported scheduling its own flexible data-centre workloads against forecast carbon intensity.[45] In steel, some electric arc furnace batches can be scheduled around power availability, within the constraints of the plant and the rest of the production line.[46] Producing non-perishable goods or intermediates ahead of winter can move some energy use across seasons. It also ties up inventory and can require more equipment if the same output has to fit into fewer operating hours. Even within winter, a windy week and a still week are different propositions. Dutch solar output tends to be higher in summer and wind output higher in winter, so a standing instruction to do all heavy work in summer would miss part of the opportunity.[47]
+
+### Plan for the difficult week
+
+Imagine a forecast of cold and low wind later in the week. Employers with suitable work could synchronise remote days and close office floors; factories could move some batches; computing teams could defer non-urgent work. Hospitals, essential heating and other services that cannot wait would have priority. Working at home saves electricity only if the office cuts more demand than homes add. An office kept warm and lit at normal levels may just cause more places to be heated. A petrol commute avoided saves fuel, which matters for emissions and total energy use, but is a separate benefit from relieving the electricity shortage.[48]
+
+There are precedents. France’s ÉcoWatt communicates periods of system strain, and Dutch network operators can pay businesses to make some of their connection capacity available at agreed times.[49,50] Dynamic prices already signal when it may pay to move consumption. A plan agreed in advance adds time to arrange remote work or stop a production line safely, and defines a recovery window so that deferred work and charging do not all come back at once. The useful question is how much electricity can genuinely be left unused, how much work simply moves, and what is transferred to a different location. Deferring 1 GW for five days takes 120 GWh out of the shortage; if the work still needs doing, those 120 GWh need a place in the recovery plan.
+
+### An electric commute you don’t make
+
+A coordinated remote-work day also changes the state of the car fleet. A car that does not make a journey keeps the energy it would have spent and may be able to stay plugged in. Ordinary smart charging can postpone its own demand; a compatible vehicle-to-grid (V2G) connection can also send some of its stored energy back. Utrecht already has a car-sharing example in which charging and discharge can be scheduled around bookings, prices and congestion.[51] The benefit depends on where the cars are connected: substituting home for workplace charging can move demand onto residential feeders, and a car needs enough charge for the driver’s next trip.
+
+CBS counted 9.07 million active passenger cars at the start of 2026, about 691,000 of them fully electric. Seven million battery cars would be roughly 77% of that fleet: a long-term scenario, not the current stock. The Dutch 2030 ambition in the Climate Agreement concerned new sales rather than turnover of all cars.[52,53] If seven million EVs were on the road and 10% were plugged in and available to export 3 kW each, with 6 kWh to spare, they could supply 2.1 GW for two hours before grid limits. That energy can supply substantial power briefly, or much less power over a long period. In the model below, skipping 100,000 round-trip commutes that each use 6 kWh leaves 600 MWh in batteries. Only the share that is additionally plugged in and available contributes extra energy to the grid, and a single avoided trip does not keep a car charged for a whole week.
+
+That is a reason to standardise while the fleet and charging infrastructure are still being built. ISO 15118-20 already specifies communication between car and charger for bidirectional power transfer.[54] Public procurement and any V2G support could require tested operation across brands, a way to switch service provider, clear warranty terms and driver control over the minimum charge at departure. A separate payment could reward capacity actually made available. What matters in a shortage is how many cars can keep that commitment at the right time and place.
+
+:::ModelDisclosure{title="Interactive model: a coordinated shortage week" description="Explore which demand disappears, which returns later, and how much parked EVs can supply." locale="en"}
+::EnergyDemandFlexExplorer{locale="en"}
+::
+:::
 
 ## The gas network may still have value
 
@@ -262,3 +293,16 @@ My conclusion is not that every technology deserves an equal share. It is that w
 39. [IEA (2026), Global Energy Review: Battery storage](https://www.iea.org/reports/global-energy-review-2026/technology-battery-storage)
 40. [IEA (2026), Global Hydrogen Review: Production](https://www.iea.org/reports/global-hydrogen-review-2026/production)
 41. [TNO (2025), Systeemkostenanalyse kernenergie, studierapport / full study](https://resolver.tno.nl/uuid:fa8cd375-357c-4f0f-a590-3b9625aa94ab)
+42. [IEA (2025), The Value of Demand Flexibility](https://www.iea.org/reports/the-value-of-demand-flexibility)
+43. [RIVM, Dutch National Food Consumption Survey 2019–2021, section 4.1](https://www.rivm.nl/bibliotheek/rapporten/2022-0190.pdf#page=49)
+44. [Work in NL, Dutch cuisine and meal habits](https://workinnl2025.mett.nl/en/living-in-nl/culture/cuisine/default.aspx)
+45. [Radovanović et al. (2023), Carbon-Aware Computing for Datacenters](https://ieeexplore.ieee.org/document/9770383)
+46. [Applied Energy (2025), Integrating process-level production scheduling into bidding strategy of steelmaking](https://doi.org/10.1016/j.apenergy.2025.126894)
+47. [TenneT, Annual Market Update 2020, Dutch wind and solar seasonality](https://netztransparenz.tennet.eu/fileadmin/user_upload/Company/Publications/Technical_Publications/Annual_Market_Update_2020.pdf#page=20)
+48. [IEA (2020), Energy Efficiency 2020: household energy, offices and commuting](https://www.iea.org/reports/energy-efficiency-2020/buildings)
+49. [RTE, ÉcoWatt electricity alerts](https://www.rte-france.com/bases-electricite/consommation-electricite/coupures)
+50. [ACM, Flexibel elektriciteitsverbruik en capaciteitsbeperkingscontracten](https://www.acm.nl/nl/energie/elektriciteit-en-gas/netbeheer/flexibel-elektriciteitsverbruik)
+51. [Renault, Utrecht Energized, bidirectional charging and car sharing](https://www.renault.nl/utrecht-energized.html)
+52. [CBS StatLine, Actieve personenauto’s naar brandstof, 1 januari 2026](https://www.cbs.nl/nl-nl/cijfers/detail/86402NED)
+53. [Rijksoverheid (2026), Stimuleren keuze voor elektrische personenauto’s](https://www.rijksoverheid.nl/documenten/2026/04/16/stimulerenkeuzevoorelektrischepersonenautos)
+54. [ISO 15118-20:2022, vehicle-to-grid communication interface](https://www.iso.org/standard/77845.html)
