@@ -24,10 +24,10 @@ plainLanguage:
       paragraphs:
         - Hoe de speler de balg beweegt en knoppen bedient verandert de klank. Kleine constructiedetails spelen ook een rol, al wordt nog onderzocht hoe precies.
   takeaway: De klank ontstaat uit de samenwerking tussen een zorgvuldig gebouwd instrument, bewegende lucht en een muzikant.
-featuredImage: /images/artikelen/bandoneon/bandoneon-workbench.webp
-featuredImageAlt: Illustratie van een houten bandoneon met geopende balg naast een stemplaat op een werkbank.
-featuredImageFocalPoint: 65% 52%
-featuredImageMobileFocalPoint: 62% 52%
+featuredImage: /images/artikelen/bandoneon/bandoneon-alfred-arnold.webp
+featuredImageAlt: Alfred Arnold-bandoneon op de schoot van de speler, met de balg open tussen de twee houten kasthelften.
+featuredImageFocalPoint: 50% 50%
+featuredImageMobileFocalPoint: 50% 50%
 articleRelations:
   - type: complements
     article: argentine-tango-conversation
@@ -140,6 +140,8 @@ Dat onderscheid is van belang wanneer we toekomstige voorbeelden beluisteren. Ee
 De bandoneon staat niet stil in het verleden. Een door UNESCO gesteund project in Uruguay heeft zich beziggehouden met onderwijs, instrumentenonderhoud en overdracht aan nieuwe generaties.[14] Bouwers, restaurateurs en muzikanten blijven keuzes maken over hoe het instrument moet spelen en klinken. Kennis van de mechaniek neemt de magie van de muziek niet weg. Ze kan juist helpen verklaren waarom twee vergelijkbare instrumenten verschillend reageren, of hoe een muzikant van één aangehouden toon een muzikale frase maakt.
 
 Het instrument dat van Duitsland naar de Río de la Plata reisde is inmiddels het product van zowel zijn industriële geschiedenis als de muzikanten die er een nieuwe taal in vonden. Luister bij een volgende tango eens naar een kleine verandering in het begin of einde van een bandoneontoon. In die klank gaat een verrassend ingewikkeld samenspel schuil tussen staal, lucht en menselijke beweging.
+
+*Openingsfoto: [Wiki Taro / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bandoneon_Alfred_Arnold_center.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).*
 
 ## Referenties
 

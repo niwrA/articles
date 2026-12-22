@@ -24,10 +24,10 @@ plainLanguage:
       paragraphs:
         - The way the musician moves the bellows and operates the buttons changes the sound. Small construction details also matter, although researchers are still investigating exactly how.
   takeaway: The sound comes from a carefully built instrument, moving air and a musician who knows how to shape it.
-featuredImage: /images/artikelen/bandoneon/bandoneon-workbench.webp
-featuredImageAlt: Illustration of a wooden bandoneon with its bellows open beside a reed plate on a workbench.
-featuredImageFocalPoint: 65% 52%
-featuredImageMobileFocalPoint: 62% 52%
+featuredImage: /images/artikelen/bandoneon/bandoneon-alfred-arnold.webp
+featuredImageAlt: Alfred Arnold bandoneon on the player’s lap, with the bellows opened between its two wooden end cases.
+featuredImageFocalPoint: 50% 50%
+featuredImageMobileFocalPoint: 50% 50%
 articleRelations:
   - type: complements
     article: argentine-tango-conversation
@@ -140,6 +140,8 @@ That distinction is worth keeping in mind when listening to our future examples.
 The bandoneon is not frozen in its past. A UNESCO-backed project in Uruguay has worked on teaching, instrument maintenance and passing the tradition to new generations.[14] Builders, restorers and musicians continue to make choices about how these instruments should play and sound. Understanding the mechanics need not demystify the music. It may instead help explain why two outwardly similar instruments respond differently, or why a musician can make a single held note sound like a phrase.
 
 The instrument that travelled from Germany to the Río de la Plata is now a product of both its industrial history and the musicians who found a new language in it. The next time you hear a tango, listen for a tiny change in the beginning or end of a bandoneon note. There is a surprisingly intricate conversation between steel, air and human movement hidden in that sound.
+
+*Cover photo: [Wiki Taro / Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bandoneon_Alfred_Arnold_center.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).*
 
 ## References
 
