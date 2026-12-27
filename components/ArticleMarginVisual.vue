@@ -2,6 +2,16 @@
 const props = withDefaults(defineProps<{diagram:string;locale?:string}>(), { locale: "nl" })
 type MarginSteps = { items: string[]; caption: string }
 const sequences: Record<string, Record<'nl' | 'en', MarginSteps>> = {
+  "migraine-research-cycle": {
+    en: {
+      items: ["Record an observation", "Compare rival explanations", "Run a test that can separate them"],
+      caption: "Feed the result back into the shared evidence base."
+    },
+    nl: {
+      items: ["Leg een waarneming vast", "Vergelijk mogelijke verklaringen", "Toets waar ze een andere uitkomst voorspellen"],
+      caption: "Voeg het resultaat toe aan het gedeelde bewijs."
+    }
+  },
   "agent-permission": {
     "en": {
       "items": [
@@ -191,6 +201,11 @@ const sequence = computed(() => sequences[props.diagram]?.[props.locale === 'en'
         </ol>
         <figcaption>{{ locale === 'en' ? 'Examples of layers in the essay’s self-model' : 'Voorbeelden van lagen in het zelfmodel uit het essay' }}</figcaption>
       </figure>
+      <figure v-else-if="diagram === 'migraine-prodrome'" class="migraine-prodrome">
+        <div><span>Ubrogepant</span><strong>46%</strong><i style="width:46%" aria-hidden="true" /></div>
+        <div><span>Placebo</span><strong>29%</strong><i style="width:29%" aria-hidden="true" /></div>
+        <figcaption>{{ locale === 'en' ? 'No moderate or severe headache within 24 hours, among qualifying events.' : 'Geen matige of ernstige hoofdpijn binnen 24 uur, bij episodes die aan de studiecriteria voldeden.' }}</figcaption>
+      </figure>
       <figure v-else-if="sequence" class="article-margin-sequence">
         <ol><li v-for="item in sequence.items" :key="item">{{ item }}</li></ol>
         <figcaption>{{ sequence.caption }}</figcaption>
@@ -205,6 +220,8 @@ const sequence = computed(() => sequences[props.diagram]?.[props.locale === 'en'
       </figure>
 </template>
 <style scoped>
+.migraine-prodrome{display:grid;gap:.45rem;margin:.5rem 0 0}.migraine-prodrome div{display:grid;grid-template-columns:1fr auto;gap:.1rem .45rem}.migraine-prodrome i{grid-column:1/-1;height:.25rem;background:#3d6c5e;border-radius:.2rem}.migraine-prodrome div:nth-child(2) i{background:#72837d}.migraine-prodrome figcaption{font-size:.85em;color:var(--muted)}
+
 .article-margin-fork { max-inline-size: 14rem; margin: .55rem 0 0; text-align: center; font-size: .73rem; }
 .article-margin-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .28rem; }
 .article-margin-inputs > div { background: color-mix(in srgb, var(--line) 46%, transparent); padding: .18rem; }
