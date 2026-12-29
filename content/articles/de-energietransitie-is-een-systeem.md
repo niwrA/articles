@@ -2,6 +2,7 @@
 title: "De energietransitie is een systeem, geen keuze voor een technologie"
 description: "Welke combinatie van kernenergie, wind, zon, netten en opslag kan Nederland betrouwbaar van energie voorzien? Verken vier routes tot 2060."
 date: 2026-12-16
+updated: 2026-12-17
 tags: [Energie, Klimaat, Systemen, Infrastructuur, Beleid]
 translationKey: the-energy-transition-is-a-system
 draft: false
@@ -18,6 +19,7 @@ keyPoints:
   - "Gasinfrastructuur kan na fossiel gas waarde behouden; breed waterstofgebruik in woningen is vooralsnog niet onderbouwd."
   - "Drukherstel in Groningen verdient onderzoek; veilige commerciële waterstofopslag daar is niet aangetoond."
   - "Onderzoek uiteenlopende scenario's en houd ruimte om bij te sturen."
+  - "Een vooraf afgesproken tekortplan kan werk en reizen verplaatsen en zo meer autoaccu’s beschikbaar maken voor korte pieken."
 outlineNotes:
   - heading: "Begin bij wat het systeem moet leveren"
     detail: "Betrouwbare energie is het resultaat van opwekking, netten, omzetting, opslag en vraag; het is geen eigenschap van een centrale op zichzelf."
@@ -31,6 +33,8 @@ outlineNotes:
     detail: "Dagelijkse opslag en uitzonderlijke tekorten van meerdere dagen vragen verschillende combinaties van opslag en regelbaar vermogen."
   - heading: "Een week zonder wind: speel met de cijfers"
     detail: "Verander de duur, het tekort, betrouwbare import en flexibiliteit en vergelijk de benodigde batterij- en waterstofopslag."
+  - heading: "Kunnen we het werk verplaatsen in plaats van de stroom?"
+    detail: "Werk verplaatsen of een rit overslaan verandert de stroomvraag én welke autoaccu’s kunnen bijspringen."
   - heading: "Het gasnet kan waarde behouden"
     detail: "Hergebruik selectieve infrastructuur voor industrie en strategische pieken; technische geschiktheid maakt verwarming van woningen nog niet rendabel."
   - heading: "Sla warmte op als de uiteindelijke vraag warmte is"
@@ -61,7 +65,7 @@ plainLanguage:
 modelComponent: energy-system
 modelLimitations:
   - "De langetermijnverkenner vergelijkt jaarenergie en één voorbeeld van een aanhoudend wintertekort. Ze voorspelt geen uitval of nationale bouwplannen."
-  - "De twee andere modellen rekenen uit hoeveel energie en vermogen nodig zijn bij een gekozen stroomtekort of vraag naar warmte. Gepubliceerde scenario’s geven enkele referentiewaarden; de instelbare aannames blijven illustratief."
+  - "De andere modellen verkennen warmtevraag, een meerdaags stroomtekort en een afgestemde verandering in stroomvraag. Gepubliceerde scenario’s geven enkele referentiewaarden; de instelbare aannames blijven illustratief."
   - "De modellen ramen geen systeemkosten of emissies en simuleren geen netcongestie, uitval, weerscorrelatie of bedrijfsvoering per uur."
 ---
 
@@ -69,7 +73,7 @@ Een koude, windstille week legt een eenvoudige vraag op tafel: waar komt de volg
 
 Zo ben ik anders naar de Nederlandse energietransitie gaan kijken. De prijs van een opgewekt kilowattuur vertelt maar een deel van het verhaal. Woningen moeten warm blijven, fabrieken moeten kunnen draaien en het net moet storingen kunnen opvangen, terwijl uitstoot daalt en energie betaalbaar blijft. Daarvoor tellen ook de plaats en het moment van levering, de beschikbaarheid bij uitval en de tijd die nodig is om nieuwe capaciteit op te bouwen.
 
-In dit artikel probeer ik die verschillen tastbaar te maken. Ik vergelijk vier Nederlandse routes tot 2060, die verschillen in de inzet van nieuwe kernenergie en de rol van warmte en andere energiedragers. Daarbinnen kun je het bouwtempo van wind, zon, opslag en kernenergie veranderen. Twee kleinere modellen zoomen in op vragen die een jaarbalans niet beantwoordt: hoeveel reserve vraagt een week met weinig wind, en wat verandert er als we warmte vóór een koude periode opslaan?
+In dit artikel probeer ik die verschillen tastbaar te maken. Ik vergelijk vier Nederlandse routes tot 2060, die verschillen in de inzet van nieuwe kernenergie en de rol van warmte en andere energiedragers. Daarbinnen kun je het bouwtempo van wind, zon, opslag en kernenergie veranderen. De andere modellen zoomen in op vragen die een jaarbalans niet beantwoordt: hoeveel reserve een week met weinig wind vraagt, wat warmteopslag vóór een koude periode doet en wat er verandert als we ons gedrag tijdens een tekort aanpassen.
 
 ## Begin bij wat het systeem moet leveren
 
@@ -145,6 +149,33 @@ Stel dat we na de productie die in een scenario al actief is zeven dagen lang ee
 :::
 
 Deze berekeningen zijn voorwaardelijk en vormen geen prognose van de Nederlandse vraag of pleidooi voor een batterij of caverne van die omvang. In het model kunnen we het tekort, de duur, extra beschikbaar vermogen, betrouwbare import, flexibiliteit en de opslagmix veranderen. Het maakt het onderscheid tussen opgeslagen energie, ontlaadvermogen en benodigde laadenergie zichtbaar. Als we 2 GW van het tekort kunnen vermijden met extra betrouwbare levering, opgeslagen warmte of flexibel verbruik, resteert in zeven dagen 504 GWh. Een grote reactor, batterij, interconnector of warmtebuffer kan allemaal helpen, maar wel op verschillende voorwaarden.
+
+## Kunnen we het werk verplaatsen in plaats van de stroom?
+
+Een deel van de stroomvraag om zes uur ’s avonds valt precies dan omdat we gewend zijn om dezelfde dingen rond dezelfde tijd te doen. Dat is deels een voorkeur: samen eten is waardevol. Het is ook een kwestie van gewoonte en techniek. Een wasmachine hoeft alleen te weten wanneer de was klaar moet zijn, een auto wanneer hij weer weg moet, en een rekentaak wanneer de uitkomst nodig is. Binnen die grenzen kan de apparatuur een gunstiger moment zoeken. Dat is vaak eenvoudiger dan nu stroom opwekken, opslaan en later weer leveren.[42]
+
+Een goedkoop uur op de landelijke markt zegt nog niet of het lokale net ruimte heeft. Voor de uitstoot maakt het bovendien uit welke centrale meer of minder gaat draaien. Als alle aangesloten apparaten in hetzelfde goedkope kwartier starten, kan de ene piek plaatsmaken voor een nieuwe. Een slimme regeling kan de startmomenten spreiden en toch de gewenste eindtijd halen. Anders eten is een ander soort keuze. In de Nederlandse Voedselconsumptiepeiling begon 69% tussen 17.30 en 18.30 uur aan het avondeten. De combinatie van brood bij de lunch en een warme avondmaaltijd is hier gebruikelijk.[43,44] Een warme lunch op het werk of op school zou op zonnige dagen een deel van het elektrisch koken kunnen verplaatsen. Het effect hangt af van wat die lunch thuis vervangt en waar en wanneer er feitelijk wordt gekookt.
+
+Ook op langere termijnen valt er te plannen. Sommige AI-trainingen, simulaties, tests en indexeertaken kunnen uren of dagen wachten. Ander werk heeft een deadline of moet direct op een gebruiker reageren. Google heeft beschreven hoe het uitstelbare rekentaken in zijn datacenters plant met behulp van verwachte CO₂-intensiteit.[45] In een staalfabriek kun je sommige partijen in een elektrische vlamboogoven plannen rond de beschikbaarheid van stroom, binnen de grenzen van de installatie en de rest van de productielijn.[46] Houdbare goederen of halffabricaten op voorraad maken kan energiegebruik naar een ander seizoen verschuiven. Die voorraad kost geld, en als dezelfde productie in minder draaiuren moet passen, zijn mogelijk meer installaties nodig. Zelfs binnen de winter verschillen een winderige en een windstille week. Nederlandse zonnepanelen leveren doorgaans meer in de zomer, windmolens meer in de winter. Al het zware werk standaard naar de zomer schuiven zou dus kansen laten liggen.[47]
+
+### Een plan voor een moeilijke week
+
+Stel dat er later in de week kou en weinig wind worden verwacht. Werkgevers met geschikt werk kunnen thuiswerkdagen afstemmen en kantoorverdiepingen sluiten, fabrieken kunnen sommige productiepartijen verschuiven en datacenters kunnen minder dringende taken uitstellen. Ziekenhuizen, noodzakelijke verwarming en andere diensten die niet kunnen wachten krijgen voorrang. Thuiswerken bespaart alleen stroom als er op kantoor meer vraag wegvalt dan er in woningen bijkomt. Een kantoor dat normaal verwarmd en verlicht blijft, kan betekenen dat we juist op meer plekken verwarmen. Een vermeden benzinerit bespaart brandstof; dat helpt voor het totale energiegebruik en de uitstoot, maar is een ander effect dan minder stroomvraag tijdens een tekort.[48]
+
+Er zijn al voorbeelden. Het Franse ÉcoWatt waarschuwt wanneer het stroomvoorzieningssysteem onder druk staat. Nederlandse netbeheerders kunnen bedrijven vergoeden als ze op afgesproken momenten een deel van hun transportcapaciteit vrijmaken.[49,50] Dynamische prijzen geven al een signaal om verbruik te verplaatsen. Een vooraf afgesproken plan geeft daarnaast tijd om thuiswerk te regelen of een productielijn veilig stil te zetten, en om achteraf gespreid in te halen. Dan kun je onderscheiden welke stroomvraag echt vervalt, welke later terugkomt en welke naar een andere plek verhuist. Stel je 1 GW vijf dagen uit, dan haal je 120 GWh weg uit de periode van het tekort. Als het werk nog moet gebeuren, moet diezelfde 120 GWh wel een plek krijgen in het inhaalplan.
+
+### De elektrische woon-werkrit die je niet maakt
+
+Een gezamenlijke thuiswerkdag verandert ook wat het wagenpark kan doen. Een auto die niet rijdt houdt de energie over die hij anders had verbruikt, en kan mogelijk aangesloten blijven. Gewoon slim laden stelt de vraag van de auto uit; met een geschikte *vehicle-to-grid*-aansluiting (V2G) kan hij bovendien stroom terugleveren. Utrecht heeft al een voorbeeld met deelauto’s, waarbij laden en terugleveren kunnen worden gepland rond reserveringen, energieprijzen en netcongestie.[51] De plek doet ertoe: thuis laden in plaats van op kantoor kan het woonwijknet zwaarder belasten. De bestuurder moet ook voldoende lading overhouden voor de volgende rit.
+
+Het CBS telde begin 2026 9,07 miljoen actieve personenauto’s, waarvan ongeveer 691.000 volledig elektrisch. Zeven miljoen elektrische auto’s zou overeenkomen met ongeveer 77% van dat wagenpark: een scenario voor de lange termijn, geen actuele stand. De Nederlandse ambitie voor 2030 uit het Klimaatakkoord ging over nieuwe verkopen, niet over vervanging van alle bestaande auto's.[52,53] Stel dat van zeven miljoen elektrische auto’s er 10% is aangesloten en beschikbaar om elk 3 kW terug te leveren, met 6 kWh boven de rijreserve. Dan kunnen ze vóór lokale netbeperkingen samen twee uur lang 2,1 GW leveren. Dezelfde voorraad kan kort veel vermogen leveren of gedurende een langere periode veel minder. In het model hieronder laten 100.000 vermeden retourritten van elk 6 kWh samen 600 MWh in accu’s achter. Alleen het extra aangesloten en beschikbare deel helpt het net verder. Eén keer niet rijden houdt een auto bovendien niet de hele week opgeladen.
+
+Dat is een reden om te standaardiseren terwijl het wagenpark en de laadinfrastructuur nog worden opgebouwd. ISO 15118-20 beschrijft al hoe auto en laadpunt communiceren bij tweerichtingsverkeer.[54] Openbare aanbestedingen en eventuele V2G-subsidies kunnen geteste werking over merken heen eisen, evenals vrije keuze van aanbieder, duidelijke garantievoorwaarden en zeggenschap van de bestuurder over de minimale lading bij vertrek. Daarnaast kun je bezitters vergoeden voor het vermogen dat ze daadwerkelijk beschikbaar stellen. Tijdens een tekort telt hoeveel auto’s die afspraak op het juiste moment en de juiste plek kunnen nakomen.
+
+:::ModelDisclosure{title="Interactief model: samen een moeilijke week opvangen" description="Onderzoek welk verbruik vervalt, wat later terugkomt en hoeveel geparkeerde auto’s kunnen leveren." locale="nl"}
+::EnergyDemandFlexExplorer{locale="nl"}
+::
+:::
 
 ## Het gasnet kan waarde behouden
 
@@ -262,3 +293,16 @@ Mijn conclusie is niet dat iedere technologie een gelijkwaardig aandeel verdient
 39. [IEA (2026), Global Energy Review: Battery storage](https://www.iea.org/reports/global-energy-review-2026/technology-battery-storage)
 40. [IEA (2026), Global Hydrogen Review: Production](https://www.iea.org/reports/global-hydrogen-review-2026/production)
 41. [TNO (2025), Systeemkostenanalyse kernenergie, studierapport / full study](https://resolver.tno.nl/uuid:fa8cd375-357c-4f0f-a590-3b9625aa94ab)
+42. [IEA (2025), The Value of Demand Flexibility](https://www.iea.org/reports/the-value-of-demand-flexibility)
+43. [RIVM, Dutch National Food Consumption Survey 2019–2021, section 4.1](https://www.rivm.nl/bibliotheek/rapporten/2022-0190.pdf#page=49)
+44. [Work in NL, Dutch cuisine and meal habits](https://workinnl2025.mett.nl/en/living-in-nl/culture/cuisine/default.aspx)
+45. [Radovanović et al. (2023), Carbon-Aware Computing for Datacenters](https://ieeexplore.ieee.org/document/9770383)
+46. [Applied Energy (2025), Integrating process-level production scheduling into bidding strategy of steelmaking](https://doi.org/10.1016/j.apenergy.2025.126894)
+47. [TenneT, Annual Market Update 2020, Dutch wind and solar seasonality](https://netztransparenz.tennet.eu/fileadmin/user_upload/Company/Publications/Technical_Publications/Annual_Market_Update_2020.pdf#page=20)
+48. [IEA (2020), Energy Efficiency 2020: household energy, offices and commuting](https://www.iea.org/reports/energy-efficiency-2020/buildings)
+49. [RTE, ÉcoWatt electricity alerts](https://www.rte-france.com/bases-electricite/consommation-electricite/coupures)
+50. [ACM, Flexibel elektriciteitsverbruik en capaciteitsbeperkingscontracten](https://www.acm.nl/nl/energie/elektriciteit-en-gas/netbeheer/flexibel-elektriciteitsverbruik)
+51. [Renault, Utrecht Energized, bidirectional charging and car sharing](https://www.renault.nl/utrecht-energized.html)
+52. [CBS StatLine, Actieve personenauto’s naar brandstof, 1 januari 2026](https://www.cbs.nl/nl-nl/cijfers/detail/86402NED)
+53. [Rijksoverheid (2026), Stimuleren keuze voor elektrische personenauto’s](https://www.rijksoverheid.nl/documenten/2026/04/16/stimulerenkeuzevoorelektrischepersonenautos)
+54. [ISO 15118-20:2022, vehicle-to-grid communication interface](https://www.iso.org/standard/77845.html)
