@@ -30,6 +30,7 @@ const openFull = () => {
         <SelfOrganizationExplorer v-else-if="article.modelComponent==='self-organization'" :locale="locale" />
         <BandoneonExplorer v-else-if="article.modelComponent==='bandoneon'" :locale="locale" />
         <MigraineExplorer v-else-if="article.modelComponent==='migraine'" :locale="locale" mode="mixture" />
+        <FermiExplorer v-else-if="article.modelComponent==='fermi'" :locale="locale" mode="galaxy" />
         <TangoMovementExplorer v-else-if="article.modelComponent==='tango-movement'" :locale="locale" />
         <CoffeeCupModel v-else-if="article.modelComponent==='coffee-cups' && locale==='nl'" />
         <CoffeeCupModelEn v-else-if="article.modelComponent==='coffee-cups'" />
