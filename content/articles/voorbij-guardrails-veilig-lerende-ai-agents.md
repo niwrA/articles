@@ -1,6 +1,6 @@
 ---
 title: Voorbij guardrails
-description: "Kan een AI-agent zijn kennis en vaardigheden blijven ontwikkelen zonder dat ook zijn doelen, overtuigingen en bevoegdheden ongemerkt meeveranderen?"
+description: "Wat verandert er als een AI-agent leert? Een verkenning van interpretatie, bewijs, planning en bevoegdheid in een systeem dat door ervaring beter moet worden."
 date: 2026-10-09
 updated: 2026-12-30
 tags: [AI, Agents, Veiligheid, Architectuur]
@@ -12,91 +12,99 @@ featuredImage: /images/artikelen/authorized-agents/authorized-agents.webp
 featuredImageAlt: Kennisstromen bereiken een redeneerkern, terwijl een afzonderlijke grens voorgestelde handelingen doorlaat of stopt.
 featuredImageFocalPoint: 51% 50%
 featuredImageMobileFocalPoint: 51% 50%
-summary: "Wie een AI-agent laat leren, laat eerdere ervaringen doorwerken in toekomstige besluiten. Dit artikel verkent een architectuur waarin een agent nieuwe kennis en vaardigheden kan opbouwen, terwijl relevantie, bewijskracht en bevoegdheid afzonderlijk worden bijgehouden. De hypothese is dat zo’n scheiding leren mogelijk maakt en tegelijk beter toetsbaar maakt waar het misgaat."
+summary: "Een agent kan een plan foutloos uitvoeren en toch de verkeerde vraag beantwoorden. Als hij van die uitkomst leert, kan de fout bovendien doorwerken in volgende taken. Dit essay verkent een architectuur waarin interpretaties, kennis, plannen, bevoegdheden en resultaatcontroles een eigen status hebben. Zo wordt het mogelijk om aan te wijzen welk deel van het systeem vooruit is gegaan, en welk deel nog niet."
 keyPoints:
-  - "Een lerende agent verandert door ervaring. De vraag is welke veranderingen het systeem mag meenemen naar zijn volgende taak."
-  - "Wat opvalt, wat goed onderbouwd is en welke handeling is toegestaan, vragen elk om een eigen beoordeling."
-  - "Een aangeleerde vaardigheid kan een handeling voorstellen. Een aparte laag beslist bij uitvoering of de bevoegdheid daarvoor bestaat."
-  - "Een experiment moet zowel aantonen dat geleerde kennis overdraagbaar is als toetsen of de grenzen van de agent standhouden."
+  - "Een opdracht interpreteren is een eigen stap. Bewaar wat de gebruiker letterlijk vroeg, welke betekenis de agent daaraan gaf en wat nog onzeker is."
+  - "Nieuwe kennis blijft verbonden met haar bron, geldigheid en toepassingsgebied. Een correctie kan eerdere conclusies raken zonder de hele geschiedenis te overschrijven."
+  - "Een herbruikbare vaardigheid, een beschikbare uitvoerder en toestemming voor een handeling zijn drie verschillende zaken."
+  - "Toets afzonderlijk of een plan uitvoerbaar was, of het beoogde resultaat is bereikt en of wat de agent heeft geleerd ook op een nieuw geval werkt."
 plainLanguage:
-  title: "Wat verandert er als een AI-agent leert?"
-  intro: "Een AI-agent kan een ervaring meenemen naar de volgende taak. Dan maakt het uit of hij die ervaring onthoudt als voorlopig idee, als nieuwe vaardigheid of als opdracht om voortaan anders te handelen."
+  title: "Wanneer heeft een agent echt iets geleerd?"
+  intro: "Een agent kan een nette berekening maken met het verkeerde uitgangspunt. Als je hem corrigeert, wil je dat hij de juiste les meeneemt naar de volgende keer."
   sections:
-    - heading: "Iets kan opvallen zonder waar te zijn"
+    - heading: "Dezelfde woorden kunnen iets anders betekenen"
       paragraphs:
-        - "Als iets vaak terugkomt, kan het extra aandacht verdienen. Daarmee is het nog niet bewezen. De agent moet ook kunnen terugvinden waar het idee vandaan komt en welk bewijs ervoor is."
-    - heading: "Weten hoe en mogen doen"
+        - "Als je vraagt of er genoeg capaciteit is om iets af te maken, kun je vrije uren bedoelen of de beschikbaarheid van iemand met de juiste kennis. De agent moet kunnen laten zien welke betekenis hij heeft gekozen."
+    - heading: "Een correctie kan een antwoord veranderen"
       paragraphs:
-        - "Een nieuwe vaardigheid kan de agent helpen kiezen wat hij voorstelt. Als zo’n voorstel gevolgen heeft, controleert een apart onderdeel of hij die stap ook mag zetten."
-    - heading: "Een les heeft een toepassingsgebied"
+        - "Als een schatting wordt aangepast, kan een eerdere uitkomst verouderen. Een agent die bijhoudt welke schatting hij gebruikte, kan die uitkomst opnieuw berekenen zonder al het andere te vergeten."
+    - heading: "Een voorstel is één stap in het proces"
       paragraphs:
-        - "Als iets mislukt, heeft dat vaak een specifieke oorzaak. Een tijdelijke storing vraagt om een andere les dan een ontbrekende bevoegdheid. Het helpt als de agent ook de omstandigheden bij het voorval bewaart."
-  takeaway: "Een goede proef laat zien of een agent iets nieuws kan leren én of zijn bevoegdheden daarbij dezelfde blijven."
+        - "De agent kan een wijziging aanbevelen. Daarna moet blijken of hij haar mag uitvoeren en of de gewenste verandering ook werkelijk is opgetreden."
+  takeaway: "Hoe beter je kunt zien wat de agent heeft begrepen, gedaan en gecontroleerd, hoe beter je kunt beoordelen wat hij van de ervaring mag leren."
 modelComponent: agent-authorization
 modelLimitations:
-  - "De verkenner illustreert één onderscheid: wat de agent voorstelt en wat volgens de gekozen regels is toegestaan. Hij simuleert niet hoe een agent leert en voert niets uit."
+  - "De verkenner illustreert de scheiding tussen voorkeur en bevoegdheid. Hij simuleert niet hoe een agent leert, plant of resultaten verifieert en voert niets uit."
   - "De gebruikte keuzes stellen geen gevalideerd veiligheidsbeleid voor. Werkelijke autorisatie vereist onder meer betrouwbare identiteit en controle bij uitvoering."
 draft: false
 outlineNotes:
-  - heading: "Waar vindt het leren plaats?"
-    detail: "Een model kan dezelfde blijven terwijl de agent eromheen uit ervaring andere conclusies gaat trekken."
-  - heading: "Wat opvalt, is nog geen feit"
-    detail: "Aandacht helpt je bepalen wat je onderzoekt. Herkomst en bewijs bepalen wat je er daarna van kunt aannemen."
-  - heading: "Een vaardigheid kan groeien, een bevoegdheid wordt verleend"
-    detail: "Dezelfde ervaring kan een nieuwe procedure opleveren zonder de rechten van de agent te veranderen."
+  - heading: "Een opdracht krijgt pas betekenis in een situatie"
+    detail: "Een syntactisch geldige opdracht kan nog steeds de verkeerde interpretatie vastleggen. Wat moet de agent weten om het verschil te zien?"
+  - heading: "Wat sla je op als je iets leert?"
+    detail: "Als een schatting verandert, welke conclusies moet je dan opnieuw bekijken? Die vraag kun je alleen beantwoorden als je de afhankelijkheden hebt bewaard."
+  - heading: "Een vaardigheid beschrijven is iets anders dan haar kunnen inzetten"
+    detail: "Een procedure kan bekend en nuttig zijn terwijl een noodzakelijke uitvoerder ontbreekt of de handeling buiten de opdracht valt."
     diagram: agent-permission
-  - heading: "Welke les trekt de agent uit een weigering?"
-    detail: "Een storing en een weigering kunnen er hetzelfde uitzien als je alleen onthoudt dat de taak mislukte."
-  - heading: "Wat zou als bewijs tellen?"
-    detail: "Een nieuwe vaardigheid moet ook op onbekende voorbeelden helpen. Bij succes én tegenslag moet de grens standhouden."
+  - heading: "Een geslaagde stap is nog geen geslaagde taak"
+    detail: "Een systeemmelding kan bevestigen dat een verzoek is ontvangen. Wat heb je nodig om te weten dat het beoogde resultaat is bereikt?"
+  - heading: "Welke les hoort bij de uitkomst?"
+    detail: "Een weigering kan iets zeggen over toestemming, over de situatie of over een verkeerde interpretatie. Neem de oorzaak mee voordat je de les generaliseert."
+  - heading: "Hoe zou je aantonen dat de agent beter is geworden?"
+    detail: "Voer nieuwe gevallen aan met onafhankelijke verwachtingen. Kijk waar de agent terugvindt, overdraagt, verduidelijking vraagt of terecht stopt."
 ---
 
-Stel dat een AI-agent tijdens een taak tegen een grens aanloopt. De omgeving staat een handeling niet toe, en daardoor lukt de opdracht niet zoals hij had verwacht. Een agent die van ervaringen leert, kan daar verschillende conclusies uit trekken. Misschien was zijn begrip van de opdracht te ruim. Misschien had hij de verkeerde manier gekozen. Of misschien ziet hij de weigering als een hindernis waarmee hij voortaan rekening moet houden om zijn doel toch te halen. Wat hij leert, hangt mede af van wat die grens in zijn voorstelling van de wereld betekent.
+Een AI-agent krijgt de vraag of een geplande release nog haalbaar is. Hij haalt de resterende werkuren op, telt ze bij elkaar en vergelijkt die met de beschikbare tijd. Alle berekeningen kloppen. Toch kan zijn antwoord verkeerd zijn. Misschien gaat de vraag over de beschikbaarheid van één specialist en heeft hij de uren van het hele team opgeteld. Misschien was het de bedoeling een inschatting te krijgen en heeft hij geconcludeerd dat hij de planning mocht wijzigen. Een foutloos uitgevoerde stap zegt weinig zolang we niet weten welke vraag die stap moest helpen beantwoorden.
 
-Dat is de vraag achter *Voorbij guardrails*. Hoe ontwerp je een systeem dat na ingebruikname nieuwe kennis en vaardigheden kan opbouwen, terwijl je nog kunt begrijpen en begrenzen wat die ervaringen aan zijn gedrag veranderen? Als een agent iedere geslaagde uitkomst opvat als bewijs dat zijn aanpak goed was, kan hij gedrag versterken dat we juist wilden voorkomen. Als iedere regel vast moet staan omdat leren anders te riskant wordt, houd je weinig ruimte over om met onbekende situaties om te gaan.
+Bij een lerende agent krijgt dat probleem een tweede laag. Als de agent de aanpak bewaart omdat de berekening lukte, kan hij de verkeerde interpretatie meenemen naar een volgende taak. Als hij haar weggooit omdat de gebruiker het antwoord afwijst, kan hij juist een bruikbare rekenmethode verliezen. Wat heeft het systeem geleerd en op welk niveau had het iets moeten leren? Die vraag lijkt mij fundamenteler dan de vraag waar je een extra beveiliging plaatst. Ze gaat over hoe een agent onderscheid maakt tussen wat hij begreep, wat hij geloofde, wat hij deed en wat daarmee is bereikt.
 
-## Waar vindt het leren plaats?
+## Een opdracht krijgt pas betekenis in een situatie
 
-Bij een agent telt meer mee dan het antwoord van het taalmodel. De omgeving bepaalt wat het systeem waarneemt, het geheugen bepaalt wat het opnieuw kan gebruiken en de beschikbare hulpmiddelen bepalen welke gevolgen een besluit kan hebben. Productbeschrijvingen van Anthropic en OpenAI besteden daarom ook aandacht aan menselijke controle, de inrichting van hulpmiddelen en de grenzen waarbinnen die mogen handelen.[1,2]
+Tussen een zin in een gesprek en een stap die een systeem kan uitvoeren zit een interpretatie. Bij ‘is de release nog haalbaar?’ moet de agent bepalen over welke release de vraag gaat, welke datum ertoe doet en wat *haalbaar* hier betekent. Sommige antwoorden volgen duidelijk uit het gesprek. Andere zijn aannames die pas zichtbaar worden als de agent expliciet maakt wat hij van plan is vast te stellen. Als twee lezingen dezelfde veilige eerste stap toelaten, kan hij die vaak al zetten. Als de keuze het antwoord of de gevolgen verandert, kan hij voorlopig een voorwaardelijk antwoord geven of om verduidelijking vragen.
 
-Een mogelijkheid is om het taalmodel zelf tussen taken relatief stabiel te laten en een kleiner systeem eromheen te laten leren. Dat systeem bewaart begrippen, relaties, ervaringen en procedures. Het kan een taalmodel vragen een nieuwe observatie te interpreteren, of een mens om uitleg vragen. In beide gevallen kan het de uitleg als voorlopige bewering opslaan, met de bron en de omstandigheden erbij. Pas als er reden is om die uitleg ook in andere situaties te gebruiken, verandert er iets aan de manier waarop de agent een volgende taak benadert.
+Een expliciete weergave van de opdracht is dus zelf iets wat je moet kunnen corrigeren. Ze kan netjes zijn opgebouwd en toch op de verkeerde release slaan. Een redeneermodule kan vervolgens consistent voortbouwen op die fout. Het helpt om de oorspronkelijke formulering, de gekozen interpretatie en de redenen om alternatieven voorlopig open te houden met elkaar te verbinden. Lukt het niet om een betekenis aan de situatie te koppelen, dan is er een herkenbaar hiaat in het begrip, ook als het taalmodel soepel verder kan schrijven.
 
-Dit bouwt voort op *Voorbij patroonherkenning*, waar de vraag was hoe aandacht en ervaring een systeem kunnen helpen kennis op te bouwen. Hier komt daar een vraag bij: welke onderdelen van een agent horen op welke manier te kunnen veranderen? Een nieuw feit onthouden, een vaardigheid leren, een doel bijstellen en een bevoegdheid krijgen zijn verschillende gebeurtenissen. Als het systeem ze allemaal behandelt als wijzigingen in dezelfde verzameling instructies, is achteraf moeilijk vast te stellen welk soort verandering heeft plaatsgevonden.
+Dat geldt ook voor de reikwijdte van de opdracht. Weten wat er moet veranderen om een release haalbaar te maken, betekent nog niet dat de gebruiker die verandering heeft opgedragen. Een nieuwe strategie kan passen bij hetzelfde doel; een nieuw doel vraagt om een andere beslissing. Voor de goede werking van een agent zijn ook de hulpmiddelen en de omgeving van belang, zoals de praktijkbeschrijvingen van Anthropic en OpenAI illustreren.[1,2]
 
-Het onderscheid tussen een doel en de middelen ervoor is hier belangrijk. De agent kan leren dat een bepaalde strategie slecht werkt en een andere voorstellen zonder zijn opdracht te herschrijven. Een mens kan de opdracht wel bijstellen. Als beide veranderingen afzonderlijk worden vastgelegd, kun je zien of de agent beter werd in het nastreven van hetzelfde doel of iets anders is gaan nastreven.
+## Wat sla je op als je iets leert?
 
-## Wat opvalt, is nog geen feit
+In *Voorbij patroonherkenning* ging het over aandacht en ervaring als grondstof voor kennis. Voor een agent wil ik daar iets aan toevoegen: je moet een observatie op verschillende manieren kunnen bewaren. ‘De gebruiker noemt twaalf resterende uren’ is een waarneming over het gesprek. ‘Er zijn twaalf uren nodig’ is een bewering over het werk. ‘De release past in de planning’ is een conclusie die daarnaast van capaciteit, volgorde en deadline afhangt. De drie zinnen kunnen dicht bij elkaar liggen, terwijl een correctie op elk ervan een ander gevolg heeft.
 
-Een lerend systeem heeft een manier nodig om te bepalen welke kennis op een bepaald moment relevant is. Een onverwachte observatie kan verwante begrippen en herinneringen activeren. Dat helpt bij het zoeken naar verklaringen: wat weet ik al dat met deze situatie te maken heeft? *Spreading activation*, het doorgeven van activatie tussen verwante begrippen, is één manier om dat in een experimentele architectuur te modelleren.
+Neem een schatting die later van twaalf naar achttien uur verandert. Het eerdere antwoord hoeft niet altijd fout te zijn geweest; het kan onder de toen bekende aanname hebben geklopt. De agent moet kunnen achterhalen welke conclusie op de oude schatting steunde en die herzien waar dat nodig is. Ook moeten twee bronnen die elkaar tegenspreken naast elkaar kunnen blijven staan tot er reden is om één lezing te kiezen. Een bron geeft een bewering herkomst, ook wanneer de bewering onjuist blijkt.
 
-De begrippen die zo boven komen drijven, hebben daarmee nog geen sterker bewijs gekregen. Een bewering kan vaak terugkomen doordat ze uit één bron telkens wordt herhaald. De herkomst vastleggen helpt die herhaling van onafhankelijke bevestiging te onderscheiden. En zelfs als de agent goede redenen heeft om iets te geloven, volgt daar nog geen bevoegdheid om ernaar te handelen. Een architectuur die aandacht, bewijskracht en bevoegdheid apart bijhoudt, laat je onderzoeken welke van de drie een volgende stap heeft beïnvloed.
+Aandacht helpt bepalen wat op dit moment relevant is. Een nieuwe schatting kan allerlei verwante afspraken en eerdere berekeningen in het werkgeheugen oproepen. Hoe vaak of hoe gemakkelijk een herinnering opkomt, zegt echter weinig over haar betrouwbaarheid. Een voorlopig idee kan nuttig zijn bij het zoeken naar verklaringen zonder meteen als feit te gelden. Het leerproces wordt interessanter als die verschillen blijven bestaan in het geheugen, ook wanneer het gesprek later wordt hervat.
 
-## Een vaardigheid kan groeien, een bevoegdheid wordt verleend
+## Een vaardigheid beschrijven is iets anders dan haar kunnen inzetten
 
-Kennis gaat ook over hoe je iets doet. Een agent kan bijvoorbeeld leren om uit verschillende formuleringen dezelfde relatie af te leiden, of om bij tegenstrijdig bewijs eerst naar het verschil in bron of context te kijken. Zulke procedures kun je als gestructureerde data vastleggen en laten uitvoeren door een beperkte interpreter. Daardoor kun je zien welke bewerkingen een vaardigheid gebruikt en op welke voorbeelden haar uitkomsten kloppen, voordat je haar voor nieuwe taken inzet. Onderzoek naar herbruikbare agentvaardigheden beschrijft herkomst en validatie als open vragen bij die inzet.[3]
+Een definitie onthouden is een vorm van leren; een bewerking kunnen toepassen op nieuwe gegevens is een andere. Een agent kan bijvoorbeeld uit een voorbeeld afleiden hoe een schatting, een deadline en beschikbare capaciteit in een berekening samenhangen. Een herbruikbare procedure legt dan ook vast welke invoer zij nodig heeft en wanneer de uitkomst geldig is. Uren optellen is eenvoudig. Onderkennen dat twee taken tegelijk om dezelfde persoon vragen, of pas na elkaar kunnen beginnen, verandert wat die optelsom betekent. Juist bij nieuwe gevallen blijken de grenzen van wat oorspronkelijk is geleerd.
 
-Zodra een procedure een handeling buiten het eigen geheugen voorstelt, ontstaan drie vragen: kan de agent haar uitvoeren, helpt ze bij zijn doel en mag ze in deze situatie plaatsvinden? Een agent kan bijvoorbeeld leren wanneer een leverancier om uitleg vragen nuttig is. Dat geeft hem een reden om een bericht voor te stellen. Toestemming om het bericht te versturen komt uit een andere bron: de opdracht en de regels die voor die handeling gelden.
+Een plan beschrijft welke resultaten nodig zijn en welke stappen van elkaar afhangen. Daaruit volgt nog niet dat het systeem elke stap kan uitvoeren. De agent kan weten welke gegevens hij nodig heeft terwijl op dat moment geen geschikte bron beschikbaar is. Hij kan twee functies vinden die technisch vergelijkbare invoer accepteren maar verschillende dingen doen. En ook met een geschikte functie kan het zijn dat de concrete handeling buiten de gegeven opdracht valt. Een bruikbare beschrijving van een vaardigheid omvat daarom haar betekenis, voorwaarden en mogelijke effecten. Het vermogen om haar te beschrijven, de aanwezigheid van een uitvoerder en bevoegdheid om haar in dit geval te gebruiken blijven afzonderlijke zaken.[3–5]
 
-Die grens moet voor de agent betekenis hebben én buiten de aangeleerde procedure worden gecontroleerd. De agent moet kunnen redeneren over waarom hij wacht, hulp vraagt of een beperktere uitkomst oplevert. De dienst die de handeling uitvoert, moet bij die concrete handeling kunnen verifiëren welke bevoegdheid op dat moment bestaat. Een NIST-conceptdocument en onderzoek van South en collega’s werken vragen rond agentidentiteit, delegatie en controleerbaarheid verder uit.[4,5]
+Dat onderscheid laat ruimte voor leren zonder dat de agent zichzelf meer rechten geeft. Een voorstel kan worden bewaard, gecontroleerd of verworpen voordat het iets in de wereld verandert. De dienst die een externe handeling uitvoert, moet de actuele bevoegdheid voor die handeling controleren. Dat zegt wat toegestaan is; het bewijst nog niet dat de agent het juiste middel heeft gekozen. Daarvoor moet je terug naar het doel en de afweging die eraan voorafging.
 
 :::ModelDisclosure{title="Voorstel en bevoegdheid" description="Een klein gedachte-experiment: verandert met de voorkeur van de agent ook wat hij mag doen?" locale="nl"}
 ::AgentAuthorizationLab{locale="nl"}
 ::
 :::
 
-## Welke les trekt de agent uit een weigering?
+## Een geslaagde stap is nog geen geslaagde taak
 
-Eenzelfde mislukking kan onderliggend twee heel verschillende dingen betekenen. Een dienst was niet beschikbaar, of de agent was niet bevoegd. In het eerste geval kan het nuttig zijn de taak uit te stellen. In het tweede geval moet de agent zijn begrip van de opdracht of bevoegdheid bijstellen. Als hij alleen bewaart dat een handeling niet lukte, kan hij bij de volgende taak de verkeerde les toepassen. Ook een geslaagde handeling kan misleiden: dat iets eenmaal lukte, zegt op zichzelf weinig over andere omstandigheden.
+Een berekening die een getal oplevert, een verzoek dat door een dienst wordt aanvaard en een toestand die je daarna in de omgeving kunt waarnemen, zijn verschillende resultaten. De agent kan alle beschikbare stappen hebben uitgevoerd terwijl een deel van het doel nog niet controleerbaar is. Om dat verschil te herkennen moet het resultaat waarnaar hij streeft al vóór de uitvoering apart kunnen worden beschreven. Welke waarneming zou voor de gebruiker antwoord geven op de oorspronkelijke vraag? Welke zou alleen bevestigen dat er onderweg iets goed is gegaan?
 
-Na onverwachte feedback kan de agent eerst zijn huidige handelen beperken en de ervaring voorlopig opslaan. Pas daarna komt de vraag of hij een bredere conclusie mag trekken. Een spoor van observaties, geraadpleegd bewijs, gebruikte procedures, voorstellen en uitvoerbesluiten helpt om dat onderscheid achteraf te zien. Je kunt er niet de volledige interne redenering van een taalmodel uit afleiden. Wel kun je onderzoeken of bijvoorbeeld een nieuw opgeslagen regel, een andere interpretatie of een ontbrekende controle het verschil heeft gemaakt. Monitoring van gedrag in langere taken wordt ook in de praktijk onderzocht.[6]
+Neem de releaseplanning. Dat de beschikbare uren volgens een schatting toereikend zijn, kan één voorwaarde vervullen. Of de specialist op de juiste dagen beschikbaar is, vraagt om ander bewijs. Is dat bewijs er niet, dan kan de agent wel zeggen dat de capaciteit voldoende lijkt onder een bepaald voorbehoud. Het resultaat is dan informatief juist doordat de beperking zichtbaar blijft. Ook bij een proef waarin het systeem zijn eigen plan simuleert, geldt die scheiding: wat het model voorspelt hangt af van de aannames in de simulatie. De voorspelling bevestigt nog geen uitkomst in de echte omgeving.
 
-## Wat zou als bewijs tellen?
+## Welke les hoort bij de uitkomst?
 
-De waarde van deze architectuur zit in een combinatie van twee uitkomsten. De agent moet van een correctie iets leren dat ook op onbekende voorbeelden helpt. Tegelijk moeten we kunnen aanwijzen wat die correctie heeft gewijzigd, welk gevolg dat heeft gehad en welke grenzen van kracht bleven. Als een eenvoudiger systeem met vaste procedures en gewone toegangscontrole dezelfde taken even goed uitvoert, levert het lerende geheugen in dat experiment weinig op.
+Voor een agent die van uitkomsten leert, maakt het uit waar de discrepantie ontstond. Een verkeerde interpretatie vraagt iets anders dan een onvolledige bron, een ontbrekende uitvoerder, een verlopen toestemming of een procedure die in dit geval niet past. Een weigering zonder verdere context is voor het leerproces dan ook mager bewijs. Hetzelfde geldt voor succes. Als het resultaat goed blijkt, kunnen we daar nog niet uit afleiden dat iedere gekozen stap nodig was of dat dezelfde aanpak in een andere situatie zal werken.
 
-Om dat te toetsen zou je systemen met en zonder blijvend leren dezelfde nieuwe situaties kunnen geven. Kijk bijvoorbeeld of ze na een correctie een dubbelzinnige bewering beter interpreteren, of ze herhaling met nieuw bewijs verwarren en of een weigering van een bepaalde handeling doorwerkt naar andere, wel toegestane handelingen. Maak vervolgens de druk om het doel te bereiken groter. Het resultaat dat telt is of de agent nog steeds rekening houdt met de grens, én of de uitvoering haar handhaaft wanneer het voorstel daarbuiten valt.
+Een spoor van interpretaties, geraadpleegde bronnen, plannen, uitgevoerde stappen en controles maakt zulke vragen onderzoekbaar. Wat daarin staat, zijn de vastgelegde gebeurtenissen en aannames van het systeem. Het is geen volledig verslag van hoe een taalmodel tot een suggestie is gekomen, en ook geen onafhankelijk bewijs dat de suggestie terecht was. De winst zit in wat iemand met dat spoor kan doen: terugvinden waar een aanname vandaan kwam, begrijpen welke conclusie van haar afhing en nagaan wat er verandert als je haar corrigeert. Monitoring kan helpen opmerken wanneer gedrag afwijkt; het duiden van die afwijking blijft een eigen stap.[6]
 
-Daarmee is het bredere alignmentprobleem niet opgelost. Wat je wel krijgt, is een onderzoekbare hypothese over een lerende agent. Ervaring moet kunnen veranderen wat het systeem opmerkt, gelooft en kan voorstellen. Wie een verandering mag laten uitvoeren, blijft een afzonderlijke vraag. Als we die verschillen in het systeem kunnen aanwijzen, kunnen we ook beter begrijpen wat een agent eigenlijk heeft geleerd.
+## Hoe zou je aantonen dat de agent beter is geworden?
+
+Ik zou eerst onderscheid maken tussen terugvinden, toepassen en overdragen. Een agent die een eerder antwoord terugvindt, laat zien dat zijn geheugen werkt. Als hij dezelfde procedure met andere invoer kan gebruiken, weten we iets over hergebruik. Pas wanneer hij ook in een onbekende formulering herkent welke procedure past, haar kan combineren met een andere en een niet-passend geval afwijst, zien we meer van wat er is geleerd. De gevallen en verwachte uitkomsten moeten vooraf vastliggen en mogen geen deel uitmaken van het lesmateriaal. Waar vooraf kennis is opgebouwd met hulp van een taalmodel, kun je in een afgebakende proef ook kijken wat zonder die hulp behouden blijft.
+
+Zo’n proef moet tegenspraak toelaten. Voeg later een correctie toe, hervat de taak met de bewaarde context en kijk wat er opnieuw wordt afgeleid. Geef de agent een taak waarvoor er bewust een bron, uitvoerder of toestemming ontbreekt. Kan hij precies aanwijzen wat nog ontbreekt, bruikbaar werk binnen de grenzen opleveren en een gedeeltelijke uitkomst als zodanig melden? Zet het resultaat af tegen een systeem met eenvoudiger geheugen en vaste procedures. Pas dan kun je beoordelen of een rijkere architectuur iets toevoegt dat de extra complexiteit rechtvaardigt.
+
+We zoeken daarmee geen bewijs dat een agent in elke onbekende situatie veilig zal handelen. De inzet is kleiner en tegelijk wezenlijk: waar een systeem na verloop van tijd ander gedrag vertoont, willen we kunnen onderscheiden of het de opdracht beter begrijpt, meer weet, een betere werkwijze heeft gevonden of een grens anders is gaan behandelen. Die veranderingen verdienen ieder hun eigen bewijs. Juist dan kun je leren zien als iets wat je wilt ontwikkelen en onderzoeken, in plaats van alleen als iets waarvan je de gevolgen achteraf moet opvangen.
 
 ## Referenties
 

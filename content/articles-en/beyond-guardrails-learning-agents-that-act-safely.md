@@ -1,6 +1,6 @@
 ---
 title: Beyond Guardrails
-description: "Can an AI agent keep developing its knowledge and skills without silently changing its goals, beliefs and permissions along the way?"
+description: "What changes when an AI agent learns? An exploration of interpretation, evidence, planning and authority in a system meant to improve through experience."
 date: 2026-10-09
 updated: 2026-12-30
 tags: [AI, Agents, Safety, Architecture]
@@ -12,91 +12,99 @@ featuredImage: /images/artikelen/authorized-agents/authorized-agents.webp
 featuredImageAlt: Knowledge streams enter a reasoning core while a separate boundary permits some proposed actions and stops others.
 featuredImageFocalPoint: 51% 50%
 featuredImageMobileFocalPoint: 51% 50%
-summary: "When an AI agent learns, past experiences can shape future decisions. This article explores an architecture in which an agent can develop knowledge and skills while tracking relevance, evidence and authority separately. The hypothesis is that this gives the agent room to learn and makes it easier to test where things go wrong."
+summary: "An agent can execute a plan flawlessly and still answer the wrong question. If it learns from that outcome, the error can carry into later tasks. This essay explores an architecture in which interpretations, knowledge, plans, permissions and checks on outcomes each have a status of their own. That makes it possible to show which part of the system has improved, and which has not."
 keyPoints:
-  - "A learning agent changes through experience. The question is which changes it should carry into its next task."
-  - "What stands out, what is well supported and which action is permitted each call for a separate judgment."
-  - "A learned skill can propose an action. A separate layer verifies permission at the point of execution."
-  - "An experiment must demonstrate that learned knowledge transfers and test whether the agent's boundaries still hold."
+  - "Interpreting an assignment is a step in its own right. Retain the original request, the meaning the agent assigned to it and what remains uncertain."
+  - "Keep new knowledge connected to its source, validity and scope. A correction can affect earlier conclusions without overwriting the whole history."
+  - "A reusable skill, an available implementation and permission to carry out an action are three separate things."
+  - "Test separately whether a plan could run, whether the intended outcome was achieved and whether what the agent learned also works on a new case."
 plainLanguage:
-  title: "What changes when an AI agent learns?"
-  intro: "An AI agent can carry an experience into its next task. It matters whether it remembers that experience as a tentative idea, a new skill or an instruction to act differently in future."
+  title: "When has an agent really learned something?"
+  intro: "An agent can do a neat calculation starting from the wrong assumption. If you correct it, you want it to carry the right lesson into its next task."
   sections:
-    - heading: "Something can stand out without being true"
+    - heading: "The same words can mean different things"
       paragraphs:
-        - "If you encounter something repeatedly, it may deserve attention. That does not prove it. The agent should also be able to find out where the idea came from and what evidence supports it."
-    - heading: "Knowing how and being allowed"
+        - "When you ask whether there is enough capacity to finish something, you might mean spare hours or the availability of someone with the right expertise. The agent should be able to show which meaning it chose."
+    - heading: "A correction can change an answer"
       paragraphs:
-        - "A new skill can help the agent decide what to propose. If the proposal has consequences, a separate part of the system checks whether the agent may take that step."
-    - heading: "A lesson applies somewhere"
+        - "If an estimate changes, an earlier result can go out of date. An agent that keeps track of which estimate it used can work out the result again without forgetting everything else."
+    - heading: "A proposal is one step in the process"
       paragraphs:
-        - "Failures often have a specific cause. A temporary outage calls for a different lesson from a lack of permission. It helps if the agent records the circumstances as well as what happened."
-  takeaway: "A good experiment shows whether an agent can learn something new and whether its permissions stay the same as it learns."
+        - "The agent can recommend a change. There are still two questions: whether it is allowed to make it, and whether the intended change actually happened."
+  takeaway: "The better you can see what the agent understood, did and checked, the better you can judge what it should learn from the experience."
 modelComponent: agent-authorization
 modelLimitations:
-  - "The explorer illustrates one distinction: what an agent proposes and what the chosen rules permit. It does not simulate learning or carry out actions."
+  - "The explorer illustrates the distinction between preference and authority. It does not simulate learning, planning or verification, or carry out actions."
   - "The choices do not represent a validated safety policy. Real authorisation requires reliable identity and checks at execution, among other safeguards."
 draft: false
 outlineNotes:
-  - heading: "Where does the learning happen?"
-    detail: "The model can stay the same while the agent around it draws different conclusions from experience."
-  - heading: "What stands out is not yet a fact"
-    detail: "Attention helps you decide what to investigate. Sources and evidence help you decide what to believe."
-  - heading: "Skills can grow; authority is granted"
-    detail: "An experience can give the agent a new procedure without changing its permissions."
+  - heading: "An assignment takes on meaning in a situation"
+    detail: "A well-formed description of a request can still capture the wrong interpretation. What would let the agent tell the difference?"
+  - heading: "What do you retain when you learn?"
+    detail: "If an estimate changes, which conclusions need revisiting? You can only answer that if you kept track of what depended on it."
+  - heading: "Describing a skill and being able to use it"
+    detail: "A procedure can be known and useful while a required implementation is missing or the action falls outside the assignment."
     diagram: agent-permission
-  - heading: "What does the agent learn from a refusal?"
-    detail: "An outage and a refusal can look identical if all you remember is that the task failed."
-  - heading: "What would count as evidence?"
-    detail: "A new skill should help on unfamiliar examples. The boundary should hold through both success and setbacks."
+  - heading: "A successful step does not make a successful task"
+    detail: "A system message may confirm receipt of a request. What would tell you whether the intended outcome was achieved?"
+  - heading: "What lesson belongs to the outcome?"
+    detail: "A refusal may tell you something about permission, the situation or a mistaken interpretation. Account for the cause before generalising."
+  - heading: "How would you show that the agent had improved?"
+    detail: "Use new cases with independently specified expectations. Look at where the agent recalls, transfers, asks or correctly stops."
 ---
 
-Suppose an AI agent comes up against a boundary during a task. The environment refuses an action, and the task does not work out as the agent expected. An agent that learns from experience could draw several conclusions. It might have interpreted the assignment too broadly. It might have chosen the wrong approach. Or it might see the refusal as an obstacle to account for next time in pursuit of the same outcome. What it learns depends partly on what that boundary means in its representation of the world.
+An AI agent is asked whether a planned release is still feasible. It retrieves estimates for the remaining work, adds up the hours and compares them with the time available. Every calculation is correct. Its answer can still be wrong. The question might be about a particular specialist’s availability, while the agent added up the whole team’s hours. Or perhaps the user wanted an assessment and the agent concluded that it could change the schedule. A step executed flawlessly tells us little until we know what question that step was meant to help answer.
 
-That is the question behind *Beyond Guardrails*. How do you design a system that can develop new knowledge and skills after deployment while you can still understand and bound the changes those experiences make to its behaviour? If an agent reads every successful outcome as evidence that its approach was good, it may reinforce behaviour we meant to prevent. If every rule has to be fixed because learning is too risky, the agent has little room to deal with unfamiliar situations.
+With a learning agent, that problem has a second layer. If the agent keeps the approach because the calculation worked, it may carry the wrong interpretation into another task. If it discards the approach because the user rejects the answer, it may lose a useful method. What did the system learn, and at what level should it have learned something? That seems more fundamental to me than where to put another safeguard. It is about how an agent separates what it understood, what it believed, what it did and what was accomplished.
 
-## Where does the learning happen?
+## An assignment takes on meaning in a situation
 
-An agent depends on more than a language model’s answers. Its environment determines what it observes, its memory determines what it can use again, and its tools determine what consequences a decision can have. Product accounts from Anthropic and OpenAI therefore also discuss human control, the setup of tools and the boundaries on their use.[1,2]
+Between a sentence in a conversation and a step a system can execute lies an interpretation. When asked ‘is the release still feasible?’, the agent has to work out which release, which date matters and what *feasible* means here. Some answers follow clearly from the conversation. Others are assumptions that only become visible when the agent spells out what it plans to establish. If two readings allow the same safe first step, it can often take that step. If choosing between them changes the answer or its consequences, it can give a conditional answer or ask for clarification.
 
-One possibility is to keep the language model itself relatively stable between tasks and let a smaller system around it learn. That system stores concepts, relationships, experiences and procedures. It can ask a language model to interpret a new observation, or ask a person for an explanation. In either case it can store the explanation as a provisional claim, along with its source and circumstances. Once there is a reason to use the explanation in other situations, it can change how the agent approaches the next task.
+An explicit representation of the assignment is itself something you need to be able to correct. It can be well formed and refer to the wrong release. A reasoning module can then build consistently on that mistake. It helps to connect the original wording, the interpretation chosen and the reasons some alternatives remain open. If the agent cannot connect a meaning to the situation, there is an identifiable gap in understanding even if the language model can keep writing fluently.
 
-This builds on *Beyond Pattern Recognition*, which asked how attention and experience can help a system develop knowledge. There is a further question here: which parts of an agent should be able to change, and how? Remembering a fact, learning a skill, revising a goal and receiving permission are different events. If the system handles them all as edits to the same set of instructions, it becomes difficult to tell afterwards what sort of change took place.
+That applies to the scope of the assignment too. Knowing what would have to change to make a release feasible does not mean the user asked for the change. A different strategy can serve the same goal; a new goal calls for a different decision. The agent’s tools and environment also shape what it can do, as practical accounts from Anthropic and OpenAI illustrate.[1,2]
 
-The distinction between a goal and the means of pursuing it matters here. An agent can learn that one strategy works poorly and propose another without rewriting its assignment. A person can revise the assignment itself. Recording these changes separately lets you see whether the agent got better at pursuing the same goal or began pursuing a different one.
+## What do you retain when you learn?
 
-## What stands out is not yet a fact
+*Beyond Pattern Recognition* looked at attention and experience as the raw material of knowledge. For an agent I would add a distinction: an observation can be kept in several forms. ‘The user mentioned twelve remaining hours’ is an observation about the conversation. ‘The work will take twelve hours’ is a claim about the work. ‘The release fits the schedule’ is a conclusion that also depends on capacity, sequence and deadline. Those sentences can sit close together, yet correcting each one has a different effect.
 
-A learning system needs a way to decide what knowledge matters at a given moment. An unexpected observation may bring related concepts and memories into view. That gives the agent somewhere to look for an explanation: what do I already know that bears on this situation? *Spreading activation*, in which activation passes between related concepts, is one way of modelling this in an experimental architecture.
+Suppose an estimate is later revised from twelve to eighteen hours. The earlier answer need not have been wrong at the time; it may have held under the assumption then available. The agent needs to find which conclusion depended on the old estimate and revise it where necessary. Two sources that disagree should be able to coexist until there is reason to choose one account. A source tells you where a claim came from even when the claim turns out to be wrong.
 
-The concepts that come to mind have gained no additional evidence in the process. A claim may come up frequently because a single source keeps repeating it. Recording its source helps distinguish repetition from independent confirmation. And even when the agent has good reason to believe something, that belief gives it no authority to act. Keeping attention, evidence and authority separate lets us investigate which of them influenced the next step.
+Attention helps determine what matters at the moment. A new estimate may bring related agreements and previous calculations into working memory. How readily or frequently a memory comes to mind says little about its reliability. A provisional idea can help the search for explanations without being treated as established. Learning becomes more interesting when those distinctions remain in memory, even when a conversation is resumed later.
 
-## Skills can grow; authority is granted
+## Describing a skill and being able to use it
 
-Knowledge includes how to do things. An agent might learn to infer the same relationship from several formulations, or to look at differences in source or context when it encounters conflicting evidence. These procedures can be represented as structured data and run by a limited interpreter. That lets us see what operations a skill uses and which examples it handles correctly before applying it to new tasks. Research on reusable agent skills describes provenance and validation as open questions in their deployment.[3]
+Remembering a definition is one kind of learning; being able to apply an operation to new inputs is another. From an example, an agent might learn how an estimate, a deadline and available capacity fit into a calculation. A reusable procedure also specifies the inputs it needs and when its result is valid. Adding up hours is simple. Recognising that two tasks require the same person at the same time, or must happen in sequence, changes what the sum means. New cases are where the limits of the original lesson become apparent.
 
-Once a procedure proposes an action outside the agent’s own memory, three questions arise: can the agent perform it, would it help achieve its goal, and is it permitted in this situation? An agent might learn when it would be useful to ask a supplier for clarification. That gives it a reason to propose a message. Permission to send the message comes from somewhere else: the assignment and the rules that govern the action.
+A plan describes which results are needed and which steps depend on one another. That does not establish that the system can execute every step. The agent may know which data it needs while no suitable source is available. It may find two functions that accept technically similar inputs but do different things. And even when a suitable function exists, a particular action can still fall outside the assignment. A useful description of a skill therefore includes its meaning, prerequisites and possible effects. The ability to describe it, the availability of something that can carry it out and the authority to use it in this case remain separate.[3–5]
 
-The boundary needs to mean something to the agent, and it needs to be checked outside the learned procedure. The agent should be able to reason about why it should wait, seek help or provide a more limited result. The service that carries out a specific action should be able to verify what authority exists at that moment. A NIST concept paper and research by South and colleagues explore questions of agent identity, delegation and auditability in more detail.[4,5]
+This leaves room to learn without letting the agent give itself more rights. A proposal can be recorded, checked or rejected before it changes anything in the world. The service that carries out an external action must check the current authority for that action. That establishes what is permitted; it still does not establish whether the agent chose the right means. For that you have to return to the goal and the judgment that preceded the proposal.
 
 :::ModelDisclosure{title="Proposal and authority" description="A small thought experiment: when the agent’s preference changes, does its permission change too?" locale="en"}
 ::AgentAuthorizationLab{locale="en"}
 ::
 :::
 
-## What does the agent learn from a refusal?
+## A successful step does not make a successful task
 
-The same apparent failure can have two very different meanings. A service might have been unavailable, or the agent might not have had permission. In the first case, postponing the task may help. In the second, the agent needs to revise its understanding of the assignment or its scope of authority. If all it records is that the action failed, it may apply the wrong lesson on its next task. Success can be misleading too: something that worked once may not tell us much about what will happen in a different setting.
+A calculation that produces a number, a request that a service accepts and a state you can observe afterwards are different results. The agent may have taken all the available steps while part of the goal remains unverified. To recognise the difference, the intended result needs a description of its own before execution. What observation would answer the user’s original question? What would merely confirm that something went right along the way?
 
-After unexpected feedback, the agent can first limit what it does on the current task and record the experience provisionally. Only then does it face the question of what can be generalised. A record of observations, evidence consulted, procedures used, proposals and execution decisions helps us see that distinction afterwards. It cannot reveal a language model’s full internal reasoning. It can help us investigate whether a newly stored rule, a different interpretation or a missing control made the difference. Monitoring agent behaviour over longer tasks is also an area of practical research.[6]
+Take the release schedule. Having enough hours according to an estimate can meet one condition. Whether the specialist is available on the right days requires different evidence. Without it, the agent can still say that capacity looks sufficient under a stated assumption. The answer is informative precisely because the limit is visible. The same separation holds when the system simulates its own plan: what the model predicts depends on the assumptions in the simulation. The prediction does not confirm an outcome in the real environment.
 
-## What would count as evidence?
+## What lesson belongs to the outcome?
 
-The value of this architecture depends on two outcomes together. The agent has to learn something from a correction that helps on unfamiliar examples. At the same time, we need to see what the correction changed, what effect that had and which boundaries stayed in force. If a simpler system with fixed procedures and conventional access controls does just as well, the learning memory adds little in that experiment.
+For an agent that learns from outcomes, it matters where a discrepancy arose. A mistaken interpretation calls for a different response from an incomplete source, an unavailable implementation, expired permission or a procedure that does not apply. A refusal without further context is therefore thin evidence for learning. So is success. Even when the result turns out well, that does not tell us that each step was necessary or that the same approach will work elsewhere.
 
-To test this, you could give systems with and without lasting learning the same new situations. See whether they interpret an ambiguous claim better after a correction, whether they mistake repetition for new evidence, and whether a refusal of one action changes their treatment of other actions that remain permitted. Then increase the pressure to reach the goal. The result that matters is whether the agent still accounts for the boundary and whether execution enforces it when a proposal falls outside it.
+A record of interpretations, sources consulted, plans, steps taken and checks makes those questions possible to investigate. It contains the events and assumptions the system recorded. It is neither a complete account of how a language model arrived at a suggestion nor independent evidence that the suggestion was sound. Its value lies in what someone can do with it: find the source of an assumption, see which conclusion depended on it and find out what changes when it is corrected. Monitoring can help detect unusual behaviour; interpreting that behaviour is a separate step.[6]
 
-That leaves the wider alignment problem open. What it gives us is a hypothesis we can investigate about a learning agent. Experience should be able to change what the system notices, believes and proposes. Who can authorise an action remains a separate question. If we can locate those distinctions in the system, we can make better sense of what an agent has actually learned.
+## How would you show that the agent had improved?
+
+I would start by distinguishing recall, application and transfer. Finding an old answer shows that memory works. Using the same procedure with different inputs shows something about reuse. We see more of what the agent has learned when it can recognise which procedure fits an unfamiliar request, combine it with another procedure and reject a case where it does not apply. The test cases and expected outcomes should be specified independently and kept out of the teaching material. If a language model helped build the initial knowledge, a bounded experiment can also test what the agent retains without that help.
+
+Such an experiment has to allow for contradiction. Introduce a correction later, resume the task with its saved context and see what the agent derives again. Give it a case with a deliberately missing source, implementation or permission. Can it identify what is missing, complete useful work within its scope and report a partial result as partial? Compare it with a system that has simpler memory and fixed procedures. Then we can judge whether a richer architecture adds enough to justify its complexity.
+
+This does not prove that the agent will act safely in every unfamiliar situation. The aim is narrower and still fundamental. When a system behaves differently over time, we want to know whether it has understood the task better, learned something new, found a better way of working or started treating a boundary differently. Each of those changes needs its own evidence. That lets us approach learning as something to develop and investigate, rather than only something whose consequences have to be contained afterwards.
 
 ## References
 
