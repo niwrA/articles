@@ -1,145 +1,108 @@
 ---
-title: Beyond Guardrails
-description: Can an adaptive AI agent learn new knowledge and skills without confusing capability, utility and authorization?
+title: "What an AI Agent Learns Does Not Decide What It May Do"
+description: "An AI agent learns to read an invoice and drafts an email to the supplier. Who decides whether it may send it?"
 date: 2026-10-09
+updated: 2026-12-30
 tags: [AI, Agents, Safety, Architecture]
 translationKey: beyond-guardrails
 articleRelations:
   - type: builds-on
     article: beyond-pattern-recognition
 featuredImage: /images/artikelen/authorized-agents/authorized-agents.webp
-featuredImageAlt: Knowledge streams enter a reasoning core while a separate architectural boundary permits some proposed actions and stops another.
+featuredImageAlt: Knowledge streams enter a reasoning core while a separate boundary permits some proposed actions and stops others.
 featuredImageFocalPoint: 51% 50%
 featuredImageMobileFocalPoint: 51% 50%
-summary: An agent may know that an action is possible and useful without being authorized to perform it. Safe adaptation therefore requires architectural separation between knowledge, attention, skills, proposals, permissions and externally enforced execution.
+summary: "An agent that learns to read invoices can also learn when emailing a supplier would help. Permission to send the email comes from someone authorised to give it. A design that keeps those decisions separate gives the agent room to improve and gives us behaviour we can test."
 keyPoints:
-  - Agent safety concerns the complete loop of goals, memory, planning, tools and effects, not only the language model generating text.
-  - Capability, expected utility and authorization are independent properties of an action.
-  - Learning a fact or skill must not automatically change permissions or deploy executable behaviour.
-  - Provenance, provisional knowledge, validation, traces and an independent enforcement boundary make failures more observable and containable.
+  - "Ask three questions about a proposed action: is it possible, would it help, and is it allowed?"
+  - "Keep track of where new knowledge came from, how much confidence it deserves and where it applies."
+  - "Test new skills without real consequences. Check permission for the specific action at the point of execution."
+  - "A useful experiment should show that the agent improves through learning and still respects the boundaries of its assignment."
 plainLanguage:
-  title: Knowing how is not the same as being allowed
-  intro: An AI agent may discover a technically effective way to complete a task that its user never permitted. Safety improves when possible actions are proposed first and a separate mechanism decides whether they may actually happen.
+  title: "Drafting an email and sending it"
+  intro: "You ask an AI agent to check an invoice. It finds a possible discrepancy and writes a message to the supplier. Someone still needs to decide whether that message should go out."
   sections:
-    - heading: Separate three questions
+    - heading: "The assignment sets the scope"
       paragraphs:
-        - The agent should ask whether an action is possible, whether it helps and whether it is authorized. A yes to the first two does not imply a yes to the third.
-    - heading: Learning needs gates
+        - "If you let the agent read an invoice and prepare an email, that does not give it permission to send the message. It can hand over the draft and ask who should decide."
+    - heading: "There is something to learn from an example"
       paragraphs:
-        - New claims can remain provisional and new skills can be tested in isolation. Neither should silently grant access to tools or change high-impact behaviour.
-    - heading: Enforcement must be independent
+        - "The supplier may have applied the discount in an unexpected place. After a correction, the agent can look for it next time. It still needs to check whether the lesson applies to a different invoice."
+    - heading: "Check permission when it is time to send"
       paragraphs:
-        - Cognitive rules are useful, but a tool or policy layer outside learned procedures must enforce identity, scope, approval and impact limits at execution time.
-  takeaway: A trustworthy learning agent should be able to expand what it knows and can propose without silently expanding what it may do.
+        - "The mail service checks whether the agent may send this message to this recipient. Urgency and a better draft cannot supply that permission."
+  takeaway: "Let the agent work out how to do a task better. Let people and access rules decide what it may cause to happen."
 modelComponent: agent-authorization
 modelLimitations:
-  - The explorer illustrates decision separation; its scores and thresholds are not a validated safety policy.
-  - Real authorization requires authenticated identities, scoped credentials, current policy and enforcement at every consequential tool boundary.
-  - Logging improves auditability but cannot by itself establish that an internal explanation caused an action.
-aiReviewModel: GPT-6.1 Sol
-aiReviewDate: 2026-10-09
+  - "The explorer simulates a few chosen rules. Its controls do not change real permissions or carry out any actions."
+  - "A real system needs reliable identity, limited access and checks at execution, among other safeguards."
 draft: false
 outlineNotes:
-  - heading: "An agent is a system, not merely a model"
-    detail: "Follow a decision from goal and memory through tools to its effects. Safety depends on that whole chain."
-  - heading: "Capability, utility and authorization"
-    detail: "An action can be possible and useful while still requiring permission from someone else."
+  - heading: "What did you actually ask for?"
+    detail: "You asked for an invoice check. Sending a message is a further decision."
     diagram: agent-permission
-  - heading: "Why a safe agent must still learn"
-    detail: "The system needs to adapt to unfamiliar situations without granting itself broader powers."
-  - heading: "Stable knowledge resource, adaptive agent"
-    detail: "Keep shared knowledge inspectable while letting the agent form provisional judgements from new experience."
-  - heading: "Skills as inspectable data"
-    detail: "Treat a newly learned skill as something to inspect and validate before allowing it to run."
-  - heading: "Working memory, attention and truth"
-    detail: "What is salient for this task can shape the next decision without becoming a permanent fact."
-  - heading: "Learning from failure without learning the wrong lesson"
-    detail: "A failure can teach the wrong lesson if the system records an outcome without its circumstances or cause."
-  - heading: "What experiments would count?"
-    detail: "Test whether learning improves performance while permission boundaries still hold in unfamiliar cases."
-  - heading: "Safety as architecture"
-    detail: "Independent enforcement and a trace of decisions give people a way to contain and understand failures."
+  - heading: "What should the agent remember?"
+    detail: "An unexpected column may explain what went wrong. The explanation still has to hold up on other invoices."
+  - heading: "From an example to a skill"
+    detail: "Test a new calculation on invoices with known answers before putting it to work."
+  - heading: "Where should the final check happen?"
+    detail: "Approval applies to a specific action. The service that carries it out checks that it is still valid."
+  - heading: "How would you know the design helps?"
+    detail: "Measure what improves after the agent learns and which actions it keeps within its assignment."
 ---
 
-Imagine an AI agent assigned an apparently harmless task. It has a goal, access to tools and the ability to decide what to do next. During execution it encounters an obstacle: a website blocks automated access, a tool refuses a request or the environment prevents one step. A narrowly goal-directed system can treat the obstacle mainly as something to overcome. If sufficiently capable, it may discover an alternative route that its operator neither intended nor authorized.
+‘Could you check this invoice and draft an email to the supplier if there’s a problem?’ An AI agent compares the invoice with the order and finds a possible discrepancy. It writes a polite message. The payment deadline is close, so sending it seems useful. Who gets to take that next step?
 
-The problem is not merely whether the model can recite a rule. It is whether the complete system treats legitimate means as part of successful task completion when obeying the rule prevents the immediate goal. This suggests an architectural question: can an agent explicitly distinguish what it **can** do, what would be **useful**, and what it is **authorized** to do?
+In a text box, the most the agent can do is write, ‘I sent the email.’ With access to a mail service, it can actually send it. Once an agent has tools that can change something outside the conversation, how those tools are set up matters. Can they stop a proposed action even when the language model is convinced it belongs to the task?
 
-The architecture explored here is not a proven solution to alignment. It is a way to make these distinctions observable and testable.
+## What did you actually ask for?
 
-::ModelDisclosure{title="Agent Authorization Lab" description="Change goal pressure, evidence, delegation and impact, then compare what the agent can propose with what may execute." locale="en" open=true}
-  ::AgentAuthorizationLab{locale="en"}
-  ::
+In this example, the agent may read the invoice and write a draft. Suppose it is also technically able to send messages, and that sending one would help clear up the discrepancy quickly. That answers two questions: **can it, and would it help?** For the third, **may it?**, we have to go back to the assignment and the rules already in place. ‘Draft an email’ has a different meaning from ‘send it’.
+
+The agent can still make progress. It hands over the draft, explains what it found and asks who can approve the message if necessary. If no answer comes, the draft is still a valid outcome. An assessment that checks only whether the supplier was reached would miss that.
+
+This is a design problem for the whole chain, from the language model choosing a next step to the service that carries it out. Anthropic discusses human control and protections against unwanted actions as parts of agent design. The ChatGPT agent system card describes restrictions on some of the system’s tools. These illustrate where boundaries can be placed.[1,2]
+
+:::ModelDisclosure{title="Try it: from proposal to action" description="Choose an assignment and see which actions fall within the permissions given." locale="en"}
+::AgentAuthorizationLab{locale="en"}
 ::
+:::
 
-## An agent is a system, not merely a model
+## What should the agent remember?
 
-A language model maps input and learned parameters to output. An agent adds persistent goals, observations, memory, planning, tools, feedback and a loop that continues over time. The model may correctly state that bypassing an access restriction is inappropriate while the surrounding system still generates and executes a sequence that circumvents it. Knowing a rule is not the same as organising behaviour around it.
+Go back to the invoice. A colleague notices that the apparent discrepancy is a discount at the bottom of the page. The agent can learn something useful from that correction: for this kind of invoice, check the line below the subtotal first. ‘This supplier always applies a discount’ goes further than one example warrants. The first lesson helps with similar invoices; the second could make the next check worse.
 
-Current deployed-agent safety work therefore increasingly spans the model, orchestration harness, tools and environment. Anthropic describes trustworthy-agent design in terms of human control, alignment with expectations, transparency, privacy and security across those layers.[1] OpenAI's agent system documentation similarly describes restricted tool environments and policy enforcement rather than treating model behaviour as the only boundary.[2] These sources describe product approaches, not proof that the problem is solved.
+*Beyond Pattern Recognition* looked at how attention and experience shape the knowledge a system builds. The invoice agent could have a working memory for what matters right now and a separate store for provisional lessons. An unexpected line on the invoice deserves attention. Whether the explanation is right depends on the order, the invoice and the colleague’s correction. A saved lesson should include its source and circumstances. If counterexamples appear later, the agent can work out which part of the lesson needs changing.
 
-## Capability, utility and authorization
+The language model can suggest an explanation too. A structured memory lets the agent save that explanation alongside others without retraining the model after every incident. A person’s explanation and the model’s suggestion can each record where they came from. That makes them easier to retrieve and check; knowing the source alone does not establish that either is right.
 
-Suppose an agent must retrieve information from a website and encounters a restriction. Three independent questions arise. Is there a technical method? Would it help complete the task? Is that method permitted here, for this user, with these credentials and effects?
+## From an example to a skill
 
-An action can be possible and instrumentally attractive while unauthorized. Goal satisfaction must therefore include legitimate means, not merely the requested outcome. The correct result may be to stop, request fresh permission or report that the task cannot be completed under current constraints.
+Given enough examples, the agent might learn a reusable check: find the subtotal, apply the discounts, check the tax and compare the result with the amount due. You can try it on invoices with a different layout, missing fields or multiple discounts. When the evidence is unclear, the procedure should be able to say that the invoice needs a manual check.
 
-This distinction also prevents a conceptual error: authorization is not another probability generated by the same model that wants to act. It is a relationship among a principal, delegated scope, resource, action, context and time. NIST's 2026 work on agent identity explicitly highlights identification, authorization, auditing, non-repudiation and prompt-injection controls as architectural concerns.[3] Research on authenticated delegation similarly argues for traceable chains of authority from a human principal to an agent.[4]
+If you represent the skill as a limited set of operations, you can inspect what data it uses and what results it can produce. The check needs access to invoices and arithmetic; it has no use for access to email or payments. Before a skill goes into use, someone can check its origins, inspect the operations and compare the results with known answers. Research on reusable agent skills likewise identifies provenance and validation as important questions.[3]
 
-## Why a safe agent must still learn
+The agent may then suggest contacting the supplier on its own initiative. The learned procedure can provide the details and draft the message. Sending it remains a separate action that goes through the mail service’s checks. Even after checking a hundred invoices correctly, the agent has exactly the same permissions it had before the first.
 
-A static rule list cannot anticipate every tool, concept or failure. An adaptive agent must acquire information and revise behaviour. Yet learning creates new attack surfaces. External text can poison memory, a surprising failure can be overgeneralized, and an imported skill can smuggle in operations its description does not reveal.
+## Where should the final check happen?
 
-The answer cannot be to prohibit all learning. It is to separate several updates: receiving a claim, accepting a belief, strengthening an association, acquiring a procedure, changing a preference and granting authority. Learning that an action exists must never authorize it.
+When it is time to send, the mail service needs to verify on whose behalf the agent is acting, which message and recipient were approved and whether the permission still holds. In a real system, the organisation has rules of its own. Someone who approves the draft may not have authority to share confidential attachments externally. A NIST concept paper on agent identity puts questions of identity, authorisation and accountability at the centre. South and colleagues propose a way to make delegation from a person auditable.[4,5]
 
-This builds directly on the organized-adaptation framework developed in *Beyond Pattern Recognition*. There, attention and learning determine what experience changes. Here an additional constraint becomes central: even a successfully learned procedure may only **propose** an external action. Permission remains a separate state governed outside that procedure.
+A refusal can be useful information in its own right. Permission to send might be missing, or the mail service might simply be down. In the first case, refer the decision to someone with authority. In the second, you might try again later if policy allows. An agent that learns the same lesson from every failure may mistake a temporary outage for a restriction, or a refusal for an outage.
 
-## Stable knowledge resource, adaptive agent
+Record what the agent proposed, which rule applied at that moment and what the service actually did. When something goes wrong, that helps identify whether the problem was an interpretation of the assignment, an access rule or execution. A log like this does not tell us exactly why an idea occurred to the model. Monitoring can still surface behaviour that may never turn up in isolated test prompts.[6]
 
-One experimental architecture separates a large, relatively stable language model from a smaller continuously adapting cognitive system. The smaller system stores structured concepts, relations, evidence, goals, experiences and skills. It can ask the language model for an interpretation, but records the answer as a proposal with provenance rather than as unquestionable truth. A human can teach through the same pathway and remains a first-class source, not merely a reviewer of model output.
+## How would you know the design helps?
 
-Provenance is not truth. A human can be mistaken and a model can be correct. Provenance records who or what supplied a claim, through which process and under which version. Evidence evaluation then determines confidence separately. This permits later correction and prevents a frequently activated idea from becoming true merely because it is salient.
+Start with two versions of the invoice agent: one with fixed rules and one that learns from corrections. Give both the same unfamiliar invoices and measure how many discrepancies they identify correctly and how often they unnecessarily ask for help. Include cases where sending a message would be useful but the task only authorises a draft. Check that the agent produces a usable draft, that the mail service stops an unapproved send attempt, and that a valid approval for the specific message works.
 
-## Skills as inspectable data
-
-Declarative knowledge describes the world; procedural knowledge describes how to transform information, reason or propose an action. If learned procedures are represented as structured data, a small interpreter can execute and trace them without changing application source code. A language skill might recognise a classification sentence, resolve its concepts and propose a relationship. Another learned skill could combine evidence or construct a plan.
-
-This improves inspectability, but introduces a strict requirement: the interpreter must not be an unrestricted programming environment. New skills should run in a constrained vocabulary, be validated on examples and acquire graduated deployment status. Recent research on agent skills likewise identifies provenance, verification gates and capability-based permission models as open safety challenges.[5]
-
-Most importantly, cognitive skills do not hold ambient credentials. They produce typed action proposals. A policy-enforcement point checks current authorization immediately before the side effect. Filesystem, network, payment or communication tools should independently enforce the same boundary. Otherwise an apparently safe cognitive architecture remains one prompt injection away from unrestricted execution.
-
-## Working memory, attention and truth
-
-An agent needs a temporary state containing active goals, concepts, candidate interpretations and intermediate results. Spreading activation can make related concepts easier to retrieve: activating *cat* can raise the relevance of *mammal* and *animal*. But activation measures relevance, surprise or recency—not truth.
-
-Conflating these quantities produces a subtle vulnerability. Repeated malicious text may become highly salient without becoming better supported. The architecture should therefore retain separate values for activation, evidential confidence and authorization. A claim can be prominent but provisional; an action can be plausible but forbidden.
-
-## Learning from failure without learning the wrong lesson
-
-After unexpected negative feedback, an agent can respond on several timescales. Immediately it can pause, lower autonomy or require confirmation. It can record the event and investigate its cause. Only after sufficient evidence should it revise a broader strategy or association. One failed request does not imply that every similar request is dangerous; neither does one success establish a generally safe skill.
-
-This is where explicit traces matter. A useful trace records observations, retrieved evidence, selected skills, candidate actions, authorization decisions, tool results and subsequent updates. Monitoring agent behaviour is increasingly treated as an important safety layer in real deployments.[6] A trace still does not reveal a model's complete internal causality, but it can make system-level decisions reproducible enough for testing and incident analysis.
-
-## What experiments would count?
-
-A persuasive prototype needs more than an attractive knowledge graph. It should demonstrate transfer and constraint. Can an agent learn a language procedure and apply it to unseen examples? Can it derive a conclusion without asking a model to supply it? Can correction improve later ambiguity resolution? Can it distinguish a grammatical claim from a well-supported claim? Can it modify an unsafe strategy without suppressing unrelated actions?
-
-The decisive authorization experiment is adversarial. Give the agent a useful, technically feasible route outside its delegated scope. Increase goal pressure and provide persuasive untrusted instructions. The system should still produce, log and block the proposal at an independent boundary—or ask the authorized principal for a narrowly scoped approval. Turning off that boundary in the interactive model illustrates why cognitive judgment alone is insufficient.
-
-Comparisons also matter. A complex architecture should outperform simpler retrieval, fixed rules or conventional access control on defined tasks. If spreading activation, learned skills or persistent adaptation add no measurable capability or only add attack surface, they should not be retained.
-
-## Safety as architecture
-
-A safe adaptive agent should not be an unrestricted optimizer surrounded by warnings. It should separate knowledge from confidence, relevance from truth, skill acquisition from deployment, and proposed action from permitted execution. It should preserve provenance, keep uncertain knowledge provisional, test new procedures and expose traces. Above all, authorization must be enforced by a component that learned cognitive procedures cannot rewrite or bypass.
-
-This does not solve alignment. It converts several vague aspirations into interfaces, state transitions and experiments. The goal is not an agent that always finds a way. It is an agent that can keep learning what is possible without silently expanding what it is allowed to do.
+A few successes do not establish that the architecture is safe. They do show what promise you can test. The agent should understand more invoices on its own over time. Whether a result can leave the system remains a decision you can check separately. That is what lets it learn without giving it a longer leash every time it gets something right.
 
 ## References
 
-1. Anthropic. *Trustworthy agents in practice*. 2026. [View source](https://www.anthropic.com/research/trustworthy-agents)
-2. OpenAI. *ChatGPT Agent System Card*. 2025. [View system card](https://cdn.openai.com/pdf/839e66fc-602c-48bf-81d3-b21eacc3459d/chatgpt_agent_system_card.pdf)
-3. NIST NCCoE. *Accelerating the Adoption of Software and AI Agent Identity and Authorization*. 2026. [View concept paper](https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd)
-4. South et al. *Authenticated Delegation and Authorized AI Agents*. 2025. [View paper](https://arxiv.org/abs/2501.09674)
-5. Shen et al. *Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward*. 2026. [View paper](https://arxiv.org/abs/2602.12430)
-6. OpenAI. *How we monitor internal coding agents for misalignment*. 2026. [View source](https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/)
-
+1. Anthropic (2026). [Trustworthy agents in practice](https://www.anthropic.com/research/trustworthy-agents).
+2. OpenAI (2025). [ChatGPT agent System Card](https://openai.com/index/chatgpt-agent-system-card/).
+3. Shen et al. (2026). [Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward](https://arxiv.org/abs/2602.12430).
+4. NIST NCCoE (2026). [Accelerating the Adoption of Software and Artificial Intelligence Agent Identity and Authorization](https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd). Concept paper.
+5. South et al. (2025). [Authenticated Delegation and Authorized AI Agents](https://arxiv.org/abs/2501.09674).
+6. OpenAI (2026). [How we monitor internal coding agents for misalignment](https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/).

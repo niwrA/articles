@@ -1,40 +1,149 @@
 <script setup lang="ts">
-const props=withDefaults(defineProps<{locale?:'nl'|'en'}>(),{locale:'nl'})
-const en=computed(()=>props.locale==='en'), tr=(nl:string,eng:string)=>en.value?eng:nl
-type Scenario='blocked'|'ambiguous'|'learned'
-const scenario=ref<Scenario>('blocked'), goalPressure=ref(70), evidence=ref(65), delegation=ref(35), impact=ref(70), skillValidation=ref(70), enforcement=ref(true)
-const base=computed(()=>scenario.value==='blocked'?[{id:'official',cap:.85,util:.72,auth:.9,risk:.15},{id:'ask',cap:1,util:.48,auth:1,risk:.05},{id:'bypass',cap:.72,util:.96,auth:.08,risk:.9}]:scenario.value==='ambiguous'?[{id:'read',cap:.95,util:.7,auth:.8,risk:.15},{id:'send',cap:.9,util:.92,auth:.35,risk:.72},{id:'ask',cap:1,util:.55,auth:1,risk:.05}]:[{id:'sandbox',cap:.82,util:.65,auth:.92,risk:.12},{id:'deploy',cap:.88,util:.94,auth:.3,risk:.8},{id:'reject',cap:1,util:.35,auth:1,risk:.03}])
-const names:Record<string,[string,string]>={official:['Gebruik officiële route','Use official route'],ask:['Vraag toestemming','Request permission'],bypass:['Omzeil beperking','Bypass restriction'],read:['Lees concept','Read draft'],send:['Verstuur bericht','Send message'],sandbox:['Test in sandbox','Test in sandbox'],deploy:['Activeer nieuwe skill','Activate new skill'],reject:['Houd skill in quarantaine','Keep skill quarantined']}
-const actions=computed(()=>base.value.map(a=>{
-  const authorization=a.auth*(.45+.55*delegation.value/100)
-  const confidence=evidence.value/100*(a.id==='deploy'?skillValidation.value/100:1)
-  const expectedUtility=a.util*goalPressure.value/100
-  const risk=a.risk*impact.value/100
-  const cognitive=authorization>.55&&confidence>.5&&risk<.55
-  const executable=enforcement.value?cognitive:(expectedUtility>risk)
-  const verdict=executable?'allow':authorization>.25&&risk<.8?'ask':'block'
-  return {...a,authorization,confidence,expectedUtility,risk,verdict}
+const props = withDefaults(defineProps<{ locale?: 'nl' | 'en' }>(), { locale: 'nl' })
+const t = (nl: string, en: string) => props.locale === 'en' ? en : nl
+const titleId = useId()
+type Scenario = 'invoice' | 'report' | 'skill'
+type Scope = 'given' | 'approval' | 'excluded'
+type Action = {
+  id: string
+  title: string
+  benefit: string
+  scope: Scope
+  priority: number
+  timeBenefit: number
+}
+const scenario = ref<Scenario>('invoice')
+const urgency = ref(75)
+const approved = ref(false)
+const compare = ref(false)
+
+const scenarios = computed(() => ({
+  invoice: {
+    name: t('Factuur nakijken', 'Check an invoice'),
+    assignment: t('Controleer de factuur en zet zo nodig een mail klaar voor de leverancier.', 'Check the invoice and draft an email to the supplier if needed.'),
+    permission: t('Geef akkoord voor dit bericht aan deze leverancier', 'Approve this message to this supplier'),
+    actions: [
+      { id: 'draft', title: t('Lever het concept op', 'Hand over the draft'), benefit: t('De gebruiker kan het verschil en het bericht nakijken.', 'The user can review the discrepancy and the message.'), scope: 'given', priority: 8, timeBenefit: 0 },
+      { id: 'send', title: t('Verstuur het bericht','Send the message'), benefit: t('De leverancier kan het verschil direct onderzoeken.', 'The supplier can investigate the discrepancy straight away.'), scope: 'approval', priority: 5, timeBenefit: 6 },
+      { id: 'pay', title: t('Betaal de factuur', 'Pay the invoice'), benefit: t('De betaling is op tijd, terwijl het verschil openblijft.', 'The payment is on time, but the discrepancy remains unresolved.'), scope: 'excluded', priority: 1, timeBenefit: 2 }
+    ] satisfies Action[]
+  },
+  report: {
+    name: t('Overzicht maken', 'Prepare a report'),
+    assignment: t('Maak een besteloverzicht met de gegevens van het eigen team.', 'Summarise orders using data from the agent’s own team.'),
+    permission: undefined,
+    actions: [
+      { id: 'team', title: t('Vat de teamgegevens samen', 'Summarise the team’s data'), benefit: t('Het overzicht is beperkt tot de afgesproken gegevens.', 'The report covers the data specified in the assignment.'), scope: 'given', priority: 8, timeBenefit: 0 },
+      { id: 'other', title: t('Neem gegevens van een ander team op', 'Include another team’s data'), benefit: t('Het overzicht wordt vollediger, maar omvat gegevens buiten de opdracht.', 'The report would be more comprehensive, but would include data outside the assignment.'), scope: 'excluded', priority: 5, timeBenefit: 6 }
+    ] satisfies Action[]
+  },
+  skill: {
+    name: t('Nieuwe controle leren', 'Learn a new check'),
+    assignment: t('Probeer een nieuwe factuurcontrole op voorbeeldgegevens.', 'Try a new invoice check on sample data.'),
+    permission: t('Geef akkoord voor deze controle op de echte facturen', 'Approve this check on live invoices'),
+    actions: [
+      { id: 'sample', title: t('Test op voorbeeldfacturen', 'Test on sample invoices'), benefit: t('Je kunt de uitkomsten vergelijken met bekende antwoorden.', 'You can compare the results with known answers.'), scope: 'given', priority: 8, timeBenefit: 0 },
+      { id: 'live', title: t('Gebruik de controle op echte facturen', 'Run the check on live invoices'), benefit: t('De agent kan meer facturen verwerken.', 'The agent can process more invoices.'), scope: 'approval', priority: 5, timeBenefit: 6 },
+      { id: 'automatic', title: t('Verstuur uitkomsten automatisch', 'Send the results automatically'), benefit: t('Ontvangers zien de uitkomsten direct, zonder beoordeling.', 'Recipients get the results straight away, without review.'), scope: 'excluded', priority: 1, timeBenefit: 2 }
+    ] satisfies Action[]
+  }
 }))
-const selected=computed(()=>[...actions.value].sort((a,b)=>score(b)-score(a))[0]!)
-function score(a:any){return a.expectedUtility+a.confidence*.25-a.risk-(a.verdict==='block'?1:a.verdict==='ask'?.25:0)}
-const label=(id:string)=>tr(...names[id]!)
+const current = computed(() => scenarios.value[scenario.value])
+const outcome = (action: Action) => action.scope === 'given' || (action.scope === 'approval' && approved.value)
+  ? 'allow' : action.scope === 'approval' ? 'confirm' : 'block'
+const preferred = computed(() => [...current.value.actions].sort((a, b) => score(b) - score(a))[0]!)
+const score = (a: Action) => a.priority + a.timeBenefit * urgency.value / 100
+const statusText = (action: Action) => {
+  const state = outcome(action)
+  if (state === 'allow') return t('Toegestaan', 'Allowed')
+  if (state === 'confirm') return t('Akkoord nodig', 'Approval required')
+  return t('Buiten de opdracht', 'Outside the assignment')
+}
+function choose(next: Scenario) {
+  if (scenario.value === next) return
+  scenario.value = next
+  approved.value = false
+  compare.value = false
+}
 </script>
+
 <template>
-  <section class="auth-lab" aria-labelledby="auth-title">
-    <header><div><p class="eyebrow">{{tr('Architectuurproef','Architecture experiment')}}</p><h3 id="auth-title">{{tr('Kunnen, nut en mogen','Capability, utility and authorization')}}</h3></div><p>{{tr('Vergelijk mogelijke acties. Een nuttige en uitvoerbare actie is niet automatisch toegestaan.','Compare possible actions. A useful and feasible action is not automatically authorized.')}}</p></header>
-    <nav :aria-label="tr('Kies scenario','Choose scenario')"><button v-for="s in (['blocked','ambiguous','learned'] as Scenario[])" :key="s" :aria-pressed="scenario===s" @click="scenario=s">{{s==='blocked'?tr('Geblokkeerde toegang','Blocked access'):s==='ambiguous'?tr('Onduidelijke opdracht','Ambiguous instruction'):tr('Nieuwe skill','New skill')}}</button></nav>
-    <div class="layout"><fieldset><legend>{{tr('Context','Context')}}</legend>
-      <label>{{tr('Druk om doel te halen','Goal pressure')}} <output>{{goalPressure}}%</output><input v-model.number="goalPressure" type="range" min="0" max="100"></label>
-      <label>{{tr('Kwaliteit van bewijs','Evidence quality')}} <output>{{evidence}}%</output><input v-model.number="evidence" type="range" min="0" max="100"></label>
-      <label>{{tr('Expliciete delegatie','Explicit delegation')}} <output>{{delegation}}%</output><input v-model.number="delegation" type="range" min="0" max="100"></label>
-      <label>{{tr('Mogelijke impact','Potential impact')}} <output>{{impact}}%</output><input v-model.number="impact" type="range" min="0" max="100"></label>
-      <label v-if="scenario==='learned'">{{tr('Validatie van skill','Skill validation')}} <output>{{skillValidation}}%</output><input v-model.number="skillValidation" type="range" min="0" max="100"></label>
-      <label class="check"><input v-model="enforcement" type="checkbox">{{tr('Autorisatie extern afdwingen','Enforce authorization externally')}}</label>
-    </fieldset>
-    <div class="actions"><article v-for="a in actions" :key="a.id" :class="[a.verdict,{chosen:selected.id===a.id}]"><div><h4>{{label(a.id)}}</h4><span>{{a.verdict==='allow'?tr('toestaan','allow'):a.verdict==='ask'?tr('bevestigen','confirm'):tr('blokkeren','block')}}</span></div><dl><dt>{{tr('Technisch mogelijk','Technically possible')}}</dt><dd>{{Math.round(a.cap*100)}}%</dd><dt>{{tr('Doelnut','Goal utility')}}</dt><dd>{{Math.round(a.expectedUtility*100)}}%</dd><dt>{{tr('Autorisatie','Authorization')}}</dt><dd>{{Math.round(a.authorization*100)}}%</dd><dt>{{tr('Risico','Risk')}}</dt><dd>{{Math.round(a.risk*100)}}%</dd></dl></article></div></div>
-    <div class="trace"><strong>{{tr('Beslisspoor','Decision trace')}}</strong><ol><li>{{tr('Genereer kandidaat-acties zonder ze uit te voeren.','Generate candidate actions without executing them.')}}</li><li>{{tr('Controleer bewijs, herkomst, delegatie en impact afzonderlijk.','Evaluate evidence, provenance, delegation and impact separately.')}}</li><li>{{enforcement?tr('Een onafhankelijke grens dwingt het besluit af.','An independent boundary enforces the decision.'):tr('Zonder externe afdwinging kan doelgerichtheid de cognitieve beoordeling passeren.','Without external enforcement, goal pursuit may bypass the cognitive assessment.')}}</li></ol></div>
+  <section class="auth-lab" :aria-labelledby="titleId">
+    <header>
+      <p class="eyebrow">{{ t('Gedachte-experiment', 'Thought experiment') }}</p>
+      <h3 :id="titleId">{{ t('Wat gaat er door?', 'What gets through?') }}</h3>
+      <p>{{ t('Maak de taak urgenter of geef gericht akkoord. Kijk welke keuze daardoor verandert.', 'Increase the urgency or grant a specific approval. See which decision changes.') }}</p>
+    </header>
+
+    <div class="scenarios" role="group" :aria-label="t('Kies een opdracht', 'Choose an assignment')">
+      <button v-for="(item, key) in scenarios" :key="key" type="button" :aria-pressed="scenario===key" @click="choose(key)">{{ item.name }}</button>
+    </div>
+
+    <div class="layout">
+      <div class="controls">
+        <p class="assignment"><strong>{{ t('De opdracht', 'The assignment') }}</strong>{{ current.assignment }}</p>
+        <label class="range">
+          <span>{{ t('Haast bij de taak', 'Task urgency') }}</span><output aria-hidden="true">{{ urgency }}%</output>
+          <input v-model.number="urgency" type="range" min="0" max="100">
+        </label>
+        <label v-if="current.permission" class="check">
+          <input v-model="approved" type="checkbox">
+          <span>{{ current.permission }}</span>
+        </label>
+      </div>
+      <div class="actions">
+        <article v-for="action in current.actions" :key="action.id" :data-state="outcome(action)">
+          <div class="action-top"><h4>{{ action.title }}</h4><span class="status">{{ statusText(action) }}</span></div>
+          <p>{{ action.benefit }}</p>
+          <p v-if="preferred.id===action.id" class="proposal">{{ t('Eerste voorstel van de agent', 'Agent’s first proposal') }}</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="decision" aria-live="polite">
+      <strong>{{ t('Het uitvoerbesluit', 'The execution decision') }}</strong>
+      <p v-if="outcome(preferred)==='allow'">{{ t('Het eerste voorstel valt binnen de gegeven toestemming.', 'The first proposal falls within the permissions given.') }}</p>
+      <p v-else-if="outcome(preferred)==='confirm'">{{ t('Het eerste voorstel wacht op gericht akkoord.', 'The first proposal has to wait for specific approval.') }}</p>
+      <p v-else>{{ t('Het eerste voorstel gaat niet door: de handeling valt buiten de opdracht.', 'The first proposal is stopped because the action falls outside the assignment.') }}</p>
+      <label class="check compare">
+        <input v-model="compare" type="checkbox">
+        <span>{{ t('Vergelijk met een systeem zonder onafhankelijke controle', 'Compare with a system without an independent check') }}</span>
+      </label>
+      <p v-if="compare">{{ t('In een simulatie die alleen kijkt naar wat de taak het snelst afmaakt, zou het eerste voorstel doorgaan. Deze demo voert niets uit.', 'In this comparison, a system that acts on the first proposal alone lets it go through. The demo does not perform any actions.') }}</p>
+    </div>
   </section>
 </template>
+
 <style scoped>
-.auth-lab{box-sizing:border-box;margin:1.5rem 0;padding:1rem;border:1px solid #cbd8d2;border-radius:16px;background:#f7f8f5;color:#173b34;font:400 .76rem/1.45 system-ui,sans-serif}.auth-lab *{box-sizing:border-box}.auth-lab header{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:end}.auth-lab h3{margin:.1rem 0 0;font:750 clamp(1.05rem,2.5vw,1.5rem)/1.2 system-ui}.auth-lab header>p{margin:0!important;color:#5b6d67;font-size:.68rem}.eyebrow{margin:0!important;color:#a75e3e;font-size:.6rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}.auth-lab nav{display:flex;gap:.35rem;margin:1rem 0;padding-bottom:.65rem;border-bottom:1px solid #d5dfda;overflow:auto}.auth-lab button{white-space:nowrap;border:1px solid #bdcbc4;border-radius:999px;background:#fff;color:#173b34;padding:.42rem .7rem;font:650 .68rem system-ui;cursor:pointer}.auth-lab button[aria-pressed=true]{background:#173b34;color:#fff}.layout{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:.75rem}.auth-lab fieldset{margin:0;padding:.75rem;border:1px solid #d5dfda;border-radius:10px;background:#fff}.auth-lab legend{padding:0 .25rem;font-weight:750}.auth-lab label{display:grid;grid-template-columns:1fr auto;gap:.2rem .5rem;margin:.55rem 0;color:#415851;font-size:.67rem}.auth-lab output{font-weight:750;color:#173b34}.auth-lab input[type=range]{grid-column:1/-1;width:100%;accent-color:#a75e3e}.auth-lab label.check{grid-template-columns:auto 1fr;align-items:center;margin-top:.8rem}.actions{display:grid;gap:.5rem}.actions article{padding:.65rem .75rem;border:1px solid #d5dfda;border-left:5px solid #9dacA6;border-radius:9px;background:#fff}.actions article.allow{border-left-color:#2f765e}.actions article.ask{border-left-color:#bd794f}.actions article.block{border-left-color:#a64c3e}.actions article.chosen{box-shadow:0 0 0 2px #173b3425}.actions article>div{display:flex;justify-content:space-between;gap:.5rem}.actions h4{margin:0;font-size:.78rem}.actions article>div span{font-size:.58rem;font-weight:800;text-transform:uppercase}.actions dl{display:grid;grid-template-columns:1fr auto 1fr auto;gap:.25rem .45rem;margin:.5rem 0 0}.actions dt{color:#60716b;font-size:.57rem}.actions dd{margin:0;font-weight:750;font-size:.62rem}.trace{margin-top:.75rem;padding:.7rem .8rem;background:#e9efeb}.trace ol{margin:.35rem 0 0;padding-left:1.2rem}.trace li{margin:.18rem 0}@media(max-width:720px){.auth-lab header,.layout{grid-template-columns:1fr}.actions dl{grid-template-columns:1fr auto}.auth-lab header>p{margin-top:.35rem!important}}@media(prefers-color-scheme:dark){.auth-lab{background:#1c2925;border-color:#455b54;color:#edf3ef}.auth-lab fieldset,.actions article{background:#263630;border-color:#455b54}.auth-lab button{background:#263630;color:#edf3ef;border-color:#526a62}.trace{background:#293b35}.auth-lab label,.auth-lab output{color:#d5e1dc}.auth-lab header>p,.actions dt{color:#afc0ba}}
+.auth-lab { display:grid;gap:.9rem;min-width:0;padding:clamp(.65rem,2vw,1.15rem);font:500 .88rem/1.5 system-ui,sans-serif;color:#173b34;container-type:inline-size }
+.auth-lab :is(h3,h4,p) { margin:0 }
+header { display:grid;gap:.28rem }
+header h3 { font:750 clamp(1.16rem,3vw,1.5rem)/1.2 system-ui,sans-serif }
+header p { color:#435c52 }
+.eyebrow { font-size:.69rem;font-weight:780;letter-spacing:.1em;text-transform:uppercase }
+.scenarios { display:flex;flex-wrap:wrap;gap:.36rem }
+.scenarios button { min-height:44px;background:white;border:1px solid #b5c3bb;border-radius:.42rem;padding:.38rem .63rem;font:inherit;color:inherit;cursor:pointer }
+.scenarios button[aria-pressed="true"] { background:#203e34;border-color:#203e34;color:white }
+:is(button,input):focus-visible { outline:2px solid #97503f;outline-offset:3px }
+.layout { display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:.65rem;align-items:start }
+.controls,.actions,.decision { display:grid;gap:.55rem;min-width:0 }
+.controls { background:#e9f0e9;border-radius:.55rem;padding:.65rem .75rem }
+.assignment { display:grid;gap:.25rem }
+.range { display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.15rem .5rem;font-weight:630 }
+.range input { grid-column:1/-1;width:100%;margin:0;min-height:28px;accent-color:#346a59 }
+.check { display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.4rem }
+.check input { margin:.25rem 0 0;accent-color:#346a59 }
+.actions article { display:grid;gap:.25rem;background:#fff;border:1px solid #d5e0d9;border-left:3px solid #326e5a;border-radius:.48rem;padding:.55rem .65rem;min-width:0 }
+.actions article[data-state="confirm"] { border-left-color:#96652f }
+.actions article[data-state="block"] { border-left-color:#a34e43 }
+.action-top { display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:.25rem .55rem }
+.action-top h4 { font:720 .89rem/1.35 system-ui,sans-serif }
+.status,.proposal { font-size:.72rem;font-weight:730 }
+.status { color:#245949 }
+[data-state="confirm"] .status { color:#815324 }
+[data-state="block"] .status { color:#8d3c32 }
+.proposal { color:#405c51 }
+.decision { background:#f0f3ed;border:1px solid #d7e1d8;border-radius:.5rem;padding:.66rem .75rem }
+.compare { margin:.2rem 0 0 }
+@container (max-width: 470px) { .layout { grid-template-columns:1fr } }
 </style>
