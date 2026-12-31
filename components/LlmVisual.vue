@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import visuals from '~/assets/llm/visuals.json'
-const props = defineProps<{ visual: string }>()
-const fragment = computed(() => (visuals as Record<string, string>)[props.visual] || '')
+import visualsEn from '~/assets/llm/visuals-en.json'
+const props = withDefaults(defineProps<{ visual: string; locale?: 'nl' | 'en' }>(), { locale: 'nl' })
+const fragment = computed(() => ((props.locale === 'en' ? visualsEn : visuals) as Record<string, string>)[props.visual] || '')
 const root = ref<HTMLElement>()
-const format = (n: number) => n.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const format = (n: number) => n.toLocaleString(props.locale === 'en' ? 'en-GB' : 'nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 function probabilities() {
   const input = root.value?.querySelector<HTMLInputElement>('#temperature')
   const label = root.value?.querySelector<HTMLOutputElement>('#temp-value')
@@ -34,7 +35,7 @@ function workedExample(target: 'A' | 'B') {
   setText('target', target); setWidth('weightA', wA); setWidth('weightB', wB)
   setText('weightAText', `${Math.round(wA * 100)}%`); setText('weightBText', `${Math.round(wB * 100)}%`)
   setText('mix', `${format(wA)} × [1, 0] + ${format(wB)} × [0, 1] = [${format(wA)}; ${format(wB)}]`)
-  setText('red', format(red)); setText('blue', format(blue)); setText('answer', red > blue ? 'rood' : blue > red ? 'blauw' : 'onbeslist')
+  setText('red', format(red)); setText('blue', format(blue)); setText('answer', red > blue ? (props.locale === 'en' ? 'red' : 'rood') : blue > red ? (props.locale === 'en' ? 'blue' : 'blauw') : (props.locale === 'en' ? 'undecided' : 'onbeslist'))
   example.querySelectorAll<HTMLElement>('[data-work-select]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.workSelect === target)))
 }
 function choose(event: MouseEvent) {

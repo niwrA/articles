@@ -1,13 +1,19 @@
 <script setup lang="ts">
 import { agentWorkflowExamples, workflowRoles, workflowSteps, type WorkflowRole } from '~/assets/llm/agent-workflows'
 
+import { agentWorkflowExamplesEn, workflowRolesEn } from '~/assets/llm/agent-workflows-en'
+
+const props = withDefaults(defineProps<{ locale?: 'nl' | 'en' }>(), { locale: 'nl' })
+const en = computed(() => props.locale === 'en')
+const examples = computed(() => en.value ? agentWorkflowExamplesEn : agentWorkflowExamples)
+const roleSet = computed(() => en.value ? workflowRolesEn : workflowRoles)
 const selected = ref(agentWorkflowExamples[0]!.id)
 const alternative = ref(false)
 const index = ref(0)
-const example = computed(() => agentWorkflowExamples.find(item => item.id === selected.value)!)
+const example = computed(() => examples.value.find(item => item.id === selected.value)!)
 const steps = computed(() => workflowSteps(example.value, alternative.value))
 const step = computed(() => steps.value[index.value]!)
-const roles = Object.entries(workflowRoles) as [WorkflowRole, typeof workflowRoles[WorkflowRole]][]
+const roles = computed(() => Object.entries(roleSet.value) as [WorkflowRole, { label: string; analogy: string; color: string }][])
 
 function chooseExample(id: string) {
   selected.value = id
@@ -27,11 +33,11 @@ function move(delta: number) {
   <div class="workflow-lab">
     <div class="workflow-top">
       <div class="workflow-intro">
-        <h3>Kies een opdracht</h3>
-        <p>Volg de informatie en de handelingen door het digitale lichaam van de assistent.</p>
+        <h3>{{ en ? 'Choose an assignment' : 'Kies een opdracht' }}</h3>
+        <p>{{ en ? 'Follow information and actions through the assistant’s digital body.' : 'Volg de informatie en de handelingen door het digitale lichaam van de assistent.' }}</p>
       </div>
-      <div class="scenario-grid" role="group" aria-label="Voorbeeldopdracht">
-        <button v-for="item in agentWorkflowExamples" :key="item.id" type="button" class="scenario" :aria-pressed="selected === item.id" @click="chooseExample(item.id)">
+      <div class="scenario-grid" role="group" :aria-label="en ? 'Example assignment' : 'Voorbeeldopdracht'">
+        <button v-for="item in examples" :key="item.id" type="button" class="scenario" :aria-pressed="selected === item.id" @click="chooseExample(item.id)">
           <strong>{{ item.label }}</strong>
           <span>{{ item.subtitle }}</span>
         </button>
@@ -39,61 +45,61 @@ function move(delta: number) {
     </div>
 
     <div class="workflow-prompt">
-      <span class="eyebrow">Jouw vraag</span>
+      <span class="eyebrow">{{ en ? 'Your question' : 'Jouw vraag' }}</span>
       <p>“{{ example.prompt }}”</p>
     </div>
 
-    <div class="route-options" role="group" aria-label="Verloop van de opdracht">
-      <button type="button" :aria-pressed="!alternative" @click="chooseRoute(false)">Normaal verloop</button>
+    <div class="route-options" role="group" :aria-label="en ? 'Task path' : 'Verloop van de opdracht'">
+      <button type="button" :aria-pressed="!alternative" @click="chooseRoute(false)">{{ en ? 'Normal path' : 'Normaal verloop' }}</button>
       <button type="button" :aria-pressed="alternative" @click="chooseRoute(true)">{{ example.alternative.label }}</button>
     </div>
 
-    <div class="workflow-progress" aria-label="Voortgang" role="progressbar" :aria-valuenow="index + 1" :aria-valuemax="steps.length" :aria-valuemin="0">
+    <div class="workflow-progress" :aria-label="en ? 'Progress' : 'Voortgang'" role="progressbar" :aria-valuenow="index + 1" :aria-valuemax="steps.length" :aria-valuemin="0">
       <div :style="{ width: ((index + 1) / steps.length * 100) + '%' }" />
     </div>
     <div class="workflow-body">
-      <nav class="step-nav" aria-label="Stappen in de taak">
+      <nav class="step-nav" :aria-label="en ? 'Task steps' : 'Stappen in de taak'">
         <button v-for="(item, i) in steps" :key="i" type="button" :aria-current="i === index ? 'step' : undefined" @click="index = i">
           <span class="step-number">{{ i + 1 }}</span>
           <span>{{ item.title }}</span>
         </button>
       </nav>
-      <section class="step-card" aria-label="Huidige stap">
-        <div class="step-counter">Stap {{ index + 1 }} van {{ steps.length }}</div>
-        <div class="transfer" aria-label="Informatieoverdracht">
-          <div class="transfer-role" :style="{ '--role-color': workflowRoles[step.from].color }">
-            <span>Van</span>
-            <strong>{{ workflowRoles[step.from].label }}</strong>
-            <small>{{ workflowRoles[step.from].analogy }}</small>
+      <section class="step-card" :aria-label="en ? 'Current step' : 'Huidige stap'">
+        <div class="step-counter">{{ en ? 'Step' : 'Stap' }} {{ index + 1 }} {{ en ? 'of' : 'van' }} {{ steps.length }}</div>
+        <div class="transfer" :aria-label="en ? 'Information transfer' : 'Informatieoverdracht'">
+          <div class="transfer-role" :style="{ '--role-color': roleSet[step.from].color }">
+            <span>{{ en ? 'From' : 'Van' }}</span>
+            <strong>{{ roleSet[step.from].label }}</strong>
+            <small>{{ roleSet[step.from].analogy }}</small>
           </div>
           <span class="transfer-arrow" aria-hidden="true">→</span>
-          <div class="transfer-role" :style="{ '--role-color': workflowRoles[step.to].color }">
-            <span>Naar</span>
-            <strong>{{ workflowRoles[step.to].label }}</strong>
-            <small>{{ workflowRoles[step.to].analogy }}</small>
+          <div class="transfer-role" :style="{ '--role-color': roleSet[step.to].color }">
+            <span>{{ en ? 'To' : 'Naar' }}</span>
+            <strong>{{ roleSet[step.to].label }}</strong>
+            <small>{{ roleSet[step.to].analogy }}</small>
           </div>
         </div>
         <h4 aria-live="polite">{{ step.title }}</h4>
         <p class="step-detail">{{ step.detail }}</p>
-        <div class="step-data"><span class="eyebrow">Invoer</span><p>{{ step.input }}</p></div>
-        <div class="step-data result"><span class="eyebrow">Uitkomst en overdracht</span><p>{{ step.output }}</p></div>
+        <div class="step-data"><span class="eyebrow">{{ en ? 'Input' : 'Invoer' }}</span><p>{{ step.input }}</p></div>
+        <div class="step-data result"><span class="eyebrow">{{ en ? 'Outcome and transfer' : 'Uitkomst en overdracht' }}</span><p>{{ step.output }}</p></div>
         <div class="step-controls">
-          <button type="button" :disabled="index === 0" @click="move(-1)">← Vorige</button>
-          <button v-if="index < steps.length - 1" type="button" class="next" @click="move(1)">Volgende →</button>
-          <button v-else type="button" class="next" @click="index = 0">Opnieuw ↺</button>
+          <button type="button" :disabled="index === 0" @click="move(-1)">{{ en ? '← Previous' : '← Vorige' }}</button>
+          <button v-if="index < steps.length - 1" type="button" class="next" @click="move(1)">{{ en ? 'Next →' : 'Volgende →' }}</button>
+          <button v-else type="button" class="next" @click="index = 0">{{ en ? 'Restart ↺' : 'Opnieuw ↺' }}</button>
         </div>
       </section>
     </div>
-    <div class="role-strip" aria-label="Onderdelen van de assistent">
+    <div class="role-strip" :aria-label="en ? 'Assistant components' : 'Onderdelen van de assistent'">
       <div v-for="[id, role] in roles" :key="id" class="role-chip" :class="{ active: id === step.from || id === step.to }" :style="{ '--role-color': role.color }">
         <span class="role-dot" /><span><strong>{{ role.label }}</strong><small>{{ role.analogy }}</small></span>
       </div>
     </div>
     <div class="workflow-insight">
-      <strong>Wat laat dit voorbeeld zien?</strong>
+      <strong>{{ en ? 'What does this example demonstrate?' : 'Wat laat dit voorbeeld zien?' }}</strong>
       <p>{{ example.insight }}</p>
     </div>
-    <p class="simulation-note">Schematische simulatie: er wordt geen echte informatie opgehaald of handeling uitgevoerd.</p>
+    <p class="simulation-note">{{ en ? 'Schematic simulation: no real information is retrieved or action performed.' : 'Schematische simulatie: er wordt geen echte informatie opgehaald of handeling uitgevoerd.' }}</p>
   </div>
 </template>
 
