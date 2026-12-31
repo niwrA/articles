@@ -7,6 +7,17 @@ tags:
 - Cognitiewetenschap
 - Technologie
 translationKey: how-large-language-models-work
+articleRelations:
+  - type: complements
+    article: beyond-guardrails
+  - type: complements
+    article: ai-can-win-while-the-ai-bubble-bursts
+  - type: complements
+    article: who-owns-ai-knowledge-layer
+  - type: complements
+    article: beyond-pattern-recognition
+  - type: complements
+    article: theory-of-consciousness
 featuredImage: /images/artikelen/llm/digital-brain.webp
 featuredImageAlt: Conceptuele illustratie van een gelaagd neuraal rekenmodel verbonden met digitale invoer, geheugen en gereedschappen.
 featuredImageFocalPoint: 50% 50%
@@ -351,7 +362,7 @@ Er zijn ontwikkelingen die de klassieke grens tussen training en inference minde
 
 Bij permanent bijtrainen kan een nieuwe gewichtsaanpassing bestaande kennis of vaardigheden aantasten; dit heet *catastrophic forgetting*. Ook kan een model een recent onjuist gegeven leren, ongewenst gedrag versterken of een verbetering slechts in één formulering reproduceren. Het is niet genoeg dat een model vlak na een update een nieuw feit kan herhalen. Om werkelijk duurzaam leren te beoordelen moeten we testen of het de kennis later nog heeft, in nieuwe contexten kan toepassen en niet onbedoeld andere vermogens verliest. Een onderzoek uit oktober 2026 naar test-time modelupdates benadrukt precies die afzonderlijke evaluaties. [41]
 
-**Van een bevroren naar een lerend systeem.** De grens tussen training en gebruik begint in onderzoek te verschuiven. AI-systemen kunnen nieuwe ervaringen bewaren; sommige experimentele modellen kunnen ook interne toestanden of trainbare parameters veranderen. Maar dat betekent niet dat iedere huidige LLM zichzelf tijdens elk gesprek automatisch, betrouwbaar of onbeperkt blijft ontwikkelen. Juist de vraag hoe we zulke veranderingen kunnen beheersen en verifiëren is een belangrijk onderzoeksgebied.
+**Van een bevroren naar een lerend systeem.** De grens tussen training en gebruik begint in onderzoek te verschuiven. AI-systemen kunnen nieuwe ervaringen bewaren; sommige experimentele modellen kunnen ook interne toestanden of trainbare parameters veranderen. Maar dat betekent niet dat iedere huidige LLM zichzelf tijdens elk gesprek automatisch, betrouwbaar of onbeperkt blijft ontwikkelen. Juist de vraag hoe we zulke veranderingen kunnen beheersen en verifiëren is een belangrijk onderzoeksgebied. In [*Voorbij patroonherkenning*](/artikelen/voorbij-patroonherkenning-georganiseerde-adaptatie) werk ik een breder raamwerk uit waarin stabiele kennis, tijdelijke werktoestand, aandacht en adaptatie verschillende functies vervullen.
 
 ## 8. Het digitale lichaam: zintuigen, geheugen en gereedschappen
 
@@ -382,7 +393,7 @@ Hoe gaat zoeken op internet in zijn werk? Stel dat je een agent vraagt wat het n
 
 De opgehaalde pagina’s bevatten vaak veel meer tekst dan voor de vraag relevant is. Een uitvoeringsomgeving kan de tekst van navigatie en opmaak ontdoen, in kleinere stukken verdelen, passages zoeken of een gespecialiseerd model of agent vragen om de relevante feiten samen te vatten. Bij voorkeur blijven de vindplaatsen en bronnen aan die resultaten gekoppeld. De primaire agent krijgt vervolgens de relevante tekst, samenvattingen en brongegevens terug. Het model kan de bronnen vergelijken, verschillen signaleren en zo nodig nieuwe zoekopdrachten voorstellen. Zo ontstaat een herhaalde cyclus van zoeken, waarnemen en verwerken, in plaats van één antwoord uit de modelgewichten. [17,32,33]
 
-Dat maakt het ook duidelijk waarom toegang tot internet op zichzelf geen garantie biedt voor feitelijke juistheid. De bronnen kunnen onbetrouwbaar zijn, een passage kan verkeerd zijn geselecteerd en een samenvatting kan informatie verliezen. Het systeem moet daarom, afhankelijk van de vraag, oorspronkelijke bronnen controleren, datums onderscheiden en duidelijk maken wat het wel en niet heeft kunnen verifiëren. In de kennis van het getrainde brein is ondertussen niets noodzakelijk veranderd: de gevonden informatie wordt onderdeel van de context van deze taak.
+Dat maakt het ook duidelijk waarom toegang tot internet op zichzelf geen garantie biedt voor feitelijke juistheid. De bronnen kunnen onbetrouwbaar zijn, een passage kan verkeerd zijn geselecteerd en een samenvatting kan informatie verliezen. Het systeem moet daarom, afhankelijk van de vraag, oorspronkelijke bronnen controleren, datums onderscheiden en duidelijk maken wat het wel en niet heeft kunnen verifiëren. In de kennis van het getrainde brein is ondertussen niets noodzakelijk veranderd: de gevonden informatie wordt onderdeel van de context van deze taak. In [*Wie beheert de kennislaag van AI?*](/artikelen/wie-bezit-de-kennislaag-van-ai) ga ik verder in op de infrastructuur die zulke kennis toegankelijk maakt en op het belang van herkomst, onafhankelijkheid en vervangbaarheid van informatiebronnen.
 
 ### Geheugen: waarom onthoudt een AI-assistent mij soms wel en soms niet?
 
@@ -407,7 +418,7 @@ De software die het model aanroept, waarnemingen aanbiedt en instrumenten uitvoe
 
 Het model kan geleerd hebben om instructies te volgen, risico's te signaleren, veiligheidspatronen toe te passen en fouten te herkennen. Dat is belangrijk, maar het is geen betrouwbare vervanging voor systeemcontroles. De applicatie kan toegang beperken met authenticatie en autorisatie, acties toetsen aan expliciete regels, resultaten onafhankelijk verifiëren, logs bijhouden en bij belangrijke beslissingen menselijke goedkeuring vereisen. Het ontwerp hoort onderscheid te maken tussen wat een model kan voorstellen, wat het systeem technisch kan uitvoeren en wat voor deze taak werkelijk is toegestaan.
 
-Een model kan dus een operationele taak toegewezen krijgen, maar het draagt niet uit zichzelf het maatschappelijke of organisatorische mandaat van een mens. Mensen en organisaties moeten doel, toezicht, beslissingsbevoegdheid en escalatie vastleggen. Dit sluit aan bij risicomanagementkaders zoals het AI Risk Management Framework van NIST, waarin governance en expliciete rollen centraal staan. [34]
+Een model kan dus een operationele taak toegewezen krijgen, maar het draagt niet uit zichzelf het maatschappelijke of organisatorische mandaat van een mens. Mensen en organisaties moeten doel, toezicht, beslissingsbevoegdheid en escalatie vastleggen. Dit sluit aan bij risicomanagementkaders zoals het AI Risk Management Framework van NIST, waarin governance en expliciete rollen centraal staan. [34] In [*Voorbij guardrails*](/artikelen/voorbij-guardrails-veilig-lerende-ai-agents) onderzoek ik hoe we vermogen, nut en autorisatie ook bij lerende agents architecturaal van elkaar kunnen scheiden.
 
 ### AI laten ontwerpen zonder het zelf aan de knoppen te zetten
 
@@ -415,9 +426,9 @@ Er is nog een andere manier om de intelligentie van een taalmodel te benutten. I
 
 Denk aan een systeem dat pas een betaling mag uitvoeren als de vereiste goedkeuringen aanwezig zijn. Een taalmodel kan helpen het controlemechanisme te ontwerpen en te programmeren. Mensen en eventueel andere AI-agents kunnen de specificatie, de code, de testgevallen en afwijkende situaties beoordelen. Na goedkeuring kan het gewone programma tijdens de uitvoering controleren of aan de vastgelegde voorwaarden is voldaan. Er is geen taalmodel nodig dat op dat moment naar eigen inzicht beslist of een uitzondering gerechtvaardigd is. Onvoorziene of onduidelijke situaties kunnen aan een bevoegde persoon worden voorgelegd.
 
-Dat onderscheid tussen de ontwikkelfase en de uitvoering is vooral wezenlijk bij kritische systemen. Zonder een LLM in het kritische beslispad hoef je daar niet afhankelijk te zijn van wisselende antwoorden of moeilijk te doorgronden neurale berekeningen. De expliciete regels, programmaversies, tests en geregistreerde beslissingen maken controle en audit mogelijk. Deterministische software is niet automatisch correct of veilig: fouten in de regels, implementatie, gegevens of toegangsbeveiliging blijven mogelijk, en ook AI die code controleert kan fouten missen. Het voordeel is dat het gedrag veel beter vooraf te toetsen en achteraf te reconstrueren is, mits de software daarvoor is ontworpen. De intelligentie van AI kan dus bijdragen aan een betrouwbaar systeem zonder dat diezelfde AI tijdens de uitvoering de beslissingsbevoegdheid krijgt.
+Dat onderscheid tussen de ontwikkelfase en de uitvoering is vooral wezenlijk bij kritische systemen. Zonder een LLM in het kritische beslispad hoef je daar niet afhankelijk te zijn van wisselende antwoorden of moeilijk te doorgronden neurale berekeningen. De expliciete regels, programmaversies, tests en geregistreerde beslissingen maken controle en audit mogelijk. Deterministische software is niet automatisch correct of veilig: fouten in de regels, implementatie, gegevens of toegangsbeveiliging blijven mogelijk, en ook AI die code controleert kan fouten missen. Het voordeel is dat het gedrag veel beter vooraf te toetsen en achteraf te reconstrueren is, mits de software daarvoor is ontworpen. De intelligentie van AI kan dus bijdragen aan een betrouwbaar systeem zonder dat diezelfde AI tijdens de uitvoering de beslissingsbevoegdheid krijgt. Een bijkomend gevolg is dat bij herhaald werk veel minder modelberekeningen nodig kunnen zijn. Dat onderscheid tussen kostbare intelligentie tijdens ontwikkeling en efficiënte uitvoering behandel ik ook in [*Een AI-zeepbel — of een zeepbel in AI-infrastructuur?*](/artikelen/ai-zeepbel-of-infrastructuurzeepbel).
 
-Dit biedt ook een aangrijpingspunt voor wetgeving. Een relevante vraag is niet alleen óf AI ergens is gebruikt, maar vooral welke beslissingsbevoegdheid een AI-systeem tijdens de uitvoering heeft. Naarmate beslissingen ingrijpender zijn en gevolgen moeilijker ongedaan te maken, is er meer reden om aantoonbare controleerbaarheid, onafhankelijke toetsing en duidelijke verantwoordelijkheid te eisen. Waar expliciete regels volstaan, kan het verstandig zijn het nemen van kritische beslissingen aan controleerbare software over te laten. Niet elke complexe beslissing laat zich echter in vaste regels vangen. Het doel van zulke eisen zou moeten zijn dat de risico's beheersbaar zijn en verantwoordelijkheden duidelijk, niet dat één technische oplossing voor alle situaties wordt voorgeschreven. 
+Dit biedt ook een aangrijpingspunt voor wetgeving. Een relevante vraag is niet alleen óf AI ergens is gebruikt, maar vooral welke beslissingsbevoegdheid een AI-systeem tijdens de uitvoering heeft. Naarmate beslissingen ingrijpender zijn en gevolgen moeilijker ongedaan te maken, is er meer reden om aantoonbare controleerbaarheid, onafhankelijke toetsing en duidelijke verantwoordelijkheid te eisen. Waar expliciete regels volstaan, kan het verstandig zijn het nemen van kritische beslissingen aan controleerbare software over te laten. Niet elke complexe beslissing laat zich echter in vaste regels vangen. Het doel van zulke eisen zou moeten zijn dat de risico's beheersbaar zijn en verantwoordelijkheden duidelijk, niet dat één technische oplossing voor alle situaties wordt voorgeschreven.
 
 **De waarde van deze metafoor:** meer kennis in het brein is niet hetzelfde als betere zintuigen, sterker gereedschap of meer bevoegdheid. Betere tools maken een model niet vanzelf betrouwbaarder, en meer autonomie maakt een systeem niet vanzelf verantwoordelijk. De kwaliteit van AI hangt af van zowel het model als de architectuur, de besturing en de menselijke keuzes eromheen.
 
@@ -511,7 +522,7 @@ We kunnen het functiemechanisme van de transformer grotendeels wiskundig beschri
 
 In 2025 vond Anthropic bijvoorbeeld aanwijzingen dat een model een eindrijm al kan representeren voordat het de regel produceert, en bij eenvoudige optelsommen parallelle interne berekeningen gebruikt. Dergelijke experimenten geven meer informatie dan alleen een correcte geschreven uitleg. Ook die uitleg kan namelijk achteraf een plausibele redeneerroute beschrijven die niet exact overeenkomt met de werkelijk gebruikte interne berekening. [19]
 
-**Belangrijk:** Het feit dat een netwerk een concept intern kan representeren, een berekening kan uitvoeren of een route kan plannen, bewijst niet dat het een menselijk bewustzijn, subjectieve ervaring of universeel begrip heeft. Functionele eigenschappen en filosofische claims over ervaring zijn verschillende vragen.
+**Belangrijk:** Het feit dat een netwerk een concept intern kan representeren, een berekening kan uitvoeren of een route kan plannen, bewijst niet dat het een menselijk bewustzijn, subjectieve ervaring of universeel begrip heeft. Functionele eigenschappen en filosofische claims over ervaring zijn verschillende vragen. In [*Een theorie van het bewustzijn*](/artikelen/een-theorie-van-het-bewustzijn) ontwikkel ik vanuit een andere invalshoek een functionele hypothese over bewustzijn, waarin integratie en arbitrage bij nieuwe of conflicterende situaties centraal staan.
 
 ## 11. Een korte geschiedenis van de LLM
 
