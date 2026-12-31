@@ -1,6 +1,6 @@
 ---
 title: Hoe werkt een LLM?
-description: Van het opgeleide brein en zijn digitale zintuigen tot redeneren, geheugen, gereedschappen en samenwerkende agents.
+description: "Van getraind brein tot samenwerkende AI-agents: hoe taalmodellen leren en redeneren, en wat zintuigen, geheugen, gereedschappen en regie toevoegen."
 date: '2026-12-31'
 tags:
 - AI
@@ -10,12 +10,45 @@ translationKey: how-large-language-models-work
 featuredImage: /images/artikelen/llm/digital-brain.webp
 featuredImageAlt: Conceptuele illustratie van een gelaagd neuraal rekenmodel verbonden met digitale invoer, geheugen en gereedschappen.
 featuredImageFocalPoint: 50% 50%
-summary: Een modern taalmodel genereert meestal token voor token, maar de interne berekening kan veel complexer zijn dan het voorspellen van oppervlakkige woordverbanden. Om zijn vermogens goed te begrijpen moeten we architectuur, training en inference onderscheiden van de mogelijkheden die door de applicatie worden toegevoegd. Het getrainde model is het brein; zintuigen, geheugen, gereedschappen, regie en bevoegdheden maken er een digitale assistent of agent van.
+summary: "Stel je een buitengewoon goed opgeleid brein voor. Het kan een vraag begrijpen, verbanden leggen, redeneren en een antwoord formuleren. Toch kan het niet uit zichzelf zien wat er om hem heen gebeurt, iets vasthouden of een handeling uitvoeren. Dat is een nuttige manier om te begrijpen wat een los taalmodel is. De digitale assistent die wij gebruiken ontstaat pas wanneer we dat brein digitale zintuigen, extern geheugen, gereedschappen en regie geven."
+summaryVisual: llm-system-map
+summarySections:
+  - heading: "1. Het brein krijgt een opleiding"
+    paragraphs:
+      - "Een groot taalmodel (Large Language Model, of LLM) is geen verzameling kant-en-klare antwoorden, maar een neuraal rekenmodel. Het bestaat uit een zeer groot aantal instelbare getallen, de gewichten. Samen bepalen die getallen wat het model doet met de informatie die het krijgt."
+      - "Tijdens de opleiding leest het model enorme hoeveelheden voorbeelden van tekst en leert het onder meer welk stukje tekst waarschijnlijk volgt. Als de voorspelling niet goed is, worden de gewichten een beetje aangepast. Na heel veel van zulke stappen heeft het model niet alleen taalpatronen geleerd, maar ook kennis, relaties en manieren om informatie te combineren. Aanvullende training met voorbeelden en feedback helpt het om vragen te beantwoorden, instructies te volgen en problemen op te lossen."
+  - heading: "2. Hoe het brein een vraag verwerkt"
+    paragraphs:
+      - "Wanneer je een vraag stelt, wordt de tekst opgesplitst in kleine eenheden (tokens) en omgezet in getallen. Die getallen gaan door vele opeenvolgende lagen van het neurale netwerk. In iedere laag kan het model informatie uit verschillende delen van de tekst combineren. Zo kan het bijvoorbeeld bij het woord ‘bank’ rekening houden met de rest van de zin: gaat het over geld of over een plek om te zitten?"
+      - "Een transformer, de architectuur waarop veel LLM's zijn gebaseerd, doet dat met twee belangrijke soorten berekeningen. De eerste haalt relevante informatie uit de context op (attention). De tweede verwerkt en combineert de gevonden informatie verder (feed-forward). Een volgende laag kan op het resultaat van de vorige voortbouwen. Uiteindelijk berekent het model welk volgend token waarschijnlijk is. Het gekozen token wordt aan de tekst toegevoegd en het proces begint opnieuw, totdat het antwoord klaar is."
+  - heading: "3. Een antwoord voorspellen is niet hetzelfde als alleen maar raden"
+    paragraphs:
+      - "Om een eenvoudig voorbeeld te geven: bij de vraag welke kleur de vierde planeet vanaf de zon heeft, kan een model eerst de relatie met Mars leggen en vervolgens de kleur afleiden. Die tussenstap hoeft niet in het zichtbare antwoord te staan. Het produceren van het volgende token is dus de manier waarop het antwoord naar buiten komt, maar zegt niet alles over de berekeningen die er vanbinnen aan voorafgaan."
+      - "Sommige modellen kunnen bovendien extra rekentijd besteden aan een moeilijke vraag, bijvoorbeeld door tussenstappen te genereren, een andere aanpak te proberen of een resultaat te controleren. Onderzoek maakt steeds meer zichtbaar van zulke interne mechanismen, maar we begrijpen nog niet precies alle berekeningen. Een overtuigend antwoord is geen garantie dat het klopt, en zulke vermogens bewijzen op zichzelf ook geen bewustzijn."
+  - heading: "4. Er is een verschil tussen weten, onthouden en leren"
+    paragraphs:
+      - "Stel dat je het brein vertelt hoe je een nieuw project hebt genoemd. Het kan die informatie meteen gebruiken terwijl je ermee praat. Dat betekent nog niet dat het zijn opleiding heeft aangepast. Bij een gewone aanroep van een LLM blijven de geleerde gewichten meestal hetzelfde; de actuele vraag en het gesprek vormen tijdelijke context, als een kladpapier dat bij deze ene taak voor het brein ligt. Het model kan die informatie gebruiken zonder de tijdens zijn opleiding geleerde vaardigheden te veranderen."
+      - "Als de applicatie de projectnaam bijvoorbeeld in een notitie of database opslaat, kan zij die informatie bij een volgende taak weer aan het model aanbieden. Dit is extern, duurzaam geheugen: als een notitieboek dat je ook bij de volgende taak weer kunt raadplegen. Het systeem kan op die manier nieuwe ervaringen hergebruiken zonder het brein zelf opnieuw te trainen. Er wordt ook onderzoek gedaan naar modellen die tijdens gebruik echt nieuwe kennis of vaardigheden in hun interne toestand of gewichten kunnen vastleggen. Dat is een andere en moeilijkere vorm van leren."
+  - heading: "5. De zintuigen: verbinding met de wereld"
+    paragraphs:
+      - "Een brein kan pas iets met de wereld doen als informatie het bereikt. Bij een digitale assistent zijn dat bijvoorbeeld je getypte vraag, beelden van een camera, geluid via een microfoon, documenten of gegevens die uit een informatiesysteem worden opgehaald. Multimodale modellen kunnen meerdere soorten invoer verwerken, maar ook zij moeten die informatie daadwerkelijk krijgen of kunnen ophalen."
+      - "Het is daarom belangrijk onderscheid te maken tussen wat een model tijdens zijn opleiding heeft geleerd en wat het op het moment van een vraag werkelijk kan waarnemen. Een sterker brein heeft niet automatisch toegang tot vandaag het nieuws, jouw agenda of jouw bestanden. De toepassing moet die toegang afzonderlijk mogelijk maken."
+  - heading: "6. De handen en gereedschappen: van bedenken naar doen"
+    paragraphs:
+      - "Een kaal model kan bijvoorbeeld bedenken dat een afspraak in je agenda moet worden gezet, maar kan die afspraak niet zelf vastleggen. Daarvoor is een gereedschap nodig, zoals een agenda-integratie. Op dezelfde manier kunnen zoekmachines, rekenprogramma's, databases en andere software het model in staat stellen informatie op te halen, nauwkeurig te rekenen of iets in de echte wereld te veranderen."
+      - "Het model kan aangeven welke functie het wil gebruiken en met welke gegevens. De uitvoeringssoftware moet vervolgens controleren of dat mag, de functie aanroepen en het resultaat teruggeven aan het model. Zo wordt de uitkomst van een handeling weer een nieuwe waarneming. Het kunnen bedenken van een actie is iets anders dan de bevoegdheid om die actie daadwerkelijk uit te voeren."
+  - heading: "7. De regie: hoe er een agent ontstaat"
+    paragraphs:
+      - "De software rondom het brein die het geheugen, de zintuigen en gereedschappen samenbrengt en de stappen tijdens een taak organiseert, wordt vaak een harness genoemd. Samen met het model maakt die omgeving het mogelijk om een doel na te streven: informatie verzamelen, een beslissing nemen, iets uitvoeren en controleren wat er gebeurd is. Zo'n geconfigureerde taakuitvoerder noemen we een AI-agent."
+      - "Vraag bijvoorbeeld aan een agent om een geschikt moment voor een afspraak te vinden. De agent kan je agenda raadplegen, de beschikbare momenten vergelijken en een voorstel doen. Als je toestemming geeft en het gereedschap beschikbaar is, kan hij de afspraak vastleggen en controleren of dit gelukt is. Het model levert de intelligentie om de situatie te interpreteren; de harness organiseert de uitvoering en de mens of organisatie bepaalt het doel en de grenzen."
+  - heading: "8. Van één agent naar een samenwerkend team"
+    paragraphs:
+      - "Net als bij mensen kunnen meerdere agents verschillende rollen vervullen. Bij een onderzoek kan de ene agent bronnen verzamelen, een andere agent de beweringen controleren en een derde de resultaten verwerken. Ze kunnen hetzelfde taalmodel gebruiken of verschillende modellen, maar krijgen ieder hun eigen taak en relevante informatie. Ze kunnen samenwerken via gedeelde documenten, berichten en gereedschappen, met een vorm van regie die het geheel samenbrengt."
+      - "Meer agents maken een systeem niet vanzelf slimmer of betrouwbaarder. Bij een team moet informatie goed worden overgedragen, moeten fouten worden ontdekt en moet duidelijk zijn wie welke handeling mag uitvoeren. De kwaliteit van de organisatie rondom het brein is daarom minstens zo relevant als de kwaliteit van het brein zelf."
 keyPoints:
-- Een transformer verwerkt numerieke representaties met aandacht, feed-forward-netwerken en residuele verbindingen; de uitvoerlaag schat kansen op vervolgtokens.
-- Training verandert modelgewichten; reguliere inference gebruikt bevroren gewichten. Contextleren, extern geheugen en blijvend doorleren zijn verschillende mechanismen.
-- Een model kan interne berekeningen en extra redeneerstappen uitvoeren zonder dat die volledig als tekst zichtbaar zijn.
-- Een agent verbindt het model met informatie, geheugen, tools, bevoegdheden en regie; meerdere agents kunnen taken verdelen en elkaar controleren.
+  - "Het LLM is het getrainde rekenmodel: het brein. Het verwerkt informatie en kan redeneren, maar heeft op zichzelf geen zelfstandig handelend lichaam."
+  - "De digitale assistent ontstaat door het brein te verbinden met zintuigen, geheugen, gereedschappen en uitvoeringssoftware."
+  - "Bij een agent worden die onderdelen georganiseerd rond een doel. Bij een team werken meerdere agenten samen; bevoegdheden, controles en verantwoordelijkheid blijven nodig."
 plainLanguage:
   title: Van taalmodel naar digitale assistent
   intro: Een taalmodel kun je vergelijken met een goed opgeleid brein. Het kan veel met informatie die het krijgt, maar een los model heeft niet vanzelf toegang tot de wereld.

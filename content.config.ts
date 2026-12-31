@@ -17,6 +17,11 @@ const articleSchema = z.object({
   featuredImageMobileFocalPoint: z.string().optional(),
   originalUrl: z.string().url().optional(),
   summary: z.string().optional(),
+  summaryVisual: z.enum(['llm-system-map']).optional(),
+  summarySections: z.array(z.object({
+    heading: z.string(),
+    paragraphs: z.array(z.string())
+  })).optional(),
   keyPoints: z.array(z.string()).optional(),
   outlineNotes: z.array(z.object({
     heading: z.string(),
