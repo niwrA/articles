@@ -32,7 +32,9 @@ summarySections:
   - heading: "5. De zintuigen: verbinding met de wereld"
     paragraphs:
       - "Een brein kan pas iets met de wereld doen als informatie het bereikt. Bij een digitale assistent zijn dat bijvoorbeeld je getypte vraag, beelden van een camera, geluid via een microfoon, documenten of gegevens die uit een informatiesysteem worden opgehaald. Multimodale modellen kunnen meerdere soorten invoer verwerken, maar ook zij moeten die informatie daadwerkelijk krijgen of kunnen ophalen."
-      - "Het is daarom belangrijk onderscheid te maken tussen wat een model tijdens zijn opleiding heeft geleerd en wat het op het moment van een vraag werkelijk kan waarnemen. Een sterker brein heeft niet automatisch toegang tot vandaag het nieuws, jouw agenda of jouw bestanden. De toepassing moet die toegang afzonderlijk mogelijk maken."
+      - "Het is daarom belangrijk onderscheid te maken tussen wat een model tijdens zijn opleiding heeft geleerd en wat het op het moment van een vraag werkelijk kan waarnemen. Een sterker brein heeft niet automatisch toegang tot het nieuws van vandaag, jouw agenda of jouw bestanden. De toepassing moet die toegang afzonderlijk mogelijk maken."
+      - "Als je de assistent vraagt wat er in het actuele nieuws gebeurt, kan het taalmodel eerst bedenken welke zoekvragen nodig zijn. De regie stuurt die vragen naar een zoekmachine. Die levert bijvoorbeeld titels, korte tekstfragmenten en links terug. Vervolgens kan de agent relevante pagina’s laten openen en de oorspronkelijke tekst opvragen."
+      - "Bij veel of lange teksten kan de uitvoeringssoftware de tekst in stukken verdelen, gerichte passages laten zoeken of een ander model vragen om een samenvatting te maken. Het taalmodel krijgt de relevante resultaten terug, kan bronnen vergelijken en aanvullende zoekvragen stellen, en maakt uiteindelijk een antwoord met bronverwijzingen. Het heeft de nieuwe feiten niet automatisch aan zijn opleiding toegevoegd: ze zijn voor deze taak beschikbaar gemaakt."
   - heading: "6. De handen en gereedschappen: van bedenken naar doen"
     paragraphs:
       - "Een kaal model kan bijvoorbeeld bedenken dat een afspraak in je agenda moet worden gezet, maar kan die afspraak niet zelf vastleggen. Daarvoor is een gereedschap nodig, zoals een agenda-integratie. Op dezelfde manier kunnen zoekmachines, rekenprogramma's, databases en andere software het model in staat stellen informatie op te halen, nauwkeurig te rekenen of iets in de echte wereld te veranderen."
@@ -49,6 +51,10 @@ keyPoints:
   - "Het LLM is het getrainde rekenmodel: het brein. Het verwerkt informatie en kan redeneren, maar heeft op zichzelf geen zelfstandig handelend lichaam."
   - "De digitale assistent ontstaat door het brein te verbinden met zintuigen, geheugen, gereedschappen en uitvoeringssoftware."
   - "Bij een agent worden die onderdelen georganiseerd rond een doel. Bij een team werken meerdere agenten samen; bevoegdheden, controles en verantwoordelijkheid blijven nodig."
+modelComponent: llm-agent-workflow
+modelLimitations:
+  - "Dit zijn schematische voorbeelden van taakuitvoering: geen echte toolaanroepen of registratie van de interne berekeningen van een model."
+  - "De precieze stappen, rechten en taakverdeling verschillen per applicatie. Een aanvullende specialist of controle is niet altijd nodig of beschikbaar."
 plainLanguage:
   title: Van taalmodel naar digitale assistent
   intro: Een taalmodel kun je vergelijken met een goed opgeleid brein. Het kan veel met informatie die het krijgt, maar een los model heeft niet vanzelf toegang tot de wereld.
@@ -367,6 +373,12 @@ Een tekst-LLM ontvangt tokenreeksen; het heeft zelf geen camera, microfoon of ne
 
 Ook een zoekmachine kan in deze metafoor een digitaal zintuig zijn: zij maakt informatie waarneembaar die het neurale netwerk nog niet had. Een kaal model weet niet automatisch wat er op dit moment gebeurt, hoe laat het is, welke bestanden op een apparaat staan of wat er in een database gewijzigd is. Die omstandigheden moeten aan het model worden meegedeeld door de applicatie of opgehaald via een toegestaan hulpmiddel.
 
+Hoe gaat zoeken op internet in zijn werk? Stel dat je een agent vraagt wat het nieuws van vandaag over een bepaald onderwerp is. Het model kan herkennen dat de vraag actuele informatie vereist, zoektermen formuleren en aan de regie vragen om die zoekopdrachten uit te voeren. Een zoekdienst zoekt bijvoorbeeld in een index van webpagina’s en retourneert titels, tekstfragmenten, links en soms publicatiedata. Uit die kandidaten kan het model relevante bronnen selecteren en de regie vragen de pagina’s daadwerkelijk op te halen. Een zoekresultaat is nog niet hetzelfde als de oorspronkelijke publicatie: de zoekindex kan verouderd zijn en niet elke pagina is toegankelijk.
+
+De opgehaalde pagina’s bevatten vaak veel meer tekst dan voor de vraag relevant is. Een uitvoeringsomgeving kan de tekst van navigatie en opmaak ontdoen, in kleinere stukken verdelen, passages zoeken of een gespecialiseerd model of agent vragen om de relevante feiten samen te vatten. Bij voorkeur blijven de vindplaatsen en bronnen aan die resultaten gekoppeld. De primaire agent krijgt vervolgens de relevante tekst, samenvattingen en brongegevens terug. Het model kan de bronnen vergelijken, verschillen signaleren en zo nodig nieuwe zoekopdrachten voorstellen. Zo ontstaat een herhaalde cyclus van zoeken, waarnemen en verwerken, in plaats van één antwoord uit de modelgewichten. [17,32,33]
+
+Dat maakt het ook duidelijk waarom toegang tot internet op zichzelf geen garantie biedt voor feitelijke juistheid. De bronnen kunnen onbetrouwbaar zijn, een passage kan verkeerd zijn geselecteerd en een samenvatting kan informatie verliezen. Het systeem moet daarom, afhankelijk van de vraag, oorspronkelijke bronnen controleren, datums onderscheiden en duidelijk maken wat het wel en niet heeft kunnen verifiëren. In de kennis van het getrainde brein is ondertussen niets noodzakelijk veranderd: de gevonden informatie wordt onderdeel van de context van deze taak.
+
 ### Geheugen: waarom onthoudt een AI-assistent mij soms wel en soms niet?
 
 In de modelgewichten vinden we geleerd langetermijnkennis en berekeningsmechanismen, maar normaal gebruik schrijft geen nieuwe herinneringen rechtstreeks in die gewichten. De actuele context en activaties zijn tijdelijk. Een applicatie kan daarnaast informatie expliciet bewaren en op een later moment terughalen, bijvoorbeeld een gebruikersvoorkeur, een document of een openstaande taak. De applicatie selecteert wat relevant is en levert het opnieuw aan. Retrieval-augmented generation (RAG) is een belangrijke variant van zulk extern geheugen, waarbij relevante stukken tekst of andere informatie worden opgehaald voor een modelaanroep. [17]
@@ -433,6 +445,15 @@ Dit verklaart waarom hetzelfde model in twee verschillende programma's heel vers
 De kwaliteit van die omgeving is inmiddels een apart engineeringvraagstuk. OpenAI beschreef in februari 2026 hoe ontwikkelaars bij Codex onder andere repo-structuur, documentatie, standaarden, tools en feedbacklussen inrichten om agenten effectief te laten werken. Anthropic beschreef eerder hoe checkpoints en werknotities agenten laten doorwerken over verse contexten. Dit zijn praktische voorbeelden van verbetering van het agentsysteem zonder dat men noodzakelijkerwijs de modelgewichten wijzigt. [45,44]
 
 **Verantwoordelijkheid hoort niet alleen in de prompt.** Een instructie in het model kan veilig handelen bevorderen, maar daadwerkelijke rechten, beperkingen en controles moeten ook op het niveau van het uitvoerende systeem worden georganiseerd. Een harness kan zulke grenzen afdwingen of de daarvoor verantwoordelijke externe diensten aanspreken. De organisatie blijft verantwoordelijk voor het gekozen mandaat, de systeeminrichting en het toezicht.
+
+### Ontdek hoe een agent een taak uitvoert
+
+In het volgende interactieve model kun je acht verschillende opdrachten stap voor stap doorlopen. Kijk hoe het model een volgende stap bedenkt, hoe de uitvoeringssoftware die stap organiseert, welke informatie gereedschappen of andere modellen teruggeven en waar de mens toestemming moet geven. Kies ook het afwijkende verloop om te zien wat er gebeurt als een benodigde mogelijkheid ontbreekt. De pijlen tonen de overdracht tussen systeemonderdelen; de voorbeelden zijn schematisch en geen werkelijke registratie van interne modelberekeningen.
+
+:::ModelDisclosure{title="Van vraag naar resultaat: wie doet wat?" description="Kies een opdracht en volg hoe brein, regie, gereedschap en andere onderdelen samenwerken." locale="nl"}
+::LlmAgentWorkflowExplorer
+::
+:::
 
 ### Hoe werken meerdere agents samen?
 

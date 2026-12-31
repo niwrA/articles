@@ -30,7 +30,7 @@ const openFull = () => {
     </section>
 
     <div v-if="article.modelComponent" class="summary-model prose wrap">
-      <ModelDisclosure :open="true" :locale="locale" :title="nl?'Interactief model':'Interactive model'" :description="nl?'Open om aannames en uitkomsten te onderzoeken.':'Open to explore assumptions and outcomes.'">
+      <ModelDisclosure :open="true" :locale="locale" :title="article.modelComponent==='llm-agent-workflow' ? 'Van vraag naar resultaat: wie doet wat?' : nl?'Interactief model':'Interactive model'" :description="article.modelComponent==='llm-agent-workflow' ? 'Kies een opdracht en volg de taak stap voor stap, ook wanneer een tool of toestemming ontbreekt.' : nl?'Open om aannames en uitkomsten te onderzoeken.':'Open to explore assumptions and outcomes.'">
         <HousingPolicyExplorer v-if="article.modelComponent==='housing-policy'" />
         <ProperTimeExplorer v-else-if="article.modelComponent==='proper-time'" :locale="locale" />
         <ConsciousnessHypothesisExplorer v-else-if="article.modelComponent==='consciousness'" :locale="locale" />
@@ -54,6 +54,7 @@ const openFull = () => {
         <EnergyTransitionPaths v-else-if="article.modelComponent==='energy-system'" :locale="locale" />
         <AdaptiveCognitionLab v-else-if="article.modelComponent==='adaptive-cognition'" :locale="locale" />
         <AgentAuthorizationLab v-else-if="article.modelComponent==='agent-authorization'" :locale="locale" />
+        <LlmAgentWorkflowExplorer v-else-if="article.modelComponent==='llm-agent-workflow'" />
         <CapabilityAtlasEmbed v-else-if="article.modelComponent==='capability-atlas'" :locale="locale" compact />
       </ModelDisclosure>
     </div>
