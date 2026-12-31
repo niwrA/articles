@@ -78,10 +78,10 @@ Er zijn zes functies in deze kaart. **Het brein** levert het geleerde vermogen o
 
 Een agent is niet een nieuw soort hersencel in het LLM, maar een geconfigureerde digitale taakuitvoerder die dit geheel gebruikt. In dit artikel beginnen we daarom bij het brein, gaan we vervolgens naar zijn opleiding en vermogen om te leren, en bouwen we daarna het digitale lichaam en de agent op.
 
-- **[1–4 · Brein en zintuigen](#1-het-brein-van-neuronen-naar-geleerd-gedrag)** — Hoe numerieke representaties, transformerlagen en tokenproductie werken.
-- **[5–7 · Opleiding en geheugen](#5-de-opleiding-hoe-een-llm-wordt-getraind)** — Hoe kennis ontstaat, hoe het model redeneert en hoe nieuwe ervaring kan worden vastgehouden.
-- **[8 · Het digitale lichaam](#8-het-digitale-lichaam-zintuigen-geheugen-en-gereedschappen)** — Hoe invoer, geheugen, gereedschappen en bevoegdheden worden gekoppeld.
-- **[9 · Regie, agents en samenwerking](#9-agents-harnesses-en-samenwerking)** — Hoe de harness een taak bestuurt en meerdere agents een team vormen.
+- **[1–4 · Brein en zintuigen](#_1-het-brein-van-neuronen-naar-geleerd-gedrag)** — Hoe numerieke representaties, transformerlagen en tokenproductie werken.
+- **[5–7 · Opleiding en geheugen](#_5-de-opleiding-hoe-een-llm-wordt-getraind)** — Hoe kennis ontstaat, hoe het model redeneert en hoe nieuwe ervaring kan worden vastgehouden.
+- **[8 · Het digitale lichaam](#_8-het-digitale-lichaam-zintuigen-geheugen-en-gereedschappen)** — Hoe invoer, geheugen, gereedschappen en bevoegdheden worden gekoppeld.
+- **[9 · Regie, agents en samenwerking](#_9-agents-harnesses-en-samenwerking)** — Hoe de harness een taak bestuurt en meerdere agents een team vormen.
 
 ## 1. Het brein: van neuronen naar geleerd gedrag
 
@@ -351,7 +351,7 @@ Daarmee ligt een wezenlijk verschil tussen *weten hoe je iets kunt doen* en *het
 
 ### Regie: het lichaam bedienen
 
-De software die het model aanroept, waarnemingen aanbiedt en instrumenten uitvoert, vormt de regie. Een agent maakt van deze functies een taakuitvoerder die meermaals kan waarnemen, beslissen en handelen. Hoe de agent, harness, tools en andere agents zich precies tot elkaar verhouden, behandelen we in [het volgende hoofdstuk](#9-agents-harnesses-en-samenwerking).
+De software die het model aanroept, waarnemingen aanbiedt en instrumenten uitvoert, vormt de regie. Een agent maakt van deze functies een taakuitvoerder die meermaals kan waarnemen, beslissen en handelen. Hoe de agent, harness, tools en andere agents zich precies tot elkaar verhouden, behandelen we in [het volgende hoofdstuk](#_9-agents-harnesses-en-samenwerking).
 
 ### Verantwoordelijkheden: intelligentie is niet hetzelfde als bevoegdheid
 
@@ -497,7 +497,7 @@ Preprints Een looped-transformerbenadering gebruikt een compacte numerieke werkr
 
 Modeldocumentatie OpenAI beschrijft in de system cards dat GPT-6.2 en GPT-6.3 via reinforcement learning zijn getraind om redeneerstrategieën te verfijnen; de API van GPT-6.3 Astra (11 december 2026) biedt verschillende niveaus van redeneerinspanning. De documentatie beschrijft daarmee training en gedrag, maar onthult niet de volledige interne netwerkarchitectuur, het aantal lagen of de exacte gewichtsstructuur. [28,25,29]
 
-Naast de nieuwere modelarchitecturen ontwikkelen ook de omgevingen zich. In december 2026 werd in voorlopig onderzoek aangetoond dat de keuze voor een harness bij hetzelfde model het gemeten veiligheidsgedrag kan veranderen. De ontwikkeling van het complete AI-systeem verdient daarom een eigen plaats naast de ontwikkeling van het neurale netwerk. Zie ook [sectie 9](#9-agents-harnesses-en-samenwerking) en [sectie 7](#7-geheugen-en-leren-wat-verandert-er-na-de-opleiding) over agents en blijvend leren. [49]
+Naast de nieuwere modelarchitecturen ontwikkelen ook de omgevingen zich. In december 2026 werd in voorlopig onderzoek aangetoond dat de keuze voor een harness bij hetzelfde model het gemeten veiligheidsgedrag kan veranderen. De ontwikkeling van het complete AI-systeem verdient daarom een eigen plaats naast de ontwikkeling van het neurale netwerk. Zie ook [sectie 9](#_9-agents-harnesses-en-samenwerking) en [sectie 7](#_7-geheugen-en-leren-wat-verandert-er-na-de-opleiding) over agents en blijvend leren. [49]
 
 **Wat verandert er fundamenteel?** De vooruitgang komt niet uitsluitend van grotere modellen of meer data. We zien eveneens betere routering, langere of anders georganiseerde context, vernieuwde trainingsdoelen, meer computationele inspanning per probleem en een groeiend vermogen om interne mechanismen te onderzoeken. Geen van deze factoren vormt op zichzelf een garantie voor betrouwbaarheid.
 
@@ -573,52 +573,52 @@ Het referentieartikel maakt onderscheid tussen de hechter gevestigde technische 
 
 De bronnen ondersteunen de technische achtergrond en de actuele bevindingen. Dit is een gerichte literatuurselectie; de publicatiedatum, bewijssoort en toepassingsgrenzen staan bij de recente claims.
 
-1. Vaswani et al. (2017). [Attention Is All You Need.](https://arxiv.org/abs/1706.03762)NeurIPS — oorspronkelijke transformerarchitectuur, attention en feed-forward netwerken.
-2. Kudo & Richardson (2018). [SentencePiece.](https://aclanthology.org/D18-2012/)EMNLP — subword-tokenisatie.
-3. Su et al. (2021). [RoFormer: Enhanced Transformer with Rotary Position Embedding.](https://arxiv.org/abs/2104.09864)Positionele informatie in attention.
-4. Fedus, Zoph & Shazeer (2021/2022). [Switch Transformers.](https://arxiv.org/abs/2101.03961)JMLR — geleerde, sparse expert-routing.
-5. Dao et al. (2022). [FlashAttention.](https://arxiv.org/abs/2205.14135)NeurIPS — geheugen-efficiënte exacte attention.
-6. Ainslie et al. (2023). [GQA: Training Generalized Multi-Query Transformer Models.](https://arxiv.org/abs/2305.13245)EMNLP — minder key/value-heads bij inference.
-7. Bengio et al. (2003). [A Neural Probabilistic Language Model.](https://www.jmlr.org/papers/v3/bengio03a.html)JMLR — neurale taalmodellen en gedistribueerde representaties.
-8. Hoffmann et al. (2022). [Training Compute-Optimal Large Language Models.](https://arxiv.org/abs/2203.15556)NeurIPS — verhouding tussen modelomvang, data en rekencapaciteit.
-9. Ouyang et al. (2022). [Aligning language models to follow instructions.](https://openai.com/index/instruction-following/)InstructGPT — instructietraining en RLHF.
-10. Rafailov et al. (2023). [Direct Preference Optimization.](https://arxiv.org/abs/2305.18290)NeurIPS — directe optimalisatie van voorkeuren.
-11. DeepSeek-AI (2025). [DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning.](https://www.nature.com/articles/s41586-025-09422-z)Nature — redeneertraining door beloning van verifieerbare uitkomsten.
-12. Li et al. (2023). [Emergent World Representations.](https://arxiv.org/abs/2210.13382)ICLR — interne Othello-bordrepresentatie en causale interventie.
-13. Wei et al. (2022). [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.](https://arxiv.org/abs/2201.11903)NeurIPS — redeneerprompts.
-14. Grau García et al. (8 oktober 2026). [From Chain-of-Thought to Loops.](https://arxiv.org/abs/2610.11472)Preprint — iteratieve latente redeneerruimte.
-15. Duggal et al. (16 november 2026). [Latent Lattice Language Models.](https://arxiv.org/abs/2611.21608)Preprint — aanvullende toestanden die tussen tokens persisteren.
-16. Liu et al. (2023). [Visual Instruction Tuning.](https://arxiv.org/abs/2304.08485)NeurIPS — koppeling van visuele encoder en LLM.
-17. Lewis et al. (2020). [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.](https://arxiv.org/abs/2005.11401)NeurIPS — externe kennis ophalen als aanvullende context.
-18. OpenAI (2025). [Why language models hallucinate.](https://openai.com/index/why-language-models-hallucinate/)Onderzoek naar beloningsprikkels, gokken en onzekerheid.
-19. Anthropic (2025). [Tracing the thoughts of a large language model.](https://www.anthropic.com/research/tracing-thoughts-language-model)Mechanistic interpretability — plannen van rijmwoorden en intern rekenen.
-20. Radford et al. (2018). [Improving language understanding with unsupervised learning.](https://openai.com/index/language-unsupervised/)GPT — generatieve pretraining en taakgerichte fine-tuning.
-21. Brown et al. (2020). [Language Models are Few-Shot Learners.](https://arxiv.org/abs/2005.14165)NeurIPS — GPT-3 en leren uit voorbeelden in de prompt.
-22. Gurnee et al. (6 juli 2026). [Verbalizable Representations Form a Global Workspace in Language Models.](https://transformer-circuits.pub/2026/workspace/index.html)Anthropic — J-space, interne tussenresultaten en causale interventies; met name figuren 15, 24 en 89.
-23. Harrasse et al. (20 juli 2026). [Reasoning Fine-Tuning Induces Persistent Latent Policy States.](https://arxiv.org/abs/2607.18532)Preprint — reorganisatie van interne dynamiek door redeneertraining.
-24. Mistral (6 oktober 2026). [Introducing Mistral Large 4.](https://mistral.ai/news/mistral-large-4/)Technische mededeling van de modelontwikkelaar — circa 1T parameters, 52B actief.
-25. OpenAI (11 december 2026). [GPT-6.3 Astra System Card.](https://deploymentsafety.openai.com/gpt-6-3-astra)Modelontwikkelaar — reinforcement learning en redeneergedrag.
-26. Mistral (3 november 2026). [Mistral Large 4 — Technical Report.](https://www.alphaxiv.org/am/abs/2611.mistral-large-4)Technisch rapport — architectuurafwegingen en evaluaties.
-27. Qiu et al. (15 oktober 2026). [Does Latent Chain-of-Thought Actually Reason?.](https://arxiv.org/abs/2610.21182)Preprint — causale toetsen van latente tussenstappen.
-28. OpenAI (17 november 2026). [GPT-6.2 System Card.](https://deploymentsafety.openai.com/gpt-6-2-astra-sol)Modelontwikkelaar — redeneertraining en evaluaties.
-29. OpenAI (december 2026). [GPT-6.3 Astra Model.](https://developers.openai.com/api/docs/models/gpt-6.3-astra)API-documentatie — instelbare redeneerinspanning; geen openbaar architectuurschema.
-30. Olsson et al. (2022). [In-context Learning and Induction Heads.](https://arxiv.org/abs/2209.11895)Mechanistisch onderzoek naar samenwerking tussen attention heads; sterk causaal bewijs in kleine attention-only transformers, correlatief bewijs in grotere modellen.
-31. Geva et al. (2021). [Transformer Feed-Forward Layers Are Key-Value Memories.](https://aclanthology.org/2021.emnlp-main.446/)EMNLP — analyse van learned patroon-associaties en feed-forward bijdragen aan tokenvoorkeuren.
-32. Schick et al. (2023). [Toolformer: Language Models Can Teach Themselves to Use Tools.](https://arxiv.org/abs/2302.04761)NeurIPS — geleerde selectie van externe functies, argumenten en verwerking van toolresultaten.
-33. Yao et al. (2022/2023). [ReAct: Synergizing Reasoning and Acting in Language Models.](https://arxiv.org/abs/2210.03629)ICLR — afwisseling van modelredenering, acties en observaties.
-34. NIST (2023). [Artificial Intelligence Risk Management Framework (AI RMF 1.0).](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)Governance, risicomanagement, toezicht en het vastleggen van rollen en verantwoordelijkheden.
-35. Hardt & Sun (2024). [Test-Time Training on Nearest Neighbors for Large Language Models.](https://arxiv.org/abs/2305.18466)ICLR — aanpassing tijdens inference via fine-tuning op opgehaalde voorbeelden.
-36. Sun et al. (2024). [Learning to (Learn at Test Time): RNNs with Expressive Hidden States.](https://arxiv.org/abs/2407.04620)Onderzoek — verborgen toestanden met een zelflerende update-regel.
-37. Behrouz, Zhong & Mirrokni (2024/2025). [Titans: Learning to Memorize at Test Time.](https://arxiv.org/abs/2501.00663)Onderzoeksarchitectuur — neurale geheugenmodule die test-time context leert vastleggen.
-38. Farhat, Desmond & Kyrillidis (2 oktober 2026). [Decoupling Memory from Context: Structured Memory for Token-Efficient Test-Time Continual Learning.](https://arxiv.org/abs/2610.02687)Preprint — extern grafiekgeheugen voor het hergebruiken van strategieën.
-39. Mirtaheri et al. (15 november 2026). [Where Should LLM Agents Adapt at Test Time? In Context, in Weights, or Both.](https://arxiv.org/abs/2611.19700)Preprint — vergelijking van contextadaptatie en gewichtsupdates bij agents.
-40. Choo et al. (18 december 2026). [Profile, Adapt, Lock: Row-Sparse Fine-Tuning for Continual and Test-Time Adaptation.](https://arxiv.org/abs/2612.30389)Preprint — gerichte fine-tuning van geselecteerde feed-forward rijen.
-41. Zhao et al. (26 oktober 2026). [Beyond Update Counts: A Control Map for Evaluating Test-Time Model Updates.](https://arxiv.org/abs/2610.36109)Preprint — onderscheid tussen acquisitie, retentie, generalisatie en behoud van ander gedrag.
-42. OpenAI Agents SDK. [Agents.](https://openai.github.io/openai-agents-python/agents/)Actuele technische documentatie — agentconfiguratie, model, tools en runner.
-43. OpenAI Agents SDK. [Agent orchestration.](https://openai.github.io/openai-agents-python/multi_agent/)Technische documentatie — manager/specialist, handoffs, agentgestuurde en codegestuurde regie.
-44. Anthropic (26 november 2025). [Effective harnesses for long-running agents.](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)Engineeringvoorbeeld — contextbeheer, checkpoints en documentatie tussen uitvoeringssessies.
-45. Lopopolo (OpenAI, 11 februari 2026). [Harness engineering: leveraging Codex in an agent-first world.](https://openai.com/index/harness-engineering/)Engineeringvoorbeeld — omgeving, beschikbare capabilities, regels en feedbacklussen.
-46. Anthropic (13 juni 2025). [How we built our multi-agent research system.](https://www.anthropic.com/research/multi-agent-research-system)Engineeringvoorbeeld — orchestrator-workerarchitectuur en parallel onderzoek.
-47. Kim et al. (2025/2026). [Towards a Science of Scaling Agent Systems.](https://arxiv.org/abs/2512.08296)Onderzoek — 180 configuraties, taakstructuur en coördinatiekosten.
-48. Destefanis & Aste (17 augustus 2026). [When Agents Coordinate: Measuring Coordination in Multi-Agent AI Coding.](https://arxiv.org/abs/2608.16801)Preprint — communicatiekosten, gedeelde bestanden en teamstructuur.
-49. Menon et al. (6 december 2026). [More Than Just a Model: Evaluating the Effect of Agent Harnesses on Safety.](https://arxiv.org/abs/2612.09954)Preprint — model-harnesscombinatie beïnvloedt gemeten veiligheid.
+1. Vaswani et al. (2017). [Attention Is All You Need.](https://arxiv.org/abs/1706.03762) NeurIPS — oorspronkelijke transformerarchitectuur, attention en feed-forward netwerken.
+2. Kudo & Richardson (2018). [SentencePiece.](https://aclanthology.org/D18-2012/) EMNLP — subword-tokenisatie.
+3. Su et al. (2021). [RoFormer: Enhanced Transformer with Rotary Position Embedding.](https://arxiv.org/abs/2104.09864) Positionele informatie in attention.
+4. Fedus, Zoph & Shazeer (2021/2022). [Switch Transformers.](https://arxiv.org/abs/2101.03961) JMLR — geleerde, sparse expert-routing.
+5. Dao et al. (2022). [FlashAttention.](https://arxiv.org/abs/2205.14135) NeurIPS — geheugen-efficiënte exacte attention.
+6. Ainslie et al. (2023). [GQA: Training Generalized Multi-Query Transformer Models.](https://arxiv.org/abs/2305.13245) EMNLP — minder key/value-heads bij inference.
+7. Bengio et al. (2003). [A Neural Probabilistic Language Model.](https://www.jmlr.org/papers/v3/bengio03a.html) JMLR — neurale taalmodellen en gedistribueerde representaties.
+8. Hoffmann et al. (2022). [Training Compute-Optimal Large Language Models.](https://arxiv.org/abs/2203.15556) NeurIPS — verhouding tussen modelomvang, data en rekencapaciteit.
+9. Ouyang et al. (2022). [Aligning language models to follow instructions.](https://openai.com/index/instruction-following/) InstructGPT — instructietraining en RLHF.
+10. Rafailov et al. (2023). [Direct Preference Optimization.](https://arxiv.org/abs/2305.18290) NeurIPS — directe optimalisatie van voorkeuren.
+11. DeepSeek-AI (2025). [DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning.](https://www.nature.com/articles/s41586-025-09422-z) Nature — redeneertraining door beloning van verifieerbare uitkomsten.
+12. Li et al. (2023). [Emergent World Representations.](https://arxiv.org/abs/2210.13382) ICLR — interne Othello-bordrepresentatie en causale interventie.
+13. Wei et al. (2022). [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.](https://arxiv.org/abs/2201.11903) NeurIPS — redeneerprompts.
+14. Grau García et al. (8 oktober 2026). [From Chain-of-Thought to Loops.](https://arxiv.org/abs/2610.11472) Preprint — iteratieve latente redeneerruimte.
+15. Duggal et al. (16 november 2026). [Latent Lattice Language Models.](https://arxiv.org/abs/2611.21608) Preprint — aanvullende toestanden die tussen tokens persisteren.
+16. Liu et al. (2023). [Visual Instruction Tuning.](https://arxiv.org/abs/2304.08485) NeurIPS — koppeling van visuele encoder en LLM.
+17. Lewis et al. (2020). [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.](https://arxiv.org/abs/2005.11401) NeurIPS — externe kennis ophalen als aanvullende context.
+18. OpenAI (2025). [Why language models hallucinate.](https://openai.com/index/why-language-models-hallucinate/) Onderzoek naar beloningsprikkels, gokken en onzekerheid.
+19. Anthropic (2025). [Tracing the thoughts of a large language model.](https://www.anthropic.com/research/tracing-thoughts-language-model) Mechanistic interpretability — plannen van rijmwoorden en intern rekenen.
+20. Radford et al. (2018). [Improving language understanding with unsupervised learning.](https://openai.com/index/language-unsupervised/) GPT — generatieve pretraining en taakgerichte fine-tuning.
+21. Brown et al. (2020). [Language Models are Few-Shot Learners.](https://arxiv.org/abs/2005.14165) NeurIPS — GPT-3 en leren uit voorbeelden in de prompt.
+22. Gurnee et al. (6 juli 2026). [Verbalizable Representations Form a Global Workspace in Language Models.](https://transformer-circuits.pub/2026/workspace/index.html) Anthropic — J-space, interne tussenresultaten en causale interventies; met name figuren 15, 24 en 89.
+23. Harrasse et al. (20 juli 2026). [Reasoning Fine-Tuning Induces Persistent Latent Policy States.](https://arxiv.org/abs/2607.18532) Preprint — reorganisatie van interne dynamiek door redeneertraining.
+24. Mistral (6 oktober 2026). [Introducing Mistral Large 4.](https://mistral.ai/news/mistral-large-4/) Technische mededeling van de modelontwikkelaar — circa 1T parameters, 52B actief.
+25. OpenAI (11 december 2026). [GPT-6.3 Astra System Card.](https://deploymentsafety.openai.com/gpt-6-3-astra) Modelontwikkelaar — reinforcement learning en redeneergedrag.
+26. Mistral (3 november 2026). [Mistral Large 4 — Technical Report.](https://www.alphaxiv.org/am/abs/2611.mistral-large-4) Technisch rapport — architectuurafwegingen en evaluaties.
+27. Qiu et al. (15 oktober 2026). [Does Latent Chain-of-Thought Actually Reason?.](https://arxiv.org/abs/2610.21182) Preprint — causale toetsen van latente tussenstappen.
+28. OpenAI (17 november 2026). [GPT-6.2 System Card.](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) Modelontwikkelaar — redeneertraining en evaluaties.
+29. OpenAI (december 2026). [GPT-6.3 Astra Model.](https://developers.openai.com/api/docs/models/gpt-6.3-astra) API-documentatie — instelbare redeneerinspanning; geen openbaar architectuurschema.
+30. Olsson et al. (2022). [In-context Learning and Induction Heads.](https://arxiv.org/abs/2209.11895) Mechanistisch onderzoek naar samenwerking tussen attention heads; sterk causaal bewijs in kleine attention-only transformers, correlatief bewijs in grotere modellen.
+31. Geva et al. (2021). [Transformer Feed-Forward Layers Are Key-Value Memories.](https://aclanthology.org/2021.emnlp-main.446/) EMNLP — analyse van learned patroon-associaties en feed-forward bijdragen aan tokenvoorkeuren.
+32. Schick et al. (2023). [Toolformer: Language Models Can Teach Themselves to Use Tools.](https://arxiv.org/abs/2302.04761) NeurIPS — geleerde selectie van externe functies, argumenten en verwerking van toolresultaten.
+33. Yao et al. (2022/2023). [ReAct: Synergizing Reasoning and Acting in Language Models.](https://arxiv.org/abs/2210.03629) ICLR — afwisseling van modelredenering, acties en observaties.
+34. NIST (2023). [Artificial Intelligence Risk Management Framework (AI RMF 1.0).](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf) Governance, risicomanagement, toezicht en het vastleggen van rollen en verantwoordelijkheden.
+35. Hardt & Sun (2024). [Test-Time Training on Nearest Neighbors for Large Language Models.](https://arxiv.org/abs/2305.18466) ICLR — aanpassing tijdens inference via fine-tuning op opgehaalde voorbeelden.
+36. Sun et al. (2024). [Learning to (Learn at Test Time): RNNs with Expressive Hidden States.](https://arxiv.org/abs/2407.04620) Onderzoek — verborgen toestanden met een zelflerende update-regel.
+37. Behrouz, Zhong & Mirrokni (2024/2025). [Titans: Learning to Memorize at Test Time.](https://arxiv.org/abs/2501.00663) Onderzoeksarchitectuur — neurale geheugenmodule die test-time context leert vastleggen.
+38. Farhat, Desmond & Kyrillidis (2 oktober 2026). [Decoupling Memory from Context: Structured Memory for Token-Efficient Test-Time Continual Learning.](https://arxiv.org/abs/2610.02687) Preprint — extern grafiekgeheugen voor het hergebruiken van strategieën.
+39. Mirtaheri et al. (15 november 2026). [Where Should LLM Agents Adapt at Test Time? In Context, in Weights, or Both.](https://arxiv.org/abs/2611.19700) Preprint — vergelijking van contextadaptatie en gewichtsupdates bij agents.
+40. Choo et al. (18 december 2026). [Profile, Adapt, Lock: Row-Sparse Fine-Tuning for Continual and Test-Time Adaptation.](https://arxiv.org/abs/2612.30389) Preprint — gerichte fine-tuning van geselecteerde feed-forward rijen.
+41. Zhao et al. (26 oktober 2026). [Beyond Update Counts: A Control Map for Evaluating Test-Time Model Updates.](https://arxiv.org/abs/2610.36109) Preprint — onderscheid tussen acquisitie, retentie, generalisatie en behoud van ander gedrag.
+42. OpenAI Agents SDK. [Agents.](https://openai.github.io/openai-agents-python/agents/) Actuele technische documentatie — agentconfiguratie, model, tools en runner.
+43. OpenAI Agents SDK. [Agent orchestration.](https://openai.github.io/openai-agents-python/multi_agent/) Technische documentatie — manager/specialist, handoffs, agentgestuurde en codegestuurde regie.
+44. Anthropic (26 november 2025). [Effective harnesses for long-running agents.](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) Engineeringvoorbeeld — contextbeheer, checkpoints en documentatie tussen uitvoeringssessies.
+45. Lopopolo (OpenAI, 11 februari 2026). [Harness engineering: leveraging Codex in an agent-first world.](https://openai.com/index/harness-engineering/) Engineeringvoorbeeld — omgeving, beschikbare capabilities, regels en feedbacklussen.
+46. Anthropic (13 juni 2025). [How we built our multi-agent research system.](https://www.anthropic.com/research/multi-agent-research-system) Engineeringvoorbeeld — orchestrator-workerarchitectuur en parallel onderzoek.
+47. Kim et al. (2025/2026). [Towards a Science of Scaling Agent Systems.](https://arxiv.org/abs/2512.08296) Onderzoek — 180 configuraties, taakstructuur en coördinatiekosten.
+48. Destefanis & Aste (17 augustus 2026). [When Agents Coordinate: Measuring Coordination in Multi-Agent AI Coding.](https://arxiv.org/abs/2608.16801) Preprint — communicatiekosten, gedeelde bestanden en teamstructuur.
+49. Menon et al. (6 december 2026). [More Than Just a Model: Evaluating the Effect of Agent Harnesses on Safety.](https://arxiv.org/abs/2612.09954) Preprint — model-harnesscombinatie beïnvloedt gemeten veiligheid.
