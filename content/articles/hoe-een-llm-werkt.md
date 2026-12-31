@@ -19,7 +19,7 @@ articleRelations:
   - type: complements
     article: theory-of-consciousness
 featuredImage: /images/artikelen/llm/digital-brain.webp
-featuredImageAlt: Conceptuele illustratie van een gelaagd neuraal rekenmodel verbonden met digitale invoer, geheugen en gereedschappen.
+featuredImageAlt: Glazen LLM en harness met verbindingen voor invoer en geheugen, gevolgd door validatie, autorisatie, executor en externe gereedschappen met terugkoppeling.
 featuredImageFocalPoint: 50% 50%
 summary: "Stel je een buitengewoon goed opgeleid brein voor. Het kan een vraag begrijpen, verbanden leggen, redeneren en een antwoord formuleren. Toch kan het niet uit zichzelf zien wat er om hem heen gebeurt, iets vasthouden of een handeling uitvoeren. Dat is een nuttige manier om te begrijpen wat een los taalmodel is. De digitale assistent die wij gebruiken ontstaat pas wanneer we dat brein digitale zintuigen, extern geheugen, gereedschappen en regie geven."
 summaryVisual: llm-system-map
