@@ -82,9 +82,12 @@ for (const { directory, locale } of roots) {
 
     // References inside versioned LLM illustration fragments are real in-page links.
     // Validate only fragments actually used in this article, not the entire visual collection.
-    const visualIds = [...citationArea.matchAll(/::LlmVisual\{visual="([^"]+)"\}/g)].map((match) => match[1])
+    const visualIds = [...citationArea.matchAll(/::LlmVisual\{visual="([^"]+)"(?:\s+locale="(nl|en)")?\}/g)].map((match) => {
+      if ((match[2] || 'nl') !== locale) report(errors, file, `LLM illustration '${match[1]}' uses the wrong language`)
+      return match[1]
+    })
     if (visualIds.length) {
-      const visuals = JSON.parse(fs.readFileSync('assets/llm/visuals.json', 'utf8'))
+      const visuals = JSON.parse(fs.readFileSync(locale === 'en' ? 'assets/llm/visuals-en.json' : 'assets/llm/visuals.json', 'utf8'))
       for (const id of visualIds) {
         const fragment = visuals[id]
         if (typeof fragment !== 'string') {

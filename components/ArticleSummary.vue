@@ -16,7 +16,7 @@ const openFull = () => {
       <p class="summary-label">{{nl?'IN HET KORT':'AT A GLANCE'}}</p>
       <h2>{{nl?'De kern':'The core idea'}}</h2>
       <p class="summary-text">{{article.summary}}</p>
-      <LlmVisual v-if="article.summaryVisual==='llm-system-map'" visual="visual-01" class="summary-illustration" />
+      <LlmVisual v-if="article.summaryVisual==='llm-system-map'" visual="visual-01" :locale="locale" class="summary-illustration" />
       <div v-if="article.summarySections?.length" class="summary-sections">
         <section v-for="section in article.summarySections" :key="section.heading" class="summary-section">
           <h3>{{section.heading}}</h3>
@@ -30,7 +30,7 @@ const openFull = () => {
     </section>
 
     <div v-if="article.modelComponent" class="summary-model prose wrap">
-      <ModelDisclosure :open="true" :locale="locale" :title="article.modelComponent==='llm-agent-workflow' ? 'Van vraag naar resultaat: wie doet wat?' : nl?'Interactief model':'Interactive model'" :description="article.modelComponent==='llm-agent-workflow' ? 'Kies een opdracht en volg de taak stap voor stap, ook wanneer een tool of toestemming ontbreekt.' : nl?'Open om aannames en uitkomsten te onderzoeken.':'Open to explore assumptions and outcomes.'">
+      <ModelDisclosure :open="true" :locale="locale" :title="article.modelComponent==='llm-agent-workflow' ? (nl?'Van vraag naar resultaat: wie doet wat?':'From question to result: who does what?') : nl?'Interactief model':'Interactive model'" :description="article.modelComponent==='llm-agent-workflow' ? (nl?'Kies een opdracht en volg de taak stap voor stap, ook wanneer een tool of toestemming ontbreekt.':'Choose an assignment and follow the task step by step, including when a tool or permission is missing.') : nl?'Open om aannames en uitkomsten te onderzoeken.':'Open to explore assumptions and outcomes.'">
         <HousingPolicyExplorer v-if="article.modelComponent==='housing-policy'" />
         <ProperTimeExplorer v-else-if="article.modelComponent==='proper-time'" :locale="locale" />
         <ConsciousnessHypothesisExplorer v-else-if="article.modelComponent==='consciousness'" :locale="locale" />
@@ -54,7 +54,7 @@ const openFull = () => {
         <EnergyTransitionPaths v-else-if="article.modelComponent==='energy-system'" :locale="locale" />
         <AdaptiveCognitionLab v-else-if="article.modelComponent==='adaptive-cognition'" :locale="locale" />
         <AgentAuthorizationLab v-else-if="article.modelComponent==='agent-authorization'" :locale="locale" />
-        <LlmAgentWorkflowExplorer v-else-if="article.modelComponent==='llm-agent-workflow'" />
+        <LlmAgentWorkflowExplorer v-else-if="article.modelComponent==='llm-agent-workflow'" :locale="locale" />
         <CapabilityAtlasEmbed v-else-if="article.modelComponent==='capability-atlas'" :locale="locale" compact />
       </ModelDisclosure>
     </div>
