@@ -39,6 +39,7 @@ summarySections:
     paragraphs:
       - "Een kaal model kan bijvoorbeeld bedenken dat een afspraak in je agenda moet worden gezet, maar kan die afspraak niet zelf vastleggen. Daarvoor is een gereedschap nodig, zoals een agenda-integratie. Op dezelfde manier kunnen zoekmachines, rekenprogramma's, databases en andere software het model in staat stellen informatie op te halen, nauwkeurig te rekenen of iets in de echte wereld te veranderen."
       - "Het model kan aangeven welke functie het wil gebruiken en met welke gegevens. De uitvoeringssoftware moet vervolgens controleren of dat mag, de functie aanroepen en het resultaat teruggeven aan het model. Zo wordt de uitkomst van een handeling weer een nieuwe waarneming. Het kunnen bedenken van een actie is iets anders dan de bevoegdheid om die actie daadwerkelijk uit te voeren."
+      - "AI hoeft niet zelf aan de knoppen te zitten. Je kunt AI ook vragen om gewone software te schrijven die volgens vooraf vastgelegde regels werkt. Denk aan een programma dat een betaling tegenhoudt als de vereiste goedkeuring ontbreekt. Mensen en andere AI's kunnen de regels, de code en de tests controleren voordat het programma in gebruik wordt genomen. Vervolgens voert het programma die regels uit zonder dat een taalmodel opnieuw hoeft te bepalen wat er mag gebeuren. Vooral bij kritische systemen kan dit risico’s aanzienlijk beperken: je kunt beter onderzoeken wat het programma doet en waarom, al moet je nog steeds nagaan of de regels en de software kloppen. Dat biedt ook een aanknopingspunt voor wetgeving: kijk vooral naar welke kritische beslissingen een AI-systeem zelfstandig mag nemen en welke controleerbare waarborgen daarbij nodig zijn."
   - heading: "7. De regie: hoe er een agent ontstaat"
     paragraphs:
       - "De software rondom het brein die het geheugen, de zintuigen en gereedschappen samenbrengt en de stappen tijdens een taak organiseert, wordt vaak een harness genoemd. Samen met het model maakt die omgeving het mogelijk om een doel na te streven: informatie verzamelen, een beslissing nemen, iets uitvoeren en controleren wat er gebeurd is. Zo'n geconfigureerde taakuitvoerder noemen we een AI-agent."
@@ -51,6 +52,7 @@ keyPoints:
   - "Het LLM is het getrainde rekenmodel: het brein. Het verwerkt informatie en kan redeneren, maar heeft op zichzelf geen zelfstandig handelend lichaam."
   - "De digitale assistent ontstaat door het brein te verbinden met zintuigen, geheugen, gereedschappen en uitvoeringssoftware."
   - "Bij een agent worden die onderdelen georganiseerd rond een doel. Bij een team werken meerdere agenten samen; bevoegdheden, controles en verantwoordelijkheid blijven nodig."
+  - "AI kan helpen om controleerbare software te ontwerpen en te bouwen, zonder tijdens de uitvoering zelf kritische beslissingen te hoeven nemen."
 modelComponent: llm-agent-workflow
 modelLimitations:
   - "Dit zijn schematische voorbeelden van taakuitvoering: geen echte toolaanroepen of registratie van de interne berekeningen van een model."
@@ -68,6 +70,9 @@ plainLanguage:
   - heading: Een digitaal lichaam maakt een assistent
     paragraphs:
     - Een toepassing kan het model toegang geven tot afbeeldingen, bestanden, een kalender of andere hulpmiddelen. Regels en uitvoeringssoftware bepalen wat het mag doen en hoe resultaten worden gecontroleerd.
+  - heading: AI kan software bouwen zonder zelf aan de knoppen te zitten
+    paragraphs:
+    - "AI kan helpen een programma te schrijven dat altijd dezelfde vastgelegde regels toepast. Mensen en andere AI's kunnen de code en de tests beoordelen voordat het programma zelf aan de slag gaat. Bij belangrijke beslissingen kan dat verstandiger zijn dan een taalmodel telkens opnieuw te laten bedenken wat er moet gebeuren."
   - heading: Van een assistent naar een team
     paragraphs:
     - 'Agents kunnen taken plannen, verdelen en overdragen. Meer agents zijn niet vanzelf beter: extra coördinatie kost tijd, en goede informatie, taakverdeling en controle blijven nodig.'
@@ -403,6 +408,16 @@ De software die het model aanroept, waarnemingen aanbiedt en instrumenten uitvoe
 Het model kan geleerd hebben om instructies te volgen, risico's te signaleren, veiligheidspatronen toe te passen en fouten te herkennen. Dat is belangrijk, maar het is geen betrouwbare vervanging voor systeemcontroles. De applicatie kan toegang beperken met authenticatie en autorisatie, acties toetsen aan expliciete regels, resultaten onafhankelijk verifiëren, logs bijhouden en bij belangrijke beslissingen menselijke goedkeuring vereisen. Het ontwerp hoort onderscheid te maken tussen wat een model kan voorstellen, wat het systeem technisch kan uitvoeren en wat voor deze taak werkelijk is toegestaan.
 
 Een model kan dus een operationele taak toegewezen krijgen, maar het draagt niet uit zichzelf het maatschappelijke of organisatorische mandaat van een mens. Mensen en organisaties moeten doel, toezicht, beslissingsbevoegdheid en escalatie vastleggen. Dit sluit aan bij risicomanagementkaders zoals het AI Risk Management Framework van NIST, waarin governance en expliciete rollen centraal staan. [34]
+
+### AI laten ontwerpen zonder het zelf aan de knoppen te zetten
+
+Er is nog een andere manier om de intelligentie van een taalmodel te benutten. In plaats van het model iedere keer opnieuw een beslissing te laten nemen, kunnen we het inzetten om de software te ontwerpen en te bouwen die deze taak uitvoert. Die software kunnen we zo opzetten dat zij deterministisch is: bij dezelfde invoer, dezelfde relevante toestand en dezelfde programmaversie volgt dezelfde uitkomst. Mensen kunnen vooraf vastleggen wat de software moet doen, en AI kan helpen om de regels uit te werken, code te schrijven en tests te ontwikkelen.
+
+Denk aan een systeem dat pas een betaling mag uitvoeren als de vereiste goedkeuringen aanwezig zijn. Een taalmodel kan helpen het controlemechanisme te ontwerpen en te programmeren. Mensen en eventueel andere AI-agents kunnen de specificatie, de code, de testgevallen en afwijkende situaties beoordelen. Na goedkeuring kan het gewone programma tijdens de uitvoering controleren of aan de vastgelegde voorwaarden is voldaan. Er is geen taalmodel nodig dat op dat moment naar eigen inzicht beslist of een uitzondering gerechtvaardigd is. Onvoorziene of onduidelijke situaties kunnen aan een bevoegde persoon worden voorgelegd.
+
+Dat onderscheid tussen de ontwikkelfase en de uitvoering is vooral wezenlijk bij kritische systemen. Zonder een LLM in het kritische beslispad hoef je daar niet afhankelijk te zijn van wisselende antwoorden of moeilijk te doorgronden neurale berekeningen. De expliciete regels, programmaversies, tests en geregistreerde beslissingen maken controle en audit mogelijk. Deterministische software is niet automatisch correct of veilig: fouten in de regels, implementatie, gegevens of toegangsbeveiliging blijven mogelijk, en ook AI die code controleert kan fouten missen. Het voordeel is dat het gedrag veel beter vooraf te toetsen en achteraf te reconstrueren is, mits de software daarvoor is ontworpen. De intelligentie van AI kan dus bijdragen aan een betrouwbaar systeem zonder dat diezelfde AI tijdens de uitvoering de beslissingsbevoegdheid krijgt.
+
+Dit biedt ook een aangrijpingspunt voor wetgeving. Een relevante vraag is niet alleen óf AI ergens is gebruikt, maar vooral welke beslissingsbevoegdheid een AI-systeem tijdens de uitvoering heeft. Naarmate beslissingen ingrijpender zijn en gevolgen moeilijker ongedaan te maken, is er meer reden om aantoonbare controleerbaarheid, onafhankelijke toetsing en duidelijke verantwoordelijkheid te eisen. Waar expliciete regels volstaan, kan het verstandig zijn het nemen van kritische beslissingen aan controleerbare software over te laten. Niet elke complexe beslissing laat zich echter in vaste regels vangen. Het doel van zulke eisen zou moeten zijn dat de risico's beheersbaar zijn en verantwoordelijkheden duidelijk, niet dat één technische oplossing voor alle situaties wordt voorgeschreven. 
 
 **De waarde van deze metafoor:** meer kennis in het brein is niet hetzelfde als betere zintuigen, sterker gereedschap of meer bevoegdheid. Betere tools maken een model niet vanzelf betrouwbaarder, en meer autonomie maakt een systeem niet vanzelf verantwoordelijk. De kwaliteit van AI hangt af van zowel het model als de architectuur, de besturing en de menselijke keuzes eromheen.
 
