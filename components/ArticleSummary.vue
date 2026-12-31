@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{
-  article: { summary?: string; keyPoints?: string[]; modelComponent?: string; modelLimitations?: string[]; translationKey: string }
+  article: { summary?: string; summaryVisual?: string; summarySections?: { heading: string; paragraphs: string[] }[]; keyPoints?: string[]; modelComponent?: string; modelLimitations?: string[]; translationKey: string }
   locale: 'nl'|'en'
 }>()
 const emit = defineEmits<{ full: [] }>()
@@ -16,6 +16,13 @@ const openFull = () => {
       <p class="summary-label">{{nl?'IN HET KORT':'AT A GLANCE'}}</p>
       <h2>{{nl?'De kern':'The core idea'}}</h2>
       <p class="summary-text">{{article.summary}}</p>
+      <LlmVisual v-if="article.summaryVisual==='llm-system-map'" visual="visual-01" class="summary-illustration" />
+      <div v-if="article.summarySections?.length" class="summary-sections">
+        <section v-for="section in article.summarySections" :key="section.heading" class="summary-section">
+          <h3>{{section.heading}}</h3>
+          <p v-for="paragraph in section.paragraphs" :key="paragraph">{{paragraph}}</p>
+        </section>
+      </div>
       <div v-if="article.keyPoints?.length" class="key-points">
         <h3>{{nl?'Belangrijkste inzichten':'Key insights'}}</h3>
         <ol><li v-for="point in article.keyPoints" :key="point">{{point}}</li></ol>
@@ -23,7 +30,7 @@ const openFull = () => {
     </section>
 
     <div v-if="article.modelComponent" class="summary-model prose wrap">
-      <ModelDisclosure :open="true" :locale="locale" :title="nl?'Interactief model':'Interactive model'" :description="nl?'Open om aannames en uitkomsten te onderzoeken.':'Open to explore assumptions and outcomes.'">
+      <ModelDisclosure :open="true" :locale="locale" :title="article.modelComponent==='llm-agent-workflow' ? 'Van vraag naar resultaat: wie doet wat?' : nl?'Interactief model':'Interactive model'" :description="article.modelComponent==='llm-agent-workflow' ? 'Kies een opdracht en volg de taak stap voor stap, ook wanneer een tool of toestemming ontbreekt.' : nl?'Open om aannames en uitkomsten te onderzoeken.':'Open to explore assumptions and outcomes.'">
         <HousingPolicyExplorer v-if="article.modelComponent==='housing-policy'" />
         <ProperTimeExplorer v-else-if="article.modelComponent==='proper-time'" :locale="locale" />
         <ConsciousnessHypothesisExplorer v-else-if="article.modelComponent==='consciousness'" :locale="locale" />
@@ -47,6 +54,7 @@ const openFull = () => {
         <EnergyTransitionPaths v-else-if="article.modelComponent==='energy-system'" :locale="locale" />
         <AdaptiveCognitionLab v-else-if="article.modelComponent==='adaptive-cognition'" :locale="locale" />
         <AgentAuthorizationLab v-else-if="article.modelComponent==='agent-authorization'" :locale="locale" />
+        <LlmAgentWorkflowExplorer v-else-if="article.modelComponent==='llm-agent-workflow'" />
         <CapabilityAtlasEmbed v-else-if="article.modelComponent==='capability-atlas'" :locale="locale" compact />
       </ModelDisclosure>
     </div>
@@ -65,5 +73,5 @@ const openFull = () => {
   </div>
 </template>
 <style scoped>
-.summary-view{padding:64px 0 110px}.summary-copy{max-width:780px}.summary-label{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:var(--accent)}.summary-copy h2{font-size:clamp(2rem,4vw,3.3rem);margin:.25rem 0 1rem}.summary-text{font-family:'Newsreader',serif;font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.55}.key-points{margin-top:2.2rem;border-top:1px solid var(--line);padding-top:1.5rem}.key-points h3,.limits h3{font-size:1.3rem}.key-points ol{padding-left:1.35rem}.key-points li{padding:.45rem 0}.summary-model{max-width:780px;padding:0}.summary-editor{width:min(780px,calc(100% - 48px));margin-inline:auto}.limits{max-width:780px;margin-top:3rem;background:#ecefea;padding:1.5rem 1.7rem}.limits ul{margin-bottom:0;padding-left:1.2rem}.limits li{margin:.5rem 0}.continue{max-width:780px;margin-top:3rem;border-top:1px solid var(--line);padding-top:1.5rem}.continue button{border:0;background:transparent;color:var(--accent);padding:0;font:inherit;font-weight:700;cursor:pointer}@media(max-width:750px){.summary-view{padding-top:34px}.summary-editor{width:calc(100% - 32px)}.limits{width:calc(100% - 32px)}}
+.summary-view{padding:64px 0 110px}.summary-copy{max-width:780px}.summary-label{font-size:.72rem;letter-spacing:.13em;font-weight:800;color:var(--accent)}.summary-copy h2{font-size:clamp(2rem,4vw,3.3rem);margin:.25rem 0 1rem}.summary-text{font-family:'Newsreader',serif;font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.55}.summary-illustration{margin:2.2rem 0 2.8rem}.summary-sections{margin-top:2.8rem}.summary-section{margin:2.35rem 0}.summary-section h3{margin:0 0 .85rem;font-size:clamp(1.25rem,2.1vw,1.5rem);line-height:1.35}.summary-section p{font-size:1.04rem;line-height:1.75;margin:0 0 1.05rem}.summary-section p:last-child{margin-bottom:0}.key-points{margin-top:2.2rem;border-top:1px solid var(--line);padding-top:1.5rem}.key-points h3,.limits h3{font-size:1.3rem}.key-points ol{padding-left:1.35rem}.key-points li{padding:.45rem 0}.summary-model{max-width:780px;padding:0}.summary-editor{width:min(780px,calc(100% - 48px));margin-inline:auto}.limits{max-width:780px;margin-top:3rem;background:#ecefea;padding:1.5rem 1.7rem}.limits ul{margin-bottom:0;padding-left:1.2rem}.limits li{margin:.5rem 0}.continue{max-width:780px;margin-top:3rem;border-top:1px solid var(--line);padding-top:1.5rem}.continue button{border:0;background:transparent;color:var(--accent);padding:0;font:inherit;font-weight:700;cursor:pointer}@media(max-width:750px){.summary-view{padding-top:34px}.summary-editor{width:calc(100% - 32px)}.limits{width:calc(100% - 32px)}}
 </style>

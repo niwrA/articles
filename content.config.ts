@@ -17,6 +17,11 @@ const articleSchema = z.object({
   featuredImageMobileFocalPoint: z.string().optional(),
   originalUrl: z.string().url().optional(),
   summary: z.string().optional(),
+  summaryVisual: z.enum(['llm-system-map']).optional(),
+  summarySections: z.array(z.object({
+    heading: z.string(),
+    paragraphs: z.array(z.string())
+  })).optional(),
   keyPoints: z.array(z.string()).optional(),
   outlineNotes: z.array(z.object({
     heading: z.string(),
@@ -30,7 +35,7 @@ const articleSchema = z.object({
     sections: z.array(z.object({ heading: z.string(), paragraphs: z.array(z.string()) })),
     takeaway: z.string()
   }).optional(),
-  modelComponent: z.enum(['housing-policy', 'proper-time', 'consciousness', 'self-organization', 'tango-movement', 'coffee-cups', 'car-needs', 'sport-dividend', 'pathogen-response', 'risk-responsibility', 'payment-system', 'risk-accountability', 'migration-labour-system', 'ai-investment-system', 'knowledge-layer', 'ai-energy', 'adaptive-cognition', 'agent-authorization', 'capability-atlas', 'bandoneon', 'energy-system', 'migraine', 'fermi']).optional(),
+  modelComponent: z.enum(['housing-policy', 'proper-time', 'consciousness', 'self-organization', 'tango-movement', 'coffee-cups', 'car-needs', 'sport-dividend', 'pathogen-response', 'risk-responsibility', 'payment-system', 'risk-accountability', 'migration-labour-system', 'ai-investment-system', 'knowledge-layer', 'ai-energy', 'adaptive-cognition', 'agent-authorization', 'capability-atlas', 'bandoneon', 'energy-system', 'migraine', 'fermi', 'llm-agent-workflow']).optional(),
   modelLimitations: z.array(z.string()).optional(),
   aiReviewModel: z.string().optional(),
   aiReviewDate: z.string().optional(),

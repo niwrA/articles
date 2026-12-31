@@ -80,6 +80,21 @@ for (const { directory, locale } of roots) {
       expandCitation(match[1]).forEach((number) => citations.add(number))
     }
 
+    // References inside versioned LLM illustration fragments are real in-page links.
+    // Validate only fragments actually used in this article, not the entire visual collection.
+    const visualIds = [...citationArea.matchAll(/::LlmVisual\{visual="([^"]+)"\}/g)].map((match) => match[1])
+    if (visualIds.length) {
+      const visuals = JSON.parse(fs.readFileSync('assets/llm/visuals.json', 'utf8'))
+      for (const id of visualIds) {
+        const fragment = visuals[id]
+        if (typeof fragment !== 'string') {
+          report(errors, file, `LLM-illustratie '${id}' ontbreekt`)
+          continue
+        }
+        for (const match of fragment.matchAll(/href="#ref-(\d+)"/g)) citations.add(Number(match[1]))
+      }
+    }
+
     if (headingIndex < 0) {
       if (citations.size) report(errors, file, 'genummerde tekstverwijzingen bestaan zonder canonieke referentielijst')
       continue
@@ -111,3 +126,4 @@ if (errors.length) {
   process.exit(1)
 }
 console.log(`Contentcontrole geslaagd voor ${articles.filter((entry) => entry.data.draft !== true).length} gepubliceerde artikelen${warnings.length ? ` met ${warnings.length} waarschuwing(en)` : ''}.`)
+
