@@ -577,3 +577,54 @@
 .llm-visual details summary{cursor:pointer;font-weight:650;}
 .llm-visual .interactive input[type=range] {display:block;width:100%;margin:12px 0 6px;min-height:28px;accent-color:#176c68;cursor:pointer;}
 .llm-visual .interactive input[type=range]:focus-visible{outline:2px solid #176c68;outline-offset:3px;}
+
+/* Functional architecture: the proposal and execution paths are deliberately distinct. */
+.llm-visual .arch-map{padding:14px}
+.llm-visual .arch-map,.llm-visual .arch-dual{min-width:0}
+.llm-visual .arch-card{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:12px 13px;border:1px solid #d5ded8;border-radius:8px;line-height:1.43;color:#283d3a;background:#edf1ee;font-size:12px;overflow-wrap:anywhere}
+.llm-visual .arch-card b {font-size:14px;line-height:1.28;color:inherit}
+.llm-visual .arch-card span{display:block;color:inherit}
+.llm-visual .arch-card em{font-size:11px;font-style:normal;font-weight:650;margin-top:3px;padding-top:5px;border-top:1px solid #c7aba5}
+.llm-visual .arch-card.sensory{background:#e8eff7;border-color:#c5d6e5;color:#315d83}
+.llm-visual .arch-card.memory{background:#edf1ee;border-color:#d5ded8;color:#36584b}
+.llm-visual .arch-card.orchestration{background:#eee8f5;border-color:#d7cce3;color:#634a8a}
+.llm-visual .arch-card.brain{background:#dceee6;border-color:#a8cdbc;color:#195e46}
+.llm-visual .arch-card.inference{background:#e7edf5;border-color:#c4d2e3;color:#3b5b7c}
+.llm-visual .arch-card.routing{background:#edf0f3;border-color:#ccd6dd;color:#385364}
+.llm-visual .arch-card.permission{background:#faf0ec;border-color:#dec2b8;color:#884d3b}
+.llm-visual .arch-card.executor{background:#f6ead7;border-color:#e4d4b8;color:#805517}
+.llm-visual .arch-card.hands{background:#f6ead7;border-color:#dac49b;color:#785019;text-align:center;border-style:dashed}
+.llm-visual .arch-card.audit{background:#e8f0ed;border-color:#c1d5cb;color:#275f53}
+.llm-visual .arch-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.llm-visual .arch-arrow{display:flex;align-items:center;justify-content:center;gap:7px;min-height:26px;margin:3px 0;color:#55756e;font-size:20px;line-height:1.15;text-align:center}
+.llm-visual .arch-arrow span{font-size:11px;font-weight:600;line-height:1.3;color:#48665f}
+.llm-visual .arch-pair{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:stretch;gap:7px}
+.llm-visual .arch-exchange{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;color:#48665f}
+.llm-visual .arch-exchange span{font-size:10px;font-weight:650;line-height:1.15}
+.llm-visual .arch-exchange strong{font-size:28px;line-height:1;font-weight:500;color:#634a8a}
+.llm-visual .arch-decision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:9px}
+.llm-visual .arch-decision>div{background:white;border:1px dashed #c3d2c9;border-radius:7px;padding:8px 10px;font-size:11px;line-height:1.4;color:#405c51}
+.llm-visual .arch-decision>div.route-action{background:#f5f0f9;border:1px solid #d7cce3;color:#634a8a}
+.llm-visual .arch-decision b,.llm-visual .arch-decision span{display:block}
+.llm-visual .arch-decision b{font-size:12px;line-height:1.3;margin-bottom:3px}
+.llm-visual .arch-chain{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1.12fr) 16px minmax(0,1fr);gap:5px;align-items:stretch}
+.llm-visual .arch-chain .arch-card{padding:10px 9px}
+.llm-visual .arch-chain-arrow{align-self:center;text-align:center;color:#78928e;font-size:20px;line-height:1}
+.llm-visual .arch-feedback{border:1px dashed #9ab6a9;background:#f1f7f3;color:#2d6558;border-radius:7px;padding:9px 11px;text-align:center;margin:10px 0;font-size:12px;line-height:1.4}
+.llm-visual .arch-feedback b,.llm-visual .arch-feedback span{display:block}
+.llm-visual .arch-feedback b{font-size:13px;margin-bottom:3px}
+.llm-visual .arch-dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.llm-visual .arch-lane{border:1px solid #d7e0dc;border-radius:9px;padding:10px;background:#f8faf8;display:flex;flex-direction:column;min-width:0}
+.llm-visual .arch-lane-heading{font-size:13px;font-weight:700;color:#284f47;text-transform:none;text-align:center;line-height:1.3;padding:4px 0 2px}
+.llm-visual .arch-lane-note{margin-top:auto;padding:10px 1px 2px;font-size:11px;font-weight:650;line-height:1.4;color:#48665f}
+@media(max-width:620px){
+  .llm-visual .arch-map{padding:10px}
+  .llm-visual .arch-pair{grid-template-columns:1fr;gap:3px}
+  .llm-visual .arch-exchange{flex-direction:row;gap:9px}
+  .llm-visual .arch-exchange strong{transform:rotate(90deg);font-size:24px}
+  .llm-visual .arch-chain,.llm-visual .arch-dual{grid-template-columns:1fr}
+  .llm-visual .arch-chain-arrow{transform:rotate(90deg);height:18px}
+  .llm-visual .arch-card{padding:10px 11px}
+  .llm-visual .arch-lane{padding:9px}
+}
+@media(max-width:340px){.llm-visual .arch-sources,.llm-visual .arch-decision{grid-template-columns:1fr}}
