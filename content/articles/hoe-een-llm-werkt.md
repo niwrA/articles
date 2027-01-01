@@ -70,24 +70,32 @@ modelLimitations:
   - "De precieze stappen, rechten en taakverdeling verschillen per applicatie. Een aanvullende specialist of controle is niet altijd nodig of beschikbaar."
 plainLanguage:
   title: Van taalmodel naar digitale assistent
-  intro: Een taalmodel kun je vergelijken met een goed opgeleid brein. Het kan veel met informatie die het krijgt, maar een los model heeft niet vanzelf toegang tot de wereld.
+  intro: "Stel je een buitengewoon goed opgeleid brein voor, maar zonder ogen, oren of handen. Het kan een vraag begrijpen, verbanden leggen en een oplossing bedenken, maar kan niet zelf waarnemen wat er in de wereld gebeurt of daar iets veranderen. Dat is een nuttige manier om een taalmodel te begrijpen. Pas wanneer we het een digitaal lichaam geven en een taak toewijzen, ontstaat een assistent."
   sections:
-  - heading: Een brein leert rekenen met taal
+  - heading: De opleiding van het brein
     paragraphs:
-    - De computer zet tekst om in getallen. Tijdens de opleiding leert het model verbanden en bewerkingen waarmee het nieuwe invoer kan verwerken en stap voor stap tekst kan maken.
-  - heading: Een antwoord maken is iets anders dan bijleren
+    - "Een taalmodel heeft tijdens zijn opleiding met enorme hoeveelheden tekst leren werken. De computer zet tekst om in getallen. Door steeds te oefenen met het voorspellen van het volgende stukje tekst leert het model taal, verbanden en manieren om informatie te combineren. Net als iemand die na zijn opleiding aan het werk gaat, kan het die geleerde vaardigheden toepassen op vragen en problemen die het nog nooit eerder heeft gezien."
+  - heading: Ogen en oren om de wereld waar te nemen
     paragraphs:
-    - Een getraind model kan een nieuw probleem aanpakken zonder zijn opleiding te wijzigen. Het kan informatie gebruiken die in het gesprek staat of via extern geheugen wordt opgehaald. Blijvend nieuwe kennis in de gewichten opslaan is een afzonderlijk leerprobleem.
-  - heading: Een digitaal lichaam maakt een assistent
+    - "Een mens gebruikt ogen en oren om nieuwe informatie te krijgen. Een digitale assistent heeft andere zintuigen: je getypte vraag, beelden, geluid, documenten of gegevens uit een gekoppeld informatiesysteem. Als je vraagt naar het nieuws van vandaag, moet de assistent bijvoorbeeld een zoekmachine gebruiken, de gevonden pagina’s laten lezen en de relevante informatie vergelijken. Het taalmodel weet niet vanuit zijn opleiding alleen wat er vandaag is gebeurd."
+  - heading: Een werkgeheugen en een notitieboek
     paragraphs:
-    - Een toepassing kan het model toegang geven tot afbeeldingen, bestanden, een kalender of andere hulpmiddelen. Regels en uitvoeringssoftware bepalen wat het mag doen en hoe resultaten worden gecontroleerd.
+    - "Een mens kan informatie even in gedachten houden en iets opschrijven om het later terug te vinden. Zo kan een AI-assistent de informatie in het huidige gesprek gebruiken als een soort tijdelijk werkgeheugen. De toepassing kan daarnaast bijvoorbeeld jouw voorkeuren en eerdere afspraken in een digitaal notitieboek bewaren, zodat die informatie bij een toekomstige vraag weer aan het brein kan worden aangeboden. Dat is iets anders dan het brein zelf opnieuw opleiden."
+  - heading: Handen, gereedschappen en regie
+    paragraphs:
+    - "Een arts, timmerman of kantoormedewerker kan met zijn kennis pas echt iets bereiken als hij toegang heeft tot de juiste instrumenten. Ook een digitale assistent heeft gereedschap nodig: bijvoorbeeld een kalender om een afspraak te maken, een rekenprogramma om cijfers exact te berekenen of documentsoftware om een PDF-bestand te maken. Het taalmodel kan bedenken welk gereedschap nodig is, maar het is de gekoppelde software die de handeling werkelijk uitvoert."
+    - "De software die het geheel organiseert, noemen we de harness. Die geeft de opdracht en de benodigde informatie aan het brein, regelt de toegang tot de gereedschappen en controleert wat er na uitvoering terugkomt. Vergelijk het met de verbinding tussen een brein en de rest van het lichaam, aangevuld met de afspraken en procedures van een werkplek. Zo kan een AI-assistent in meerdere stappen aan een taak werken."
+  - heading: Een digitale medewerker met een baan en bevoegdheden
+    paragraphs:
+    - "Net zoals mensen verschillende beroepen kunnen uitoefenen, kan hetzelfde taalmodel bijvoorbeeld de rol krijgen van onderzoeker, programmeur of secretariaatsmedewerker. Een AI-agent is zo’n digitale taakuitvoerder: een brein met een opdracht, instructies, gereedschappen en grenzen. Een onderzoeker heeft vooral toegang nodig tot bronnen en documenten, een programmeur tot code en tests, en een secretariaatsmedewerker tot de agenda en eventueel e-mail."
+    - "Wie een afspraak voor je mag voorstellen, mag die niet vanzelf inplannen, en zeker niet zomaar een betaling uitvoeren. De organisatie bepaalt welke verantwoordelijkheden bij de functie horen, welke rechten nodig zijn en voor welke handelingen een mens akkoord moet geven. De software moet die grenzen daadwerkelijk bewaken. Weten hoe je iets kunt doen, betekent niet dat je het ook mag doen."
   - heading: AI kan software bouwen zonder zelf aan de knoppen te zitten
     paragraphs:
-    - "AI kan helpen een programma te schrijven dat altijd dezelfde vastgelegde regels toepast. Mensen en andere AI's kunnen de code en de tests beoordelen voordat het programma zelf aan de slag gaat. Bij belangrijke beslissingen kan dat verstandiger zijn dan een taalmodel telkens opnieuw te laten bedenken wat er moet gebeuren."
-  - heading: Van een assistent naar een team
+    - "AI kan helpen een programma te schrijven dat altijd dezelfde vastgelegde regels toepast. Denk aan een systeem dat een betaling alleen uitvoert als de benodigde goedkeuring aanwezig is. Mensen en andere AI-systemen kunnen de regels, code en tests controleren voordat het programma in gebruik wordt genomen. Vervolgens hoeft het taalmodel niet iedere keer opnieuw te beslissen wat er moet gebeuren. Bij kritische systemen kan dit de uitvoering beter controleerbaar maken, al moet ook de gewone software zorgvuldig worden getest."
+  - heading: Van één medewerker naar een team
     paragraphs:
-    - 'Agents kunnen taken plannen, verdelen en overdragen. Meer agents zijn niet vanzelf beter: extra coördinatie kost tijd, en goede informatie, taakverdeling en controle blijven nodig.'
-  takeaway: Wie wil begrijpen wat AI kan en niet kan, moet het getrainde model, het proces tijdens gebruik en de software eromheen uit elkaar houden.
+    - "Zoals op een werkplek verschillende mensen samenwerken, kunnen meerdere agents elk een eigen taak krijgen. De een zoekt bronnen, een ander beoordeelt de feiten, een derde schrijft het verslag. Ze kunnen informatie en resultaten aan elkaar doorgeven. Meer agents zijn niet vanzelf beter: goede taakverdeling, betrouwbare informatie, duidelijke bevoegdheden en controle blijven nodig. De mens of organisatie blijft verantwoordelijk voor het doel en de grenzen."
+  takeaway: "Een taalmodel is het getrainde brein; een AI-agent ontstaat pas als we het brein zintuigen, geheugen, gereedschap, regie en een taak met duidelijke bevoegdheden geven."
 draft: false
 outlineNotes:
 - heading: 'De kapstok: een brein zonder eigen lichaam'
