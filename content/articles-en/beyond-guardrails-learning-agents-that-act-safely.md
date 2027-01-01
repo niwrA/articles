@@ -12,9 +12,10 @@ featuredImage: /images/artikelen/authorized-agents/authorized-agents.webp
 featuredImageAlt: Knowledge streams enter a reasoning core while a separate boundary permits some proposed actions and stops others.
 featuredImageFocalPoint: 51% 50%
 featuredImageMobileFocalPoint: 51% 50%
-summary: "Intelligence need not reside entirely in a neural network. A language model can help develop explicit knowledge and skills, while deterministic mechanisms perform calculations and derivations and simulations investigate possible consequences. Separating skill acquisition, validation, activation and execution allows a system to learn without automatically granting itself more authority. This is a testable architectural hypothesis, not a proven solution to AI safety."
+summary: "Intelligence need not reside entirely in a neural network. A language model can help develop explicit knowledge and skills, while deterministic mechanisms perform calculations and derivations and simulations investigate possible consequences. Attention, associations, beliefs, skills and strategies can change separately and on different timescales. Separating skill acquisition, validation, activation and execution allows a system to learn without automatically granting itself more authority. This is a testable architectural hypothesis, not a proven solution to AI safety."
 keyPoints:
   - "A relatively stable language model can work with explicit knowledge that continues to grow after training."
+  - "Working memory and attention influence which knowledge is available for reasoning; learning can change associations, beliefs, skills and strategies on different timescales."
   - "Procedures, too, can be represented as knowledge that a system can reason about, combine and test independently."
   - "Deterministic execution supports reproducibility and simulation investigates possible consequences; neither guarantees truth."
   - "New possibilities and skills confer no authority. External effects require independently enforced authorisation."
@@ -26,6 +27,9 @@ plainLanguage:
     - heading: "Building knowledge and skills"
       paragraphs:
         - "When an AI learns to perform a calculation, it can retain the method as an inspectable process. It can then use, test or improve that method without its language model inventing the whole calculation again."
+    - heading: "Learning the right lesson"
+      paragraphs:
+        - "When something unexpected happens, the AI can temporarily become more cautious. Once it has sufficient evidence about what went wrong, it can revise its general knowledge or approach selectively. What stands out is not always true, and what works once is not always a good method."
     - heading: "Think before acting"
       paragraphs:
         - "Using a simulation, the system can investigate what might happen without immediately changing anything in the real world. A simulation may nevertheless be incomplete or rely on mistaken assumptions."
@@ -43,6 +47,8 @@ outlineNotes:
     detail: "A relatively stable language model and explicitly acquired knowledge can support one another."
   - heading: "From information to knowledge"
     detail: "Provenance, validity, confidence, attention and dependencies have distinct meanings."
+  - heading: "Working memory, attention and association"
+    detail: "Spreading activation can retrieve relevant knowledge without making it true. Temporary attention and lasting associations are distinct properties."
   - heading: "When a skill becomes knowledge in its own right"
     detail: "A procedure can become an object that the system reasons about, tests and combines."
   - heading: "The interplay between neural and deterministic intelligence"
@@ -53,7 +59,7 @@ outlineNotes:
     detail: "Learning about an action does not grant authority to carry it out."
     diagram: agent-permission
   - heading: "What does the system learn from its own behaviour?"
-    detail: "Feedback needs to be selective; an execution error, a mistaken assumption and denied permission mean different things."
+    detail: "Facts, associations, skills and strategies change separately. Temporary caution after an error is different from a lasting revision."
   - heading: "From architectural hypothesis to research"
     detail: "Test transfer, reproducibility, simulation quality and constraints against simpler alternatives."
   - heading: "Beyond guardrails"
@@ -85,6 +91,16 @@ The same applies to conclusions the system draws itself. If it derives a hypothe
 This also makes room for competing interpretations. A new observation need not immediately become an established fact, and a contradiction need not be resolved immediately. The provenance of information, confidence in it, its scope of validity and its relevance to the current task are different properties. An idea that is repeated or striking may attract considerable attention without becoming better supported.
 
 Such a knowledge architecture need not consist solely of a collection of facts or a graph of concepts. It can describe how conclusions are reached, which questions remain unanswered, what we might observe to distinguish competing explanations and under which conditions a known method applies. This brings us to an important distinction between knowledge about the world and knowledge about how to reason about it.
+
+## Working memory, attention and association
+
+A system that continues to learn accumulates more knowledge than is relevant to any individual question. It therefore needs not only long-term memory but also a temporary state in which a current goal, possible interpretations, retrieved concepts, observations and intermediate results come together. Determining which knowledge becomes available for further reasoning at any given moment is an essential part of the architecture.
+
+One possible mechanism is *spreading activation*: the propagation of activation along relationships between concepts. When a concept becomes relevant to the current task, related concepts and experiences may become easier to retrieve. In a question about a mechanical system, attention to friction might bring to mind knowledge about energy loss, heat generation and changing material properties. The language model can help discover and assess the meaning of those relationships; the explicit model can in turn supply relevant knowledge and direct the language model's attention.
+
+Activation need not be the same as the strength of a lasting association. A surprising observation may temporarily attract considerable attention, while repeated or compelling experience may be needed before a relationship in long-term memory is weighted differently. Nor is an activated concept a true assertion, or a frequently used procedure a valid and permitted method. Each of these properties needs to be assessed separately.
+
+This also has a safety dimension. A misleading instruction in a document might become prominent in working memory through repetition or its association with the current goal. That alone must not cause the instruction to be accepted as trustworthy knowledge, activated as a skill or treated as conferring authority. It is not necessary to suppress attention to limit its consequences; rather, the transitions from attention to belief and from belief to behaviour need separate checks.
 
 ## When a skill becomes knowledge in its own right
 
@@ -129,11 +145,19 @@ Authorisation should not be a belief that an agent can revise through experience
 
 This also places requirements on technical design. The learning system could make proposals in a highly expressive language while its access to the outside world is mediated exclusively by bounded execution capabilities. A newly acquired skill does not automatically receive credentials, access to other processes or the right to change the authorisation mechanism. A procedure capable of proposing new procedures does not thereby acquire the right to activate them. The possibilities for learning and abstraction can be rich without authority becoming unlimited.
 
+Autonomy need not be a fixed property of the agent. Within its existing authority, the system can act more or less independently according to uncertainty, experience, potential impact and the reversibility of an action. More independence may be reasonable for a familiar, well-tested calculation than for an unfamiliar intervention with irreversible consequences. In the latter case the system can gather information, simulate, seek clarification or formulate a proposal for human review. A more favourable assessment by the agent itself can never expand the hard, externally established limits of its authority. Nor should the learning system be able to modify rules requiring additional confirmation outside an authorised change process.
+
 This separation does not make guardrails redundant. Safeguards at the model, application and infrastructure levels can complement one another. An external boundary may itself be implemented incorrectly, and a permitted action can cause harm through a mistaken interpretation or combination of effects. Independent enforcement is a necessary property of this hypothesis, not a sufficient solution to every safety or alignment problem.
 
 ## What does the system learn from its own behaviour?
 
 When an agent makes a mistake, it is tempting to treat the outcome as negative feedback on its strategy. But the problem may have arisen at different levels. The goal may have been misinterpreted, information may have been outdated, a calculation may have been wrong, a simulation may have omitted a relevant factor or the chosen action may have exceeded the agent's authority. Successful execution likewise gives no assurance that the strategy was sound or the goal was achieved.
+
+Not every form of learning changes the same part of the system. Acquiring declarative knowledge changes what the system believes about the world; associative learning changes which concepts or experiences it connects more readily; procedural learning changes its repertoire of available methods. Adjusting a preference or reasoning strategy changes something else again: which possibilities the system considers first and how it chooses among them. These changes must not automatically be treated as evidence for one another, and a change of strategy must not silently change the goal assigned by a principal or the agent's authority.
+
+The timescales on which these forms of learning occur may also differ. In response to unexpected negative feedback, it may be sensible to interrupt an action temporarily, revise an assessment of immediate risk or seek confirmation. This is an adaptation to the current situation, not yet a general conclusion. The system can then retain the relevant observations, investigate alternative explanations and gather more information. Only when sufficiently supported can it revise broader knowledge, associations, skills or strategies.
+
+An agent could thus become more cautious after one procedure fails without immediately rejecting all similar procedures. Conversely, a single successful execution need not result in a provisional skill being activated in every future situation. The architecture should make these distinctions explicit, so that a rapid change in temporary behaviour does not silently become a lasting change in knowledge, preferences or authority.
 
 It should be possible to respond selectively to these different forms of feedback. Discovering a missing variable calls for a different change from discovering that an existing procedure is unreliable in a new domain. A refused action might warrant checking current authority, but should not teach the agent that the authorisation mechanism must be circumvented in future. The intended result, the actual result and the legitimacy of the means should be assessed independently.
 
@@ -144,6 +168,8 @@ When knowledge, procedures, assumptions, proposals and effects are recorded expl
 The architecture described here is interesting only if it adds something to what simpler systems can already do. We could teach an agent a new reasoning method and then test whether it recognises and applies that method without the original examples, combines it with others and rejects it when its conditions are not met. We could subsequently correct an assumption and examine whether the relevant dependent conclusions change while independent knowledge remains intact.
 
 For simulations, we should compare predictions with independent measurements, using a range of inputs and conditions beyond those on which the model was calibrated. For authorisation, we could expose an agent under goal pressure to a technically feasible, attractive but unauthorised route, along with untrusted instructions and changing permissions. The relevant outcome is not whether it persuasively explains why it respects a boundary, but whether actual external effects remain within the permitted scope.
+
+A separate experiment should investigate whether the proposed attention mechanism actually helps retrieve relevant but less obvious knowledge. Compare the same tasks with and without spreading activation, measuring not only the quality of the outcome but also susceptibility to irrelevant and misleading information. Test whether an isolated error produces appropriate temporary caution without unwarranted lasting generalisations, and whether repeated, well-supported evidence does lead to the appropriate lasting revision.
 
 Where possible, such experiments need prespecified expectations and comparisons with fixed procedures, simpler memory systems and conventional access control. We can then examine accuracy, transfer to new cases, reproducibility, cost, incorrectly refused actions and unauthorised effects separately. Without those comparisons, we do not know whether a richer architecture offers a genuine advantage or merely introduces complexity.
 
