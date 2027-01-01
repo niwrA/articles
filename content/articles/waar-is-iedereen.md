@@ -2,6 +2,7 @@
 title: "Waar is iedereen? De Fermiparadox in ruimte en tijd"
 description: "Zelfs als er veel beschavingen ontstaan, moeten we elkaar nog kunnen vinden. Vijf interactieve modellen maken die afstand in ruimte en tijd zichtbaar."
 date: 2026-12-29
+updated: 2027-01-01
 tags: [Astronomie, Natuurkunde, SETI, Ruimtevaart]
 translationKey: fermi-paradox
 featuredImage: /images/artikelen/fermi-paradox/galactic-silence.webp
@@ -13,6 +14,7 @@ keyPoints:
   - Een miljoen beschavingen over tien miljard jaar zegt weinig zonder hun detecteerbare levensduur en ons zoekbereik te kennen.
   - Sneller reizen verkort de tijd aan boord, maar vergroot de energie die je moet opbouwen en de botsingsenergie van stof en gas.
   - Een bemande interstellaire missie moet een samenleving in stand houden. Ook een onbemande kolonisatiegolf vereist zelfvoorzienende productie en blijvend herstelvermogen.
+  - De bewoonbaarheid van een planeet hangt ook af van haar kosmische omgeving; de route ernaartoe moet bovendien fysiek te overleven zijn.
 plainLanguage:
   title: "Waarom we nog niemand hebben gevonden"
   intro: "Misschien is er elders intelligent leven. Er kan alleen zoveel ruimte en tijd tussen ons zitten dat we nooit iets van elkaar merken."
@@ -23,6 +25,9 @@ plainLanguage:
     - heading: "Veel buren in de geschiedenis is iets anders dan veel buren nu"
       paragraphs:
         - "Stel dat er in de hele geschiedenis van de Melkweg een miljoen beschavingen zijn ontstaan. Als ze maar kort herkenbare signalen uitzenden en wij maar een klein deel van de Melkweg kunnen onderzoeken, kunnen we toch niets vinden."
+    - heading: "Niet iedere plek in het heelal is even veilig"
+      paragraphs:
+        - "De aarde wordt beschermd door haar atmosfeer, het magnetisch veld en de invloed van de zon. Onderweg naar een andere ster kan een schip die bescherming verliezen, terwijl botsingen met kleine deeltjes gevaarlijker worden naarmate het sneller vliegt."
     - heading: "Een heel lange reis verandert wat een schip moet kunnen"
       paragraphs:
         - "Een bemand schip zou onderweg voedsel moeten maken, water zuiveren en kapotte onderdelen vervangen. Zelfs zonder mensen aan boord zijn een energiebron, machines en onderhoud nodig."
@@ -42,6 +47,8 @@ outlineNotes:
     detail: "Een enkele snelle oversteek zegt weinig over de vraag of iedere generatie kolonies nieuwe nederzettingen kan stichten."
   - heading: Kunnen we de afstand omzeilen?
     detail: "Tijdsdilatatie helpt de reiziger. Intussen telt de klok op aarde verder en bevat een stofdeeltje in het scheepsstelsel steeds meer botsingsenergie."
+  - heading: Hoe bewoonbaar is de ruimte tussen de sterren?
+    detail: "Een gunstige bestemming biedt nog geen veilige route. Straling, gas en stof veranderen de risico’s onderweg, zeker bij relativistische snelheden."
   - heading: Een ruimteschip als zelfstandige wereld
     detail: "Water terugwinnen is één kringloop. Voedsel, warmteafvoer, reserveonderdelen en kennis moeten tegelijk op orde blijven."
   - heading: Waarom verwachten we eigenlijk dat we sporen zouden vinden?
@@ -109,9 +116,27 @@ Bij actieve zwarte gaten kan energie van accretie en soms van de rotatie van het
 
 Bij 90% van de lichtsnelheid verstrijken aan boord ongeveer 484 jaar over 1.000 lichtjaar tegenover circa 1.111 jaar in het stelsel van vertrek en bestemming. Een deeltje van één milligram dat daar eerst stilstond, heeft in het scheepsstelsel zo’n 116 gigajoule bewegingsenergie. Dat is geen voorspelling van de schade: grootte, vorm, materiaal en afscherming tellen ook mee. Een milligram is groot voor interstellair stof; ook gas en kleinere deeltjes kunnen bij zulke snelheden schade veroorzaken. De bewegingsenergie van het schip zelf is bovendien slechts een deel van het energieverhaal. Aandrijving heeft verliezen, en bij aankomst moet je afremmen.[8]
 
+### Kunnen we de reis verkorten voor de reiziger?
+
+Een theoretische uitweg voor een reis die langer duurt dan een mensenleven is het behouden van de biologische toestand. Als we mensen langdurig zouden kunnen bewaren en later weer gezond tot leven wekken, zou de omgeving intussen verder veranderen terwijl zij nauwelijks verouderen. Cryopreservatie werkt voor bepaalde cellen en weefsels, maar het omkeerbaar cryopreserveren van een volledig mens is niet aangetoond.[15] Bovendien moet het schip, inclusief de bewaarinstallatie, de hele reis blijven functioneren.
+
+De relativiteitstheorie biedt een andere mogelijkheid: bij een constante snelheid van 99,9% van de lichtsnelheid zou de reis over duizend lichtjaar in het stelsel van vertrek en bestemming ongeveer 1.001 jaar kosten, maar aan boord slechts zo’n 44,8 jaar. De theorie voorspelt dat overeenkomstige lokale processen, waaronder biologische veroudering, dezelfde eigentijdsrelatie volgen. Die voorspelling is stevig gefundeerd in de fysica, hoewel levende organismen niet onder zulke extreme reisomstandigheden zijn getest. Een kortere boordtijd kan de behoefte aan voedsel, onderhoud en generatiewisseling aanzienlijk verminderen. Daar staat tegenover dat een formule voor de reistijd nog geen methode is om een schip veilig te versnellen, te beschermen en af te remmen.
+
+Dezelfde snelheid levert een nieuw probleem op. Een waterstofkern die aanvankelijk stilstaat ten opzichte van de omgeving heeft bij 99,9% van de lichtsnelheid in het scheepsstelsel een kinetische energie van ongeveer 20 giga-elektronvolt, in de orde van de energieën die in deeltjesversnellers worden gebruikt. Een relatief groot stofdeeltje van één milligram draagt dan ongeveer 1,92 terajoule. Gas en stof kunnen materiaal beschadigen, terwijl botsingen met het schild secundaire straling kunnen opleveren.[8] Straling uit de omgeving wordt in de vliegrichting bovendien naar hogere frequenties verschoven. Zelfs als een reiziger ingevroren is, of als diens lichaam lokaal volledig volgens de relativiteitstheorie blijft functioneren, moeten alle materialen en systemen onderweg bestand blijven tegen deze interacties.
+
+## Hoe bewoonbaar is de ruimte tussen de sterren?
+
+We zijn gewend te denken aan de bewoonbare zone rond een ster, waar vloeibaar water op een geschikt planeetoppervlak mogelijk kan zijn. Ook op galactische schaal kunnen de omstandigheden voor complex leven sterk verschillen. Een studie uit 2004 kwam op basis van planeetvorming, chemische samenstelling, evolutietijd en supernova’s uit op een betrekkelijk smalle zone van 7 tot 9 kiloparsec rond het Melkwegcentrum, waarbinnen ook onze zon ligt.[16] Andere modellen komen tot andere ruimtelijke verdelingen, bijvoorbeeld met meer potentieel geschikte planeten richting het galactische centrum.[17] De ligging en omvang van een galactische bewoonbare zone zijn dus nog onzeker.
+
+Gammaflitsen en nabije supernova’s kunnen ook de omstandigheden op een planeet ingrijpend veranderen, onder meer door de chemie van de atmosfeer te verstoren. Piran en Jimenez schatten in 2014 dat zulke gammaflitsen op veel plaatsen een aanzienlijke beperking voor de ontwikkeling van aardachtig leven zouden kunnen vormen.[18] Dat is een modeluitkomst met aannames over stralingsgevoeligheid, stervorming en de frequentie van gammaflitsen, geen gemeten percentage bewoonbare sterrenstelsels.
+
+Ons zonnestelsel bevindt zich momenteel in de Lokale Bel, een gebied van relatief ijl en heet interstellair gas van enkele honderden lichtjaren groot. Onderzoek wijst erop dat een reeks supernova’s de bel vanaf ongeveer 14 miljoen jaar geleden heeft gevormd.[19] Deze omgeving is niet vrij van straling en de zon is er niet altijd geweest. Dichter bij huis houden de heliosfeer, het aardmagnetisch veld en de atmosfeer samen veel schadelijke deeltjes tegen.[20] Onderweg naar een andere ster moet een schip zijn eigen bescherming meenemen.
+
+Bij hoge snelheden is de dichtheid van gas en stof langs de volledige route van belang, evenals de energie en richting van invallende straling. Een kortere route kan daardoor fysiek minder aantrekkelijk zijn dan een langere route door een ijlere omgeving. De bewoonbaarheid van een bestemming en de overleefbaarheid van de reis ernaartoe zijn twee afzonderlijke voorwaarden. Dat maakt ook duidelijk waarom de gelijkmatige verdeling van beschavingen in ons eerdere model een vereenvoudiging is: verschillende gebieden kunnen verschillende kansen bieden om leven te laten ontstaan, lang genoeg te laten voortbestaan en andere systemen te bereiken.
+
 ## Een ruimteschip als zelfstandige wereld
 
-Onderweg zijn er geen winkels, werkplaatsen of ziekenhuizen die je kunt bezoeken. Een bemand schip moet voedsel maken, voedingsstoffen terugwinnen, water zuiveren en de atmosfeer op peil houden. Het heeft langdurig energie nodig en moet restwarmte afvoeren. Als de reis langer duurt dan een mensenleven, moeten er nieuwe generaties gezond kunnen opgroeien, leren en samenwerken. Ingevroren mensen bewaren en later weer gezond tot leven wekken is geen aangetoonde uitweg.
+Onderweg zijn er geen winkels, werkplaatsen of ziekenhuizen die je kunt bezoeken. Een bemand schip moet voedsel maken, voedingsstoffen terugwinnen, water zuiveren en de atmosfeer op peil houden. Het heeft langdurig energie nodig en moet restwarmte afvoeren. Als de reis langer duurt dan een mensenleven, moeten er nieuwe generaties gezond kunnen opgroeien, leren en samenwerken.
 
 Daar komt een industriële opgave bij. Robots kunnen helpen met inspectie en reparatie, maar zij hebben zelf onderdelen, besturing en onderhoud nodig. Bij een reis van eeuwen of millennia moet het systeem bestand zijn tegen straling, inslagen en slijtage; ook kennisoverdracht en besluitvorming moeten door verschillende generaties heen blijven werken. NASA demonstreerde in 2023 ongeveer 98% waterterugwinning in het Amerikaanse deel van het ISS. Dat is een knappe prestatie binnen één kringloop, op een station dat nog steeds wordt bevoorraad. MELiSSA onderzoekt hoe verschillende kringlopen in levensondersteuning verder kunnen worden gesloten.[9,10]
 
@@ -154,3 +179,9 @@ Misschien bereiken we ooit andere sterren. Misschien vinden we eerder een spoor 
 12. NASA. [Time Travel: Observing Cosmic History](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/).
 13. NASA. [Double Asteroid Redirection Test](https://science.nasa.gov/mission/dart/).
 14. IPCC (2023). [AR6 Synthesis Report: Climate Change 2023](https://www.ipcc.ch/report/ar6/syr/longer-report/).
+15. Society for Cryobiology. [Position Statement on Cryonics](https://www.societyforcryobiology.org/assets/documents/Position_Statement_Cryonics_Nov_18.pdf).
+16. Lineweaver, C. H., Fenner, Y. & Gibson, B. K. (2004). [The Galactic Habitable Zone and the Age Distribution of Complex Life in the Milky Way](https://doi.org/10.1126/science.1092322). Science.
+17. Gowanlock, M. G., Patton, D. R. & McConnell, S. M. (2011). [A Model of Habitability Within the Milky Way Galaxy](https://doi.org/10.1089/ast.2010.0555). Astrobiology.
+18. Piran, T. & Jimenez, R. (2014). [Possible Role of Gamma Ray Bursts on Life Extinction in the Universe](https://doi.org/10.1103/PhysRevLett.113.231102). Physical Review Letters.
+19. Zucker, C. et al. (2022). [Star formation near the Sun is driven by expansion of the Local Bubble](https://doi.org/10.1038/s41586-021-04286-5). Nature.
+20. NASA. [Uncovering Our Solar System’s Shape](https://www.nasa.gov/solar-system/uncovering-our-solar-systems-shape/).
