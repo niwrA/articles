@@ -2,6 +2,7 @@
 title: "Where Is Everybody? The Fermi Paradox in Space and Time"
 description: "Even if many civilisations arise, they still have to find one another. Explore five interactive models of the distances and times that separate them."
 date: 2026-12-29
+updated: 2027-01-01
 tags: [Astronomy, Physics, SETI, Spaceflight]
 translationKey: fermi-paradox
 featuredImage: /images/artikelen/fermi-paradox/galactic-silence.webp
@@ -13,6 +14,7 @@ keyPoints:
   - A million civilisations over ten billion years tells us little without knowing how long they are detectable and how far we can search.
   - Flying faster reduces the time aboard, but increases the energy a ship must gain and the energy of gas and dust impacts.
   - A crewed interstellar mission must sustain a society. An uncrewed settlement wave still needs independent production and the ability to keep repairing itself.
+  - A planet’s habitability also depends on its cosmic environment; the route to that planet must be physically survivable.
 plainLanguage:
   title: "Why haven’t we found anybody yet?"
   intro: "There might be intelligent life somewhere else. So much space and time may separate us that neither of us ever notices the other."
@@ -23,6 +25,9 @@ plainLanguage:
     - heading: "Many neighbours throughout history can mean few neighbours now"
       paragraphs:
         - "Suppose a million civilisations arose over the history of the Milky Way. If they sent recognisable signals only briefly and we could search only a small part of the galaxy, we might still find nothing."
+    - heading: "Not every place in the universe is equally safe"
+      paragraphs:
+        - "Earth is protected by its atmosphere, magnetic field and the influence of the Sun. A ship heading for another star may lose that protection, while collisions with small particles become more dangerous the faster it travels."
     - heading: "A long journey changes what a ship must do"
       paragraphs:
         - "A crewed ship would need to produce food, purify water and replace broken parts as it went. Even without a crew it would still need a source of power, machinery and repairs."
@@ -42,6 +47,8 @@ outlineNotes:
     detail: "One fast crossing says little about whether each generation of settlements can found the next."
   - heading: Can we get around the distance?
     detail: "Time dilation helps the traveller. Clocks back home still tick, and a grain of dust carries more collision energy in the ship’s frame."
+  - heading: How hospitable is the space between the stars?
+    detail: "A favourable destination does not guarantee a safe route. Radiation, gas and dust change the risks along the way, especially at relativistic speeds."
   - heading: A spacecraft as a world of its own
     detail: "Water recovery is one loop. Food, heat rejection, spare parts and knowledge all have to keep working at the same time."
   - heading: Why would we expect to find signs at all?
@@ -109,9 +116,27 @@ Near active black holes, magnetic fields can draw on the energy of accretion and
 
 At 90% of light speed, 1,000 light-years takes roughly 484 years aboard and 1,111 years in the frame of the origin and destination. A one-milligram particle initially at rest in that frame carries roughly 116 gigajoules of kinetic energy in the ship’s frame. That does not predict the actual damage: particle geometry, material and shielding also matter. One milligram is large for interstellar dust; gas and smaller particles can also cause damage at such speeds. The kinetic energy of the ship itself is only part of the energy budget. Propulsion has losses, and the ship has to brake at its destination.[8]
 
+### Could we shorten the journey for the traveller?
+
+One theoretical way around a journey longer than a human lifetime is to preserve the traveller’s biological state. If people could be stored for long periods and restored to health afterwards, the world around them could continue changing while they aged comparatively little. Cryopreservation works for certain cells and tissues, but reversible cryopreservation of an entire human has not been demonstrated.[15] The ship, including the preservation equipment, would still have to function throughout the journey.
+
+Relativity offers a different possibility: at a constant 99.9% of light speed, covering a thousand light-years would take about 1,001 years in the frame of the origin and destination, but only around 44.8 years aboard. The theory predicts that corresponding local processes, including biological ageing, follow the same proper-time relationship. That prediction has a strong foundation in physics, although living organisms have not been tested under such extreme travel conditions. That difference can change the scale of life support: perhaps no new generation needs to grow up aboard. But even 44.8 years without resupply requires a dependable long-term power supply, reserves or production of food, water and oxygen, heat rejection and repair capabilities. If the time aboard could be reduced further to days or weeks, those biological requirements would become substantially less demanding. The distance, however, remains the same: the ship must still withstand the matter and radiation along its route. A journey-time calculation provides no method for safely accelerating, protecting and braking the ship.
+
+The same speed creates another problem. At 99.9% of light speed, a hydrogen nucleus initially at rest relative to the surrounding medium carries about 20 gigaelectronvolts of kinetic energy in the ship’s frame, comparable to energies used in particle accelerators. A relatively large one-milligram dust particle carries about 1.92 terajoules. Gas and dust can damage materials, and impacts on shielding can generate secondary radiation.[8] Incoming radiation from ahead is also shifted to higher frequencies. Even if the traveller is frozen, or their body locally behaves exactly as relativity predicts, every material and technological system must withstand these interactions along the way.
+
+## How hospitable is the space between the stars?
+
+We are accustomed to thinking about the habitable zone around a star, where liquid water may be possible on a suitable planet’s surface. On a galactic scale, conditions for complex life can also vary enormously. A 2004 study considered planet formation, chemical composition, evolutionary time and supernova hazards, identifying a relatively narrow zone 7 to 9 kiloparsecs from the Galactic centre that includes our Sun.[16] Other models yield different distributions, including more potentially suitable planets towards the inner Galaxy.[17] The location and extent of a galactic habitable zone therefore remain uncertain.
+
+Gamma-ray bursts and nearby supernovae can substantially alter conditions on a planet, including by disrupting atmospheric chemistry. In 2014 Piran and Jimenez estimated that gamma-ray bursts could impose significant constraints on the development of Earth-like life in many regions.[18] That is a model result relying on assumptions about radiation sensitivity, star formation and burst frequency, not a measured proportion of habitable galaxies.
+
+Our Solar System currently lies within the Local Bubble, a cavity several hundred light-years across containing relatively sparse, hot interstellar gas. Research suggests that a series of supernovae formed the bubble beginning around 14 million years ago.[19] This environment is not radiation-free, and the Sun has not always been inside it. Closer to home, the heliosphere, Earth’s magnetic field and the atmosphere together protect us from many harmful particles.[20] A ship travelling to another star must bring its own protection.
+
+At high velocities, the density of gas and dust along the entire route matters, as do the energy and direction of incoming radiation. A shorter route could therefore be physically less attractive than a longer journey through a sparser environment. The habitability of a destination and the survivability of the journey are two separate requirements. This also illustrates why the uniform distribution of civilisations in our earlier model is a simplification: different regions may offer different chances for life to arise, persist and reach other systems.
+
 ## A spacecraft as a world of its own
 
-There are no shops, workshops or hospitals to visit along the way. A crewed ship must produce food, recover nutrients, purify water and maintain its atmosphere. It needs a durable power supply and has to get rid of waste heat. On a journey longer than a human lifetime, new generations must be able to grow up healthy, learn and work together. Freezing people and later restoring them to health is not a demonstrated alternative.
+There are no shops, workshops or hospitals to visit along the way. A crewed ship must produce food, recover nutrients, purify water and maintain its atmosphere. It needs a durable power supply and has to get rid of waste heat. On a journey longer than a human lifetime, new generations must be able to grow up healthy, learn and work together.
 
 Then there is the industry. Robots can help with inspections and repairs, but the robots themselves need parts, controls and maintenance. Over centuries or millennia, the system must withstand radiation, impacts and wear; knowledge and decision-making must survive across generations too. In 2023 NASA demonstrated about 98% water recovery on the US segment of the International Space Station. That is an achievement in one loop on a station that still receives supplies. MELiSSA is investigating how to close more of the loops involved in life support.[9,10]
 
@@ -154,3 +179,9 @@ Perhaps we will reach another star. Perhaps we will find a sign of someone else 
 12. NASA. [Time Travel: Observing Cosmic History](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/).
 13. NASA. [Double Asteroid Redirection Test](https://science.nasa.gov/mission/dart/).
 14. IPCC (2023). [AR6 Synthesis Report: Climate Change 2023](https://www.ipcc.ch/report/ar6/syr/longer-report/).
+15. Society for Cryobiology. [Position Statement on Cryonics](https://www.societyforcryobiology.org/assets/documents/Position_Statement_Cryonics_Nov_18.pdf).
+16. Lineweaver, C. H., Fenner, Y. & Gibson, B. K. (2004). [The Galactic Habitable Zone and the Age Distribution of Complex Life in the Milky Way](https://doi.org/10.1126/science.1092322). Science.
+17. Gowanlock, M. G., Patton, D. R. & McConnell, S. M. (2011). [A Model of Habitability Within the Milky Way Galaxy](https://doi.org/10.1089/ast.2010.0555). Astrobiology.
+18. Piran, T. & Jimenez, R. (2014). [Possible Role of Gamma Ray Bursts on Life Extinction in the Universe](https://doi.org/10.1103/PhysRevLett.113.231102). Physical Review Letters.
+19. Zucker, C. et al. (2022). [Star formation near the Sun is driven by expansion of the Local Bubble](https://doi.org/10.1038/s41586-021-04286-5). Nature.
+20. NASA. [Uncovering Our Solar System’s Shape](https://www.nasa.gov/solar-system/uncovering-our-solar-systems-shape/).
