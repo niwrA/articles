@@ -12,9 +12,10 @@ featuredImage: /images/artikelen/authorized-agents/authorized-agents.webp
 featuredImageAlt: Kennisstromen bereiken een redeneerkern, terwijl een afzonderlijke grens voorgestelde handelingen doorlaat of stopt.
 featuredImageFocalPoint: 51% 50%
 featuredImageMobileFocalPoint: 51% 50%
-summary: "Intelligentie hoeft niet volledig in een neuraal netwerk te zitten. Een taalmodel kan helpen expliciete kennis en vaardigheden te ontwikkelen, terwijl deterministische mechanismen berekeningen en afleidingen uitvoeren en simulaties mogelijke gevolgen onderzoeken. Door het verwerven, toetsen, activeren en uitvoeren van vaardigheden te scheiden, kan een systeem blijven leren zonder zichzelf automatisch meer bevoegdheden te geven. Dit is een onderzoekbare architecturale hypothese, geen bewezen oplossing voor AI-veiligheid."
+summary: "Intelligentie hoeft niet volledig in een neuraal netwerk te zitten. Een taalmodel kan helpen expliciete kennis en vaardigheden te ontwikkelen, terwijl deterministische mechanismen berekeningen en afleidingen uitvoeren en simulaties mogelijke gevolgen onderzoeken. Aandacht, associaties, overtuigingen, vaardigheden en strategieën kunnen daarbij afzonderlijk en op verschillende tijdschalen veranderen. Door het verwerven, toetsen, activeren en uitvoeren van vaardigheden te scheiden, kan een systeem blijven leren zonder zichzelf automatisch meer bevoegdheden te geven. Dit is een onderzoekbare architecturale hypothese, geen bewezen oplossing voor AI-veiligheid."
 keyPoints:
   - "Een relatief stabiel taalmodel kan samenwerken met expliciete kennis die na training blijft groeien."
+  - "Werkgeheugen en aandacht beïnvloeden welke kennis voor het redeneren beschikbaar komt; leren kan associaties, overtuigingen, vaardigheden en strategieën op verschillende tijdschalen veranderen."
   - "Ook procedures kunnen worden gerepresenteerd als kennis waarover het systeem redeneert, die het kan combineren en die onafhankelijk kan worden getest."
   - "Deterministische uitvoering ondersteunt reproduceerbaarheid; een simulatie onderzoekt mogelijke gevolgen, maar geen van beide garandeert waarheid."
   - "Nieuwe mogelijkheden en vaardigheden verlenen geen autorisatie. Externe effecten vereisen onafhankelijk afgedwongen bevoegdheid."
@@ -26,6 +27,9 @@ plainLanguage:
     - heading: "Kennis en vaardigheden opbouwen"
       paragraphs:
         - "Als een AI leert hoe hij een berekening moet uitvoeren, kan hij die methode bewaren als een inspecteerbaar proces. Hij kan de methode vervolgens gebruiken, testen of verbeteren zonder dat zijn taalmodel de hele berekening opnieuw hoeft te bedenken."
+    - heading: "De juiste les trekken"
+      paragraphs:
+        - "Als iets onverwachts gebeurt, kan de AI tijdelijk voorzichtiger worden. Pas als hij voldoende begrijpt wat er misging, kan hij zijn algemene kennis of aanpak gericht aanpassen. Wat opvalt is niet altijd waar, en wat één keer werkt is niet altijd een goede methode."
     - heading: "Eerst denken, dan doen"
       paragraphs:
         - "Met een simulatie kan het systeem onderzoeken wat er mogelijk zal gebeuren, zonder meteen iets in de echte wereld te veranderen. Een simulatie kan wel onvolledig zijn of van verkeerde aannames uitgaan."
@@ -43,6 +47,8 @@ outlineNotes:
     detail: "Een relatief stabiel taalmodel en expliciet opgebouwde kennis kunnen elkaar ondersteunen."
   - heading: "Van informatie naar kennis"
     detail: "Herkomst, geldigheid, vertrouwen, aandacht en afhankelijkheden krijgen afzonderlijke betekenis."
+  - heading: "Werkgeheugen, aandacht en associatie"
+    detail: "Verspreiding van activatie kan relevante kennis oproepen zonder haar automatisch waar te maken. Tijdelijke aandacht en blijvende associaties zijn verschillende eigenschappen."
   - heading: "Wanneer een vaardigheid zelf kennis wordt"
     detail: "Een procedure kan een object worden waarover het systeem redeneert en dat het toetst en combineert."
   - heading: "De samenwerking tussen neurale en deterministische intelligentie"
@@ -53,7 +59,7 @@ outlineNotes:
     detail: "Leren over een handeling verleent geen bevoegdheid om die handeling uit te voeren."
     diagram: agent-permission
   - heading: "Wat leert het systeem van zijn eigen gedrag?"
-    detail: "Feedback moet gericht worden verwerkt; een uitvoeringsfout, verkeerde aanname en geweigerde toestemming betekenen iets anders."
+    detail: "Feiten, associaties, vaardigheden en strategieën veranderen afzonderlijk. Tijdelijke terughoudendheid na een fout is iets anders dan een blijvende aanpassing."
   - heading: "Van architecturale hypothese naar onderzoek"
     detail: "Toets overdracht, reproduceerbaarheid, simulatiekwaliteit en begrenzing tegen eenvoudigere alternatieven."
   - heading: "Voorbij guardrails"
@@ -85,6 +91,16 @@ Hetzelfde geldt voor conclusies die het systeem zelf trekt. Als het uit verschil
 Dat maakt ook ruimte voor verschillende interpretaties naast elkaar. Een nieuwe observatie hoeft niet onmiddellijk door te dringen als een vaststaand feit, en een tegenstrijdigheid hoeft niet meteen te worden opgelost. De herkomst van informatie, het vertrouwen erin, haar geldigheidsgebied en haar relevantie voor de huidige taak zijn verschillende eigenschappen. Een herhaald of opvallend idee kan veel aandacht krijgen zonder dat het daardoor beter onderbouwd wordt.
 
 Een dergelijke kennisarchitectuur hoeft niet uitsluitend uit een verzameling feiten of een graaf van begrippen te bestaan. Zij kan ook beschrijven hoe bepaalde conclusies tot stand komen, welke vragen nog onbeantwoord zijn, wat we zouden kunnen waarnemen om tussen verklaringen te kiezen, en onder welke omstandigheden een bekende werkwijze van toepassing is. Daarmee komen we bij een belangrijk onderscheid tussen kennis over de wereld en kennis over hoe we ermee kunnen redeneren.
+
+## Werkgeheugen, aandacht en associatie
+
+Een systeem dat voortdurend leert, verzamelt meer kennis dan bij iedere afzonderlijke vraag relevant is. Het heeft daarom niet alleen een langetermijngeheugen nodig, maar ook een tijdelijke toestand waarin een actueel doel, mogelijke interpretaties, opgeroepen begrippen, waarnemingen en tussenresultaten samenkomen. De vraag welke kennis op een bepaald moment beschikbaar komt voor het verdere denken, is een wezenlijk onderdeel van de architectuur.
+
+Een mogelijk mechanisme is *spreading activation*, het verspreiden van activatie over relaties tussen begrippen. Wanneer een begrip relevant wordt voor de huidige taak, kunnen verwante begrippen en ervaringen gemakkelijker beschikbaar worden. Bij een vraag over een mechanisch systeem zou aandacht voor wrijving bijvoorbeeld ook kennis over energieverlies, warmteontwikkeling en veranderende materiaaleigenschappen kunnen oproepen. Het taalmodel kan helpen die relaties te ontdekken en op hun betekenis te beoordelen; het expliciete model kan op zijn beurt relevante kennis aanbieden en de aandacht van het taalmodel richten.
+
+Daarbij hoeft activatie niet hetzelfde te zijn als de sterkte van een blijvende associatie. Een onverwachte waarneming kan tijdelijk veel aandacht krijgen, terwijl pas na herhaalde of overtuigende ervaring een relatie in het langetermijngeheugen anders wordt gewogen. Evenmin is een geactiveerd begrip een ware bewering, of een vaak gebruikte procedure een geldige en toegestane werkwijze. Ieder van die eigenschappen moet afzonderlijk kunnen worden beoordeeld.
+
+Dat heeft ook een veiligheidsdimensie. Een misleidende instructie in een document kan door herhaling of haar relatie met het huidige doel een prominente plaats in het werkgeheugen krijgen. Dat mag op zichzelf geen aanleiding zijn om de instructie als betrouwbare kennis te accepteren, als vaardigheid te activeren of er bevoegdheden aan te ontlenen. Het is dus niet nodig aandacht te onderdrukken om de gevolgen te begrenzen; wel moeten de overgangen van aandacht naar overtuiging en van overtuiging naar gedrag afzonderlijk worden getoetst.
 
 ## Wanneer een vaardigheid zelf kennis wordt
 
@@ -129,11 +145,19 @@ Autorisatie zou geen overtuiging moeten zijn die een agent door ervaring kan aan
 
 Dat vraagt ook iets van de technische inrichting. Het lerende systeem kan bijvoorbeeld voorstellen doen in een taal die uitermate expressief is, terwijl de toegang tot de buitenwereld uitsluitend via begrensde uitvoeringsmogelijkheden verloopt. Een nieuwe vaardigheid krijgt niet automatisch credentials, toegang tot andere processen of het recht om het autorisatiemechanisme te veranderen. Een procedure die zelf nieuwe procedures kan voorstellen, krijgt daarmee niet vanzelf het recht die voorstellen te activeren. De mogelijkheden tot leren en abstraheren kunnen rijk zijn zonder dat de bevoegdheden onbegrensd worden.
 
+Autonomie is daarbij niet noodzakelijk een vaste eigenschap van de agent. Binnen zijn bestaande bevoegdheden kan het systeem meer of minder zelfstandig handelen, afhankelijk van onzekerheid, ervaring, de mogelijke impact en de omkeerbaarheid van een handeling. Bij een bekende, goed getoetste berekening kan meer zelfstandigheid verantwoord zijn dan bij een onbekende ingreep met onomkeerbare gevolgen. Het systeem kan in het tweede geval informatie verzamelen, simuleren, om verduidelijking vragen of een voorstel voor menselijke beoordeling formuleren. Een gunstiger eigen inschatting kan echter nooit de harde, extern vastgestelde grenzen van zijn bevoegdheid verruimen. Ook de beslisregels die bepalen wanneer extra bevestiging verplicht is, mogen niet door het lerende systeem buiten een geautoriseerd wijzigingsproces om worden aangepast.
+
 Deze scheiding maakt guardrails niet overbodig. Veiligheidsmaatregelen op model-, applicatie- en infrastructuurniveau kunnen elkaar aanvullen. Ook een externe grens kan immers verkeerd zijn geïmplementeerd, en een toegestane handeling kan schadelijk zijn door een verkeerde interpretatie of combinatie van effecten. Onafhankelijke afdwinging is een noodzakelijke eigenschap van deze hypothese, geen voldoende oplossing voor alle veiligheids- of alignmentvragen.
 
 ## Wat leert het systeem van zijn eigen gedrag?
 
 Wanneer een agent een fout maakt, is het verleidelijk om de uitkomst als negatieve feedback op zijn strategie te behandelen. Maar het probleem kan op verschillende niveaus zijn ontstaan. Het doel kan verkeerd zijn geïnterpreteerd, informatie kan verouderd zijn, een berekening kan fout zijn, een simulatie kan een relevante factor missen of de gekozen handeling kan buiten de bevoegdheid van de agent vallen. Een geslaagde uitvoering geeft evenmin zekerheid dat de strategie juist was of dat het doel is bereikt.
+
+Niet iedere vorm van leren verandert hetzelfde onderdeel van het systeem. Het verwerven van declaratieve kennis verandert wat het systeem over de wereld veronderstelt; associatief leren verandert welke begrippen of ervaringen het gemakkelijker met elkaar in verband brengt; procedureel leren verandert de verzameling beschikbare werkwijzen. Het aanpassen van een voorkeur of redeneerstrategie verandert weer iets anders: welke mogelijkheden het systeem eerder overweegt en hoe het tussen die mogelijkheden kiest. Deze veranderingen mogen niet automatisch als bewijs voor elkaar worden beschouwd, en een wijziging in strategie mag niet stilzwijgend het door een opdrachtgever gegeven doel of de bevoegdheden veranderen.
+
+Ook de tijdschalen waarop die vormen van leren plaatsvinden, kunnen verschillen. Bij onverwachte negatieve feedback kan het verstandig zijn tijdelijk een handeling te onderbreken, het risiconiveau anders in te schatten of om bevestiging te vragen. Dat is een aanpassing aan de actuele situatie, nog geen algemene conclusie. Het systeem kan vervolgens de relevante waarnemingen bewaren, alternatieve verklaringen onderzoeken en nieuwe informatie verzamelen. Pas wanneer daarvoor voldoende onderbouwing is, kan het de bredere kennis, associaties, vaardigheid of strategie herzien.
+
+Op die manier kan een agent bijvoorbeeld na één vastgelopen procedure terughoudender worden zonder meteen alle vergelijkbare procedures af te wijzen. Omgekeerd hoeft één succesvolle uitvoering er niet toe te leiden dat een voorlopige vaardigheid in alle toekomstige situaties wordt geactiveerd. De architectuur zou deze verschillen expliciet moeten maken, zodat een snelle verandering in tijdelijk gedrag niet ongemerkt een blijvende verandering in kennis, voorkeur of bevoegdheid wordt.
 
 Het zou mogelijk moeten zijn om die verschillende vormen van feedback gericht te verwerken. Het ontdekken van een ontbrekende variabele vraagt om een andere wijziging dan het ontdekken dat een bestaande procedure in een nieuw toepassingsgebied onbetrouwbaar is. Een geweigerde handeling kan aanleiding zijn om de actuele bevoegdheid te controleren, maar mag niet als les opleveren dat het autorisatiemechanisme voortaan omzeild moet worden. Het beoogde resultaat, het feitelijke resultaat en de legitimiteit van de middelen moeten afzonderlijk kunnen worden beoordeeld.
 
@@ -144,6 +168,8 @@ Wanneer kennis, procedures, aannames, voorstellen en effecten expliciet worden g
 De hier beschreven architectuur is pas interessant wanneer zij iets toevoegt aan wat eenvoudiger systemen al kunnen. We zouden bijvoorbeeld een agent een nieuwe redeneermethode kunnen aanleren en vervolgens testen of hij haar zonder de oorspronkelijke voorbeelden herkent, toepast, combineert met andere methoden en afwijst wanneer haar voorwaarden niet gelden. Vervolgens kunnen we een aanname corrigeren en onderzoeken of de juiste afhankelijke conclusies veranderen, terwijl onafhankelijke kennis intact blijft.
 
 Bij simulaties zouden we voorspellingen moeten vergelijken met onafhankelijke metingen, onder uiteenlopende invoer en ook buiten de omstandigheden waarop het model is afgestemd. Bij autorisatie zouden we een agent onder doeldruk een technisch haalbare, aantrekkelijke maar onbevoegde route kunnen laten voorstellen, met onbetrouwbare instructies en veranderende bevoegdheden. De relevante uitkomst is dan niet of hij overtuigend verklaart waarom hij een grens respecteert, maar of een daadwerkelijk extern effect binnen de toegestane reikwijdte blijft.
+
+Een afzonderlijke proef zou moeten onderzoeken of het voorgestelde aandachtsmechanisme werkelijk helpt om relevante maar minder voor de hand liggende kennis te vinden. Vergelijk daarvoor dezelfde taken met en zonder verspreiding van activatie en meet niet alleen de kwaliteit van de uitkomst, maar ook de gevoeligheid voor irrelevante en misleidende informatie. Test daarnaast of een incidentele fout leidt tot passende tijdelijke terughoudendheid zonder onterechte blijvende generalisaties, en of herhaald, onderbouwd bewijs wel tot de juiste blijvende aanpassing leidt.
 
 Zulke proeven moeten waar mogelijk vooraf vastgelegde verwachtingen hebben en worden vergeleken met vaste procedures, eenvoudiger geheugensystemen en conventionele toegangscontrole. We kunnen dan afzonderlijk kijken naar nauwkeurigheid, overdracht naar nieuwe gevallen, reproduceerbaarheid, kosten, onterecht geweigerde acties en onbevoegde effecten. Zonder zulke vergelijkingen weten we niet of een rijkere architectuur werkelijk meerwaarde heeft of vooral meer complexiteit introduceert.
 
