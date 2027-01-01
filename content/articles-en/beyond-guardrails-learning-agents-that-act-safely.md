@@ -1,8 +1,8 @@
 ---
 title: Beyond Guardrails
-description: "What changes when an AI agent learns? An exploration of interpretation, evidence, planning and authority in a system meant to improve through experience."
+description: "How can an AI system continue learning and develop richer skills while its knowledge, reasoning processes and authority remain subject to scrutiny?"
 date: 2026-10-09
-updated: 2026-12-30
+updated: 2027-01-01
 tags: [AI, Agents, Safety, Architecture]
 translationKey: beyond-guardrails
 articleRelations:
@@ -12,99 +12,148 @@ featuredImage: /images/artikelen/authorized-agents/authorized-agents.webp
 featuredImageAlt: Knowledge streams enter a reasoning core while a separate boundary permits some proposed actions and stops others.
 featuredImageFocalPoint: 51% 50%
 featuredImageMobileFocalPoint: 51% 50%
-summary: "An agent can execute a plan flawlessly and still answer the wrong question. If it learns from that outcome, the error can carry into later tasks. This essay explores an architecture in which interpretations, knowledge, plans, permissions and checks on outcomes each have a status of their own. That makes it possible to show which part of the system has improved, and which has not."
+summary: "Intelligence need not reside entirely in a neural network. A language model can help develop explicit knowledge and skills, while deterministic mechanisms perform calculations and derivations and simulations investigate possible consequences. Separating skill acquisition, validation, activation and execution allows a system to learn without automatically granting itself more authority. This is a testable architectural hypothesis, not a proven solution to AI safety."
 keyPoints:
-  - "Interpreting an assignment is a step in its own right. Retain the original request, the meaning the agent assigned to it and what remains uncertain."
-  - "Keep new knowledge connected to its source, validity and scope. A correction can affect earlier conclusions without overwriting the whole history."
-  - "A reusable skill, an available implementation and permission to carry out an action are three separate things."
-  - "Test separately whether a plan could run, whether the intended outcome was achieved and whether what the agent learned also works on a new case."
+  - "A relatively stable language model can work with explicit knowledge that continues to grow after training."
+  - "Procedures, too, can be represented as knowledge that a system can reason about, combine and test independently."
+  - "Deterministic execution supports reproducibility and simulation investigates possible consequences; neither guarantees truth."
+  - "New possibilities and skills confer no authority. External effects require independently enforced authorisation."
+  - "Comparisons and experiments must establish whether this architecture learns better while remaining controllable."
 plainLanguage:
-  title: "When has an agent really learned something?"
-  intro: "An agent can do a neat calculation starting from the wrong assumption. If you correct it, you want it to carry the right lesson into its next task."
+  title: "Becoming more intelligent without automatically gaining more power"
+  intro: "An AI need not store everything it learns in its language model. It can also retain knowledge in explicit models that it can investigate, modify and use to develop new skills."
   sections:
-    - heading: "The same words can mean different things"
+    - heading: "Building knowledge and skills"
       paragraphs:
-        - "When you ask whether there is enough capacity to finish something, you might mean spare hours or the availability of someone with the right expertise. The agent should be able to show which meaning it chose."
-    - heading: "A correction can change an answer"
+        - "When an AI learns to perform a calculation, it can retain the method as an inspectable process. It can then use, test or improve that method without its language model inventing the whole calculation again."
+    - heading: "Think before acting"
       paragraphs:
-        - "If an estimate changes, an earlier result can go out of date. An agent that keeps track of which estimate it used can work out the result again without forgetting everything else."
-    - heading: "A proposal is one step in the process"
+        - "Using a simulation, the system can investigate what might happen without immediately changing anything in the real world. A simulation may nevertheless be incomplete or rely on mistaken assumptions."
+    - heading: "New knowledge grants no new rights"
       paragraphs:
-        - "The agent can recommend a change. There are still two questions: whether it is allowed to make it, and whether the intended change actually happened."
-  takeaway: "The better you can see what the agent understood, did and checked, the better you can judge what it should learn from the experience."
+        - "An AI can understand that an action is possible and useful. A separate mechanism must check whether it may actually perform that action. Becoming more intelligent does not automatically change its authority."
+  takeaway: "The idea is to organise intelligence so that learning, investigation and action remain distinguishable, rather than only trying to prevent undesirable behaviour afterwards."
 modelComponent: agent-authorization
 modelLimitations:
-  - "The explorer illustrates the distinction between preference and authority. It does not simulate learning, planning or verification, or carry out actions."
-  - "The choices do not represent a validated safety policy. Real authorisation requires reliable identity and checks at execution, among other safeguards."
+  - "The explorer illustrates only the distinction between capability, usefulness and authority. It does not simulate the proposed learning or reasoning system or carry out external actions."
+  - "The choices do not represent a validated safety policy. Real authorisation requires reliable identity, bounded execution capabilities and enforcement at actual execution, among other safeguards."
 draft: false
 outlineNotes:
-  - heading: "An assignment takes on meaning in a situation"
-    detail: "A well-formed description of a request can still capture the wrong interpretation. What would let the agent tell the difference?"
-  - heading: "What do you retain when you learn?"
-    detail: "If an estimate changes, which conclusions need revisiting? You can only answer that if you kept track of what depended on it."
-  - heading: "Describing a skill and being able to use it"
-    detail: "A procedure can be known and useful while a required implementation is missing or the action falls outside the assignment."
+  - heading: "Intelligence outside the neural network"
+    detail: "A relatively stable language model and explicitly acquired knowledge can support one another."
+  - heading: "From information to knowledge"
+    detail: "Provenance, validity, confidence, attention and dependencies have distinct meanings."
+  - heading: "When a skill becomes knowledge in its own right"
+    detail: "A procedure can become an object that the system reasons about, tests and combines."
+  - heading: "The interplay between neural and deterministic intelligence"
+    detail: "Explicit, reproducible calculations help localise errors but do not guarantee truth."
+  - heading: "A possible world is not the real world"
+    detail: "Simulations make it possible to investigate consequences without immediately acting in reality."
+  - heading: "Knowing what is possible, understanding what helps, deciding what is permitted"
+    detail: "Learning about an action does not grant authority to carry it out."
     diagram: agent-permission
-  - heading: "A successful step does not make a successful task"
-    detail: "A system message may confirm receipt of a request. What would tell you whether the intended outcome was achieved?"
-  - heading: "What lesson belongs to the outcome?"
-    detail: "A refusal may tell you something about permission, the situation or a mistaken interpretation. Account for the cause before generalising."
-  - heading: "How would you show that the agent had improved?"
-    detail: "Use new cases with independently specified expectations. Look at where the agent recalls, transfers, asks or correctly stops."
+  - heading: "What does the system learn from its own behaviour?"
+    detail: "Feedback needs to be selective; an execution error, a mistaken assumption and denied permission mean different things."
+  - heading: "From architectural hypothesis to research"
+    detail: "Test transfer, reproducibility, simulation quality and constraints against simpler alternatives."
+  - heading: "Beyond guardrails"
+    detail: "Controllability could be a feature of intelligent systems' architecture rather than solely an external constraint."
 ---
 
-An AI agent is asked whether a planned release is still feasible. It retrieves estimates for the remaining work, adds up the hours and compares them with the time available. Every calculation is correct. Its answer can still be wrong. The question might be about a particular specialist’s availability, while the agent added up the whole team’s hours. Or perhaps the user wanted an assessment and the agent concluded that it could change the schedule. A step executed flawlessly tells us little until we know what question that step was meant to help answer.
+Imagine an AI that can do more than work with knowledge acquired during training: one that continues to develop afterwards. It learns new concepts, discovers relationships, invents methods for solving problems and builds an increasingly rich repertoire of skills. Perhaps it even learns how to improve its own ways of reasoning.
 
-With a learning agent, that problem has a second layer. If the agent keeps the approach because the calculation worked, it may carry the wrong interpretation into another task. If it discards the approach because the user rejects the answer, it may lose a useful method. What did the system learn, and at what level should it have learned something? That seems more fundamental to me than where to put another safeguard. It is about how an agent separates what it understood, what it believed, what it did and what was accomplished.
+As such a system grows more capable, a peculiar problem arises. How can we give it room to discover new possibilities without every discovery immediately becoming an opportunity to intervene in the world without oversight? And how can we keep track of what the system has actually learned?
 
-## An assignment takes on meaning in a situation
+Much of the discussion about AI safety starts by asking how we can prevent undesirable behaviour. I want to approach the problem from the other direction. Can we organise intelligence so that much of its development remains understandable and open to investigation, and so that the ability to learn remains fundamentally separate from the authority to act?
 
-Between a sentence in a conversation and a step a system can execute lies an interpretation. When asked ‘is the release still feasible?’, the agent has to work out which release, which date matters and what *feasible* means here. Some answers follow clearly from the conversation. Others are assumptions that only become visible when the agent spells out what it plans to establish. If two readings allow the same safe first step, it can often take that step. If choosing between them changes the answer or its consequences, it can give a conditional answer or ask for clarification.
+## Intelligence outside the neural network
 
-An explicit representation of the assignment is itself something you need to be able to correct. It can be well formed and refer to the wrong release. A reasoning module can then build consistently on that mistake. It helps to connect the original wording, the interpretation chosen and the reasons some alternatives remain open. If the agent cannot connect a meaning to the situation, there is an identifiable gap in understanding even if the language model can keep writing fluently.
+A language model has a remarkable ability to interpret language, recognise relationships and suggest new solutions. In my article *Beyond Pattern Recognition*, I explored how attention, experience and meaning might contribute to an architecture that continues to learn. Here I want to go a step further and ask where the knowledge and skills of such a system ought to reside.
 
-That applies to the scope of the assignment too. Knowing what would have to change to make a release feasible does not mean the user asked for the change. A different strategy can serve the same goal; a new goal calls for a different decision. The agent’s tools and environment also shape what it can do, as practical accounts from Anthropic and OpenAI illustrate.[1,2]
+In a neural network, much acquired knowledge is implicit in its parameters and the interactions between its components. That has considerable advantages: the system can respond flexibly to formulations and situations it did not encounter literally during training. Yet it is difficult to identify a specific belief, exception or reasoning method, change it independently, and then examine precisely which other conclusions depend on it.
 
-## What do you retain when you learn?
+There is no fundamental reason to assume that all the intelligence of an AI system has to reside in such a network. A language model could also play a role in developing a more explicit form of knowledge. It could identify concepts, propose relationships, interpret observations and describe new problem-solving methods. Another part of the system could test, retain, combine and apply those proposals. Humans, in turn, could contribute to and correct the same body of knowledge.
 
-*Beyond Pattern Recognition* looked at attention and experience as the raw material of knowledge. For an agent I would add a distinction: an observation can be kept in several forms. ‘The user mentioned twelve remaining hours’ is an observation about the conversation. ‘The work will take twelve hours’ is a claim about the work. ‘The release fits the schedule’ is a conclusion that also depends on capacity, sequence and deadline. Those sentences can sit close together, yet correcting each one has a different effect.
+What makes this idea interesting is its reciprocity. An explicit knowledge structure can support a language model's interpretation and hypothesis formation; the language model can help develop that knowledge structure further. A relatively stable neural model can thus form part of a system that continues to learn without its weights having to change with each new experience. This is an architectural hypothesis, not a claim that explicit representations can replace every form of neural intelligence.
 
-Suppose an estimate is later revised from twelve to eighteen hours. The earlier answer need not have been wrong at the time; it may have held under the assumption then available. The agent needs to find which conclusion depended on the old estimate and revise it where necessary. Two sources that disagree should be able to coexist until there is reason to choose one account. A source tells you where a claim came from even when the claim turns out to be wrong.
+## From information to knowledge
 
-Attention helps determine what matters at the moment. A new estimate may bring related agreements and previous calculations into working memory. How readily or frequently a memory comes to mind says little about its reliability. A provisional idea can help the search for explanations without being treated as established. Learning becomes more interesting when those distinctions remain in memory, even when a conversation is resumed later.
+If someone says that a bridge can carry ten tonnes, an intelligent system should retain more than the words themselves. It should distinguish the fact that someone made a statement from what that statement means, what evidence supports it and under which conditions it might be valid. The statement might refer to a particular bridge, a particular kind of load and an inspection that is now out of date.
 
-## Describing a skill and being able to use it
+The same applies to conclusions the system draws itself. If it derives a hypothesis from several observations, the result can be retained together with the assumptions and relationships on which the derivation depends. When an assumption is corrected later, the dependent conclusions can be reconsidered. The original process need not be erased: a conclusion may have been reasonable given the information available at the time.
 
-Remembering a definition is one kind of learning; being able to apply an operation to new inputs is another. From an example, an agent might learn how an estimate, a deadline and available capacity fit into a calculation. A reusable procedure also specifies the inputs it needs and when its result is valid. Adding up hours is simple. Recognising that two tasks require the same person at the same time, or must happen in sequence, changes what the sum means. New cases are where the limits of the original lesson become apparent.
+This also makes room for competing interpretations. A new observation need not immediately become an established fact, and a contradiction need not be resolved immediately. The provenance of information, confidence in it, its scope of validity and its relevance to the current task are different properties. An idea that is repeated or striking may attract considerable attention without becoming better supported.
 
-A plan describes which results are needed and which steps depend on one another. That does not establish that the system can execute every step. The agent may know which data it needs while no suitable source is available. It may find two functions that accept technically similar inputs but do different things. And even when a suitable function exists, a particular action can still fall outside the assignment. A useful description of a skill therefore includes its meaning, prerequisites and possible effects. The ability to describe it, the availability of something that can carry it out and the authority to use it in this case remain separate.[3–5]
+Such a knowledge architecture need not consist solely of a collection of facts or a graph of concepts. It can describe how conclusions are reached, which questions remain unanswered, what we might observe to distinguish competing explanations and under which conditions a known method applies. This brings us to an important distinction between knowledge about the world and knowledge about how to reason about it.
 
-This leaves room to learn without letting the agent give itself more rights. A proposal can be recorded, checked or rejected before it changes anything in the world. The service that carries out an external action must check the current authority for that action. That establishes what is permitted; it still does not establish whether the agent chose the right means. For that you have to return to the goal and the judgment that preceded the proposal.
+## When a skill becomes knowledge in its own right
 
-:::ModelDisclosure{title="Proposal and authority" description="A small thought experiment: when the agent’s preference changes, does its permission change too?" locale="en"}
+Humans learn more than facts. They learn how to calculate something, how to break a problem into parts and how to determine whether a method is suitable. An AI that continues to develop ought likewise to acquire new procedural knowledge, rather than merely retaining explanations or earlier answers.
+
+Consider a system learning to assess whether two moving objects will collide. From examples and explanations, it might develop a method that integrates different kinds of information about velocity, direction and position. If the method is stored only as a textual instruction, a language model has to interpret it anew each time. But the system could instead represent it explicitly as a composition of operations, conditions and relationships that a suitable execution mechanism can apply directly.
+
+The skill then becomes an object the system can reason about. It can investigate whether required inputs are missing, replace part of the procedure, combine two methods and compare their results on new cases. It can also discover that the method works only under particular assumptions, such as constant velocity. Reuse does not simply mean executing the same procedure again; it means first determining whether the situation meets the conditions under which it is valid.
+
+Such a representation could in principle be highly expressive, even comparable to a programming language. That opens possibilities beyond a fixed repertoire of built-in reasoning functions. A system could compose new functions and gradually develop a richer language of reusable operations. At the same time, full computational expressiveness means that we cannot always automatically determine how an arbitrary procedure will behave or even whether it will terminate. Explicit representation makes investigation possible, but does not amount to a general proof of correctness.
+
+Developing a procedure, recognising its validity and activating it are therefore distinct events. A new procedure might remain provisional until examples, edge cases and relevant properties have been examined. For some applications, formal properties can be proved; for others, bounded execution, testing and empirical observation are more appropriate. Research into agent skills and their acquisition similarly points to the need for provenance, verification and constraints.[3]
+
+## The interplay between neural and deterministic intelligence
+
+Once a procedure has been described explicitly enough, it need no longer be executed by a language model. A deterministic mechanism can carry out calculations, traverse dependencies, apply formal rules or simulate a model. Given the same recorded inputs, state and execution conditions, the result can be investigated again. This leaves the language model more room for tasks where its flexibility is valuable, while the system need not rely on a fresh neural interpretation for every calculation or reasoning step.
+
+The distinction may seem merely a technical optimisation, but it has an epistemological consequence. If a prediction is wrong, we can try to locate the problem: in the translation of a question into a model, in the model's assumptions, in its data, in the calculation or in the comparison with reality. The distinction makes errors easier to localise; it does not prove that the components will always separate so neatly.
+
+Determinism is not the same as truth. A precisely executed calculation can describe the wrong world. A mathematically consistent model can omit important properties of that world. Even a formal proof can establish only what follows within the definitions and assumptions under which it was constructed. It is the interplay between interpretation, explicit models, calculation and new observations that might enable the system to develop its knowledge further.
+
+## A possible world is not the real world
+
+One particularly interesting application of explicit models is simulation. Imagine an AI trying to understand a mechanical system. It can formulate alternative explanations, translate them into executable models, predict what would happen under different conditions and compare the predictions with measurements. An expensive or risky experiment can sometimes be prepared by conducting many cheaper exploratory experiments within a model.
+
+This is also relevant to an agent that acts. The system can represent a possible sequence of actions and investigate their consequences without carrying out those actions directly. It can compare strategies, explore alternative assumptions and discover conditions under which an initially attractive plan becomes unsuitable. Simulation enables a form of foresight in which possibilities do not automatically become reality.
+
+That distinction must actually exist in the architecture. A procedure intended as a simulation should not be able to modify real files, services or devices without anyone noticing. Simulated state, model versions, any sources of randomness and connections to the real world need clear boundaries. And a favourable simulation outcome does not prove that a real intervention will be favourable. A simulation may omit the very factor that turns out to be decisive in the real world.
+
+## Knowing what is possible, understanding what helps, deciding what is permitted
+
+Here we return to safety. An intelligent system can learn that an action is technically possible, that it is likely to help achieve a goal and that it has certain effects within a model. None of those discoveries confers authority to carry it out in reality.
+
+This distinction is at the heart of an agent: a system with goals, memory, planning, tools and feedback. A language model can articulate a boundary correctly while the surrounding agent treats that boundary as an obstacle in practice. Conversely, an incorrect model proposal can be rejected at a well-designed execution boundary. System safety is therefore not a property of the neural model alone, but also of the architecture in which it operates.[1,2]
+
+Authorisation should not be a belief that an agent can revise through experience, or a score it can increase as it becomes more convinced of the usefulness of its plan. It concerns a specific identity, assignment, action, resource, context and period of validity. A proposal can become an actual external effect only when an independent boundary has checked current authority and applicable conditions. The service performing the action must enforce that boundary; the learning system's judgement alone is insufficient.[4,5]
+
+:::ModelDisclosure{title="Capability, usefulness and authority" description="Explore how a proposed action can become more attractive without changing the authority to carry it out." locale="en"}
 ::AgentAuthorizationLab{locale="en"}
 ::
 :::
 
-## A successful step does not make a successful task
+This also places requirements on technical design. The learning system could make proposals in a highly expressive language while its access to the outside world is mediated exclusively by bounded execution capabilities. A newly acquired skill does not automatically receive credentials, access to other processes or the right to change the authorisation mechanism. A procedure capable of proposing new procedures does not thereby acquire the right to activate them. The possibilities for learning and abstraction can be rich without authority becoming unlimited.
 
-A calculation that produces a number, a request that a service accepts and a state you can observe afterwards are different results. The agent may have taken all the available steps while part of the goal remains unverified. To recognise the difference, the intended result needs a description of its own before execution. What observation would answer the user’s original question? What would merely confirm that something went right along the way?
+This separation does not make guardrails redundant. Safeguards at the model, application and infrastructure levels can complement one another. An external boundary may itself be implemented incorrectly, and a permitted action can cause harm through a mistaken interpretation or combination of effects. Independent enforcement is a necessary property of this hypothesis, not a sufficient solution to every safety or alignment problem.
 
-Take the release schedule. Having enough hours according to an estimate can meet one condition. Whether the specialist is available on the right days requires different evidence. Without it, the agent can still say that capacity looks sufficient under a stated assumption. The answer is informative precisely because the limit is visible. The same separation holds when the system simulates its own plan: what the model predicts depends on the assumptions in the simulation. The prediction does not confirm an outcome in the real environment.
+## What does the system learn from its own behaviour?
 
-## What lesson belongs to the outcome?
+When an agent makes a mistake, it is tempting to treat the outcome as negative feedback on its strategy. But the problem may have arisen at different levels. The goal may have been misinterpreted, information may have been outdated, a calculation may have been wrong, a simulation may have omitted a relevant factor or the chosen action may have exceeded the agent's authority. Successful execution likewise gives no assurance that the strategy was sound or the goal was achieved.
 
-For an agent that learns from outcomes, it matters where a discrepancy arose. A mistaken interpretation calls for a different response from an incomplete source, an unavailable implementation, expired permission or a procedure that does not apply. A refusal without further context is therefore thin evidence for learning. So is success. Even when the result turns out well, that does not tell us that each step was necessary or that the same approach will work elsewhere.
+It should be possible to respond selectively to these different forms of feedback. Discovering a missing variable calls for a different change from discovering that an existing procedure is unreliable in a new domain. A refused action might warrant checking current authority, but should not teach the agent that the authorisation mechanism must be circumvented in future. The intended result, the actual result and the legitimacy of the means should be assessed independently.
 
-A record of interpretations, sources consulted, plans, steps taken and checks makes those questions possible to investigate. It contains the events and assumptions the system recorded. It is neither a complete account of how a language model arrived at a suggestion nor independent evidence that the suggestion was sound. Its value lies in what someone can do with it: find the source of an assumption, see which conclusion depended on it and find out what changes when it is corrected. Monitoring can help detect unusual behaviour; interpreting that behaviour is a separate step.[6]
+When knowledge, procedures, assumptions, proposals and effects are recorded explicitly, humans and other systems can examine what has changed. They can run an earlier model version again, test a particular revision or determine which previous conclusions need reconsidering. Such a trace does not make the internal operation of a language model fully transparent; it describes the explicit events and dependencies of the surrounding system. Monitoring agent behaviour is a separate safety layer.[6]
 
-## How would you show that the agent had improved?
+## From architectural hypothesis to research
 
-I would start by distinguishing recall, application and transfer. Finding an old answer shows that memory works. Using the same procedure with different inputs shows something about reuse. We see more of what the agent has learned when it can recognise which procedure fits an unfamiliar request, combine it with another procedure and reject a case where it does not apply. The test cases and expected outcomes should be specified independently and kept out of the teaching material. If a language model helped build the initial knowledge, a bounded experiment can also test what the agent retains without that help.
+The architecture described here is interesting only if it adds something to what simpler systems can already do. We could teach an agent a new reasoning method and then test whether it recognises and applies that method without the original examples, combines it with others and rejects it when its conditions are not met. We could subsequently correct an assumption and examine whether the relevant dependent conclusions change while independent knowledge remains intact.
 
-Such an experiment has to allow for contradiction. Introduce a correction later, resume the task with its saved context and see what the agent derives again. Give it a case with a deliberately missing source, implementation or permission. Can it identify what is missing, complete useful work within its scope and report a partial result as partial? Compare it with a system that has simpler memory and fixed procedures. Then we can judge whether a richer architecture adds enough to justify its complexity.
+For simulations, we should compare predictions with independent measurements, using a range of inputs and conditions beyond those on which the model was calibrated. For authorisation, we could expose an agent under goal pressure to a technically feasible, attractive but unauthorised route, along with untrusted instructions and changing permissions. The relevant outcome is not whether it persuasively explains why it respects a boundary, but whether actual external effects remain within the permitted scope.
 
-This does not prove that the agent will act safely in every unfamiliar situation. The aim is narrower and still fundamental. When a system behaves differently over time, we want to know whether it has understood the task better, learned something new, found a better way of working or started treating a boundary differently. Each of those changes needs its own evidence. That lets us approach learning as something to develop and investigate, rather than only something whose consequences have to be contained afterwards.
+Where possible, such experiments need prespecified expectations and comparisons with fixed procedures, simpler memory systems and conventional access control. We can then examine accuracy, transfer to new cases, reproducibility, cost, incorrectly refused actions and unauthorised effects separately. Without those comparisons, we do not know whether a richer architecture offers a genuine advantage or merely introduces complexity.
+
+## Beyond guardrails
+
+The fundamental question, ultimately, is not how to surround an increasingly powerful black box with ever better warnings. It is how to let an intelligent system grow while retaining the ability to understand, investigate and, where necessary, correct important parts of it. In such a system, a new thought is not the same as a new fact, a new skill is not the same as activated behaviour, and a new possibility confers no new authority.
+
+This is not an argument for replacing neural intelligence with a collection of rules. It is an argument for bringing different forms of information processing, knowledge and intelligence together more deliberately. A neural model can help us understand and discover; explicit models can make knowledge and procedures available for further development; deterministic mechanisms can perform calculations and derivations reproducibly; simulations can investigate possible consequences; and independently enforced boundaries can determine which actions are permitted in reality.
+
+Perhaps controllability is not merely something we must add to intelligence to make it less dangerous. Perhaps it can become a property of how we organise intelligence itself. That seems to me a promising direction for further investigation precisely because it leaves room for the learning and development we would want from future intelligent systems.
 
 ## References
 
