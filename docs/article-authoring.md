@@ -7,6 +7,7 @@ Deze richtlijn is de gezaghebbende referentie voor nieuwe artikelen en onderhoud
 - Schrijf zorgvuldig, onafhankelijk en controleerbaar. Maak onderscheid tussen waarneming, berekening, interpretatie, hypothese en waardeoordeel.
 - Geef onzekerheid en relevante tegenargumenten zichtbaar weer. Een model is een vereenvoudiging en geen bewijs.
 - Houd alinea's inhoudelijk samenhangend. Vermijd opeenvolgende alinea's van één zin, overbodige herhaling en generieke stijlfiguren.
+- Introduceer nieuwe vaktermen bij het eerste gebruik cursief (Markdown: `*vakterm*`) en leg meteen in begrijpelijke taal uit wat ze betekenen. Schrijf de term bij volgend gebruik gewoon rechtop. Dit geldt voor alle artikelweergaven en beide talen.
 - Behoud bij redactioneel onderhoud bestaande URL's en `translationKey`-waarden. Verander een slug alleen met een expliciet migratie- en redirectplan.
 
 ## Frontmatter
@@ -38,6 +39,8 @@ Nederlandse en Engelse edities delen dezelfde `translationKey`. Publicatie- en w
 - `keyPoints` bevat drie tot vijf zelfstandig begrijpelijke kernpunten.
 - `plainLanguage` is een afzonderlijke, eenvoudige uitleg. Zij bevat een titel, korte introductie, minimaal drie logisch geordende onderdelen en één onthoudzin.
 - De eenvoudige versie behoudt essentiële onzekerheden, beperkingen en het verschil tussen bewijs en hypothese. Zij hoeft niet iedere bron of technische afleiding te herhalen.
+
+**Openstaand onderhoud:** bij de eerstvolgende update van ‘Hoe werkt een LLM?’ / ‘How does an LLM work?’, zet de geïntroduceerde term *harness* in de eenvoudige uitleg cursief. De frontmatter-weergave rendert op dit moment tekst zonder Markdown-opmaak; voeg daarvoor veilige ondersteuning voor cursieve tekst toe, zodat de asterisken niet letterlijk getoond worden.
 
 ## Modellen
 
