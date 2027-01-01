@@ -70,24 +70,32 @@ modelLimitations:
   - "The precise steps, permissions and division of work vary by application. An additional specialist or check is not always necessary or available."
 plainLanguage:
   title: From language model to digital assistant
-  intro: A language model can be compared to a well-trained brain. It can do a great deal with the information it receives, but a model on its own does not automatically have access to the world.
+  intro: "Imagine an exceptionally well-trained brain, but without eyes, ears or hands. It can understand a question, make connections and devise a solution, but it cannot independently observe what is happening in the world or change anything there. This is a useful way to understand a language model. Only when we give it a digital body and assign it a task does an assistant emerge."
   sections:
-  - heading: A brain learns to compute with language
+  - heading: Educating the brain
     paragraphs:
-    - The computer converts text into numbers. During training, the model learns relationships and operations that allow it to process new input and construct text step by step.
-  - heading: Producing an answer is not the same as learning something permanently
+    - "During training, a language model learns from enormous quantities of text. The computer converts text into numbers. By repeatedly practising predicting the next piece of text, the model learns language, relationships and ways of combining information. Like someone who starts work after completing an education, it can apply these learned abilities to questions and problems it has never encountered before."
+  - heading: Eyes and ears to observe the world
     paragraphs:
-    - A trained model can tackle a new problem without changing its training. It can use information in the conversation or retrieved from external memory. Permanently recording new knowledge in its weights is a separate learning problem.
-  - heading: A digital body makes an assistant
+    - "People use their eyes and ears to obtain new information. A digital assistant has different senses: your typed question, images, sound, documents or data from a connected information system. If you ask about today's news, for example, the assistant must use a search engine, have the retrieved pages read and compare relevant information. The language model does not know from its training alone what happened today."
+  - heading: Working memory and a notebook
     paragraphs:
-    - An application can give the model access to images, files, a calendar or other tools. Rules and execution software determine what it may do and how results are checked.
+    - "A person can keep information in mind temporarily and write things down to retrieve later. An AI assistant can similarly use information in the current conversation as a kind of temporary working memory. The application can also store your preferences and earlier agreements in a digital notebook, for example, so that information can be presented to the brain again when you ask a future question. This is different from retraining the brain itself."
+  - heading: Hands, tools and orchestration
+    paragraphs:
+    - "A doctor, carpenter or office worker can only achieve something with their knowledge if they have access to the right instruments. A digital assistant also needs tools: a calendar to schedule an appointment, a calculator to compute figures precisely or document software to create a PDF file, for example. The language model can work out which tool is needed, but the connected software actually performs the action."
+    - "The software that organizes the whole is called a harness. It supplies the assignment and necessary information to the brain, manages access to tools and checks what comes back after execution. Think of it as the connection between a brain and the rest of the body, supplemented by the rules and procedures of a workplace. This allows an AI assistant to work on a task across several steps."
+  - heading: A digital employee with a job and permissions
+    paragraphs:
+    - "Just as people can work in different professions, the same language model can be assigned a role such as researcher, programmer or administrative assistant. An AI agent is such a digital task executor: a brain with an assignment, instructions, tools and boundaries. A researcher primarily needs access to sources and documents, a programmer to code and tests, and an administrative assistant to a calendar and possibly email."
+    - "Someone authorized to suggest an appointment is not automatically authorized to book it, and certainly not to make a payment. The organization determines the job's responsibilities, what permissions are needed and which actions require human approval. The software must actually enforce those boundaries. Knowing how to do something does not mean you are allowed to do it."
   - heading: AI can build software without being at the controls
     paragraphs:
-    - AI can help write a program that always applies the same established rules. People and other AI systems can review the code and tests before the program goes into service. For important decisions, this may be wiser than asking a language model to decide afresh what should happen each time.
-  - heading: From an assistant to a team
+    - "AI can help write a program that always applies the same established rules. Consider a system that executes a payment only if the necessary approval is present. People and other AI systems can review the rules, code and tests before the program enters service. The language model then does not have to decide afresh what should happen each time. In critical systems this can make execution easier to verify, although the conventional software must also be carefully tested."
+  - heading: From one employee to a team
     paragraphs:
-    - "Agents can plan, divide and delegate tasks. More agents are not automatically better: additional coordination takes time, and good information, division of work and review remain necessary."
-  takeaway: To understand what AI can and cannot do, distinguish the trained model, the process during use and the surrounding software.
+    - "Just as different people cooperate in a workplace, multiple agents can each have a separate task. One finds sources, another reviews the facts and a third writes the report. They can pass information and results to one another. More agents are not automatically better: effective division of work, reliable information, clear permissions and verification remain necessary. The person or organization retains responsibility for the goal and boundaries."
+  takeaway: "A language model is the trained brain; an AI agent emerges only when we give the brain senses, memory, tools, orchestration and a task with clear permissions."
 draft: false
 outlineNotes:
 - heading: 'The guiding metaphor: a brain without a body'
